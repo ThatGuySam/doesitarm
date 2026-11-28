@@ -1,0 +1,28 @@
+---
+import { videoCompatibility } from '~/helpers/video-compatibility.js'
+
+const { video, compact = false } = Astro.props
+const apps = videoCompatibility( video )
+const Title = compact ? 'h3' : 'h2'
+---
+{ apps.length > 0 && (
+    <section
+        class:list={['rounded-xl bg-darker w-full whitespace-normal text-left', compact ? 'p-3 mt-2 text-xs' : 'p-5']}
+        aria-label="What’s true today"
+        data-video-compatibility
+    >
+        <Title class:list={['font-bold', compact ? 'text-sm' : 'text-xl']}>What’s true today</Title>
+        <ul class="mt-2">
+            { apps.map( app => (
+                <li class="border-t border-white/10 py-2">
+                    <a class="font-bold underline" href={app.endpoint}>{ app.name }</a>
+                    <div class="mt-1">{ app.statusLabel }</div>
+                    <div class="mt-1 text-gray-300">
+                        { app.date ? <>Updated <time datetime={app.date}>{ app.dateLabel }</time></> : app.dateLabel }
+                        { app.changed && <span class="block font-semibold">Changed since this video</span> }
+                    </div>
+                </li>
+            )) }
+        </ul>
+    </section>
+) }

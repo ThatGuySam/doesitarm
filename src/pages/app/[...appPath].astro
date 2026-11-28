@@ -61,6 +61,7 @@ const headOptions = listingDetails.headOptions
 
 
 if ( isBenchmarkPage ) {
+    if ( !listingDetails.hasInitialVideo ) return renderNotFound( Astro )
 
     // Set the page title
     headOptions.title = `${ listingDetails.api.name } Benchmarks for Apple Silicon - Does It ARM`

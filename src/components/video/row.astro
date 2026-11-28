@@ -1,9 +1,11 @@
 ---
 import Card from './card.astro'
+import CompatibilityToday from './compatibility-today.astro'
 
 const {
   videos,
   cardWidth = '325',
+  showCompatibility = false,
   classes = ''
 } = Astro.props
 
@@ -27,7 +29,9 @@ const rowSelector = `#${ rowId }`
                 key={ video.id }
                 video={ video }
                 cardWidth={ cardWidth }
-            />
+            >
+                { showCompatibility && <CompatibilityToday video={video} compact /> }
+            </Card>
         )) }
     </div>
 
