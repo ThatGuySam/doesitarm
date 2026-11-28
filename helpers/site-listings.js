@@ -7,5 +7,5 @@ const parsedVideoListings = JSON.parse( videoListingsText )
 export { getDeviceListingBySlug }
 
 export async function getVideoListingBySlug ( slug ) {
-    return parsedVideoListings[slug] || null
+    return Object.hasOwn( parsedVideoListings, slug ) ? parsedVideoListings[slug] : null
 }

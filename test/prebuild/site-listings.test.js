@@ -21,9 +21,9 @@ describe( 'site listing fallbacks', () => {
         })
     })
 
-    it( 'returns null for missing tv slugs', async () => {
+    it.each([ 'apple-silicon-gaming-is-here', 'constructor', '__proto__' ])( 'returns null for unknown TV slug %s', async slug => {
         await expect(
-            getVideoListingBySlug( 'apple-silicon-gaming-is-here' )
+            getVideoListingBySlug( slug )
         ).resolves.toBeNull()
     })
 })
