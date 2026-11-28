@@ -8,7 +8,7 @@ import { expect, it, vi } from 'vitest'
 import { buildVideoListingFromFetchedVideo } from '~/helpers/build-video-list.js'
 import { createVideoAppSelector } from '~/helpers/video-metadata/classify.js'
 import { lineFeatures, pairFeatures, prepareLines } from '~/helpers/video-metadata/features.js'
-import parity from './fixtures/video-features.json'
+import parity from './prebuild/fixtures/video-features.json'
 
 function expectVector ( actual, expected ) {
     expect( actual.length ).toBe( expected.flags.length + 1024 )
@@ -118,7 +118,7 @@ it( 'uses the old matcher on missing or corrupt artifacts and still applies over
         const modelDirectory = pathToFileURL( dir + '/' )
         expect( await createVideoAppSelector( apps, { modelDirectory, cachePath: null } ) ).toBeNull()
 
-        const manifest = new URL( '../../helpers/video-metadata/manifest.json', import.meta.url )
+        const manifest = new URL( '../helpers/video-metadata/manifest.json', import.meta.url )
         await writeFile( join( dir, 'manifest.json' ), await readFile( manifest ) )
         await writeFile( join( dir, 'lines-lexical.onnx' ), 'corrupt' )
         const selector = await createVideoAppSelector( apps, { modelDirectory, cachePath: null } )

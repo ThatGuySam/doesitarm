@@ -36,6 +36,8 @@ jobs:
         cache-dependency-path: pnpm-lock.yaml
     - run: pnpm install --frozen-lockfile
     - run: pnpm test:status-copy
+    - name: Check native video classification and fallback
+      run: pnpm exec vitest run test/video-app-links.test.js
     - name: Check headline wrapping on mobile and desktop
       run: pnpm test:status-headlines
       env:
