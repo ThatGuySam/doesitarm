@@ -1,0 +1,68 @@
+# Issue Forms Reference - https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms
+name: "Plug-in Request Template"
+description: Propose an audio plug-in to add to the Does It ARM plug-in list
+labels: ["New Plug-in Request"]
+body:
+- type: markdown
+  attributes:
+    value: |
+      Check the [plug-in list](https://doesitarm.com/audio-plugins) and [existing issues](https://github.com/ThatGuySam/doesitarm/issues?q=is%3Aissue+label%3A%22New+Plug-in+Request%22) first. If it is already requested, upvote that issue instead.
+      Write issues primarily in English. Details you are unsure of can stay blank.
+      ---
+- type: input
+  id: plugin-name
+  attributes:
+    label: Plug-in name
+    description: The name as shown on the publisher's site or in your DAW.
+  validations:
+    required: true
+- type: input
+  id: vendor
+  attributes:
+    label: Vendor or developer
+  validations:
+    required: true
+- type: checkboxes
+  id: formats
+  attributes:
+    label: Formats you use or that the vendor offers
+    options:
+      - label: Audio Units (AU)
+      - label: VST2
+      - label: VST3
+      - label: CLAP
+      - label: AAX
+- type: input
+  id: version
+  attributes:
+    label: Version you tested or looked at
+- type: input
+  id: product-url
+  attributes:
+    label: Official download or product page
+    description: Link to the publisher's page so people download from an official source.
+- type: dropdown
+  id: apple-silicon-status
+  attributes:
+    label: Apple Silicon status, if you know it
+    options:
+      - Native Apple Silicon (arm64 or universal)
+      - Works through Rosetta only (Intel x86_64)
+      - Not working
+      - Unknown
+- type: textarea
+  id: what-you-tried
+  attributes:
+    label: What you tried
+    description: |
+      Scanner result, Activity Monitor "Kind" column, or the vendor's compatibility notes. A screenshot helps.
+      Try the [plug-in scanner](https://doesitarm.com/plugin-scanner) if you have a copy installed.
+- type: input
+  id: host
+  attributes:
+    label: Host or DAW and version
+    description: For example Logic Pro 11, Ableton Live 12, Reaper 7.
+- type: textarea
+  id: additional-context
+  attributes:
+    label: Additional context
