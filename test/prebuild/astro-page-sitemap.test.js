@@ -1,9 +1,12 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 
 import {
-    getUrlsForAstroDefinedPages,
-    normalizeAstroPageUrlPath
+    getUrlsForAstroDefinedPages
 } from '~/helpers/api/sitemap/build.js'
+import {
+    normalizeAstroPageUrlPath,
+    removeTrailingSlashesFromIndexUrls
+} from '~/helpers/api/sitemap/slashless.js'
 
 describe( 'astro page sitemap URLs', () => {
     beforeAll( () => {
@@ -23,5 +26,23 @@ describe( 'astro page sitemap URLs', () => {
         expect( urls ).toContain( '/' )
         expect( urls ).toContain( '/services/' )
         expect( normalizeAstroPageUrlPath( '/games' ) ).toBe( '/games' )
+    })
+
+    it( 'strips the slash from downloaded sitemap entries for that route only', () => {
+        const xml = [
+            '<urlset>',
+            '<url><loc>https://doesitarm.com/</loc></url>',
+            '<url><loc>https://doesitarm.com/audio-plugins/</loc></url>',
+            '<url><loc>https://doesitarm.com/services/</loc></url>',
+            '<url><loc>https://doesitarm.com/app/vs-code/benchmarks</loc></url>',
+            '</urlset>'
+        ].join( '' )
+
+        const result = removeTrailingSlashesFromIndexUrls( xml )
+
+        expect( result ).toContain( '<loc>https://doesitarm.com/audio-plugins</loc>' )
+        expect( result ).toContain( '<loc>https://doesitarm.com/</loc>' )
+        expect( result ).toContain( '<loc>https://doesitarm.com/services/</loc>' )
+        expect( result ).toContain( '/app/vs-code/benchmarks</loc>' )
     })
 })

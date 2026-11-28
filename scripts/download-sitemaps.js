@@ -8,6 +8,7 @@ import {
 
 import { getListedDeviceListings } from '~/helpers/device-catalog.js'
 import { replaceDeviceUrlsInSitemap } from '~/helpers/api/sitemap/devices.js'
+import { removeTrailingSlashesFromIndexUrls } from '~/helpers/api/sitemap/slashless.js'
 import { parseSitemapXml } from '~/helpers/api/sitemap/parse.js'
 import { getText } from '~/helpers/http.js'
 import { addPluginSitemapToIndex, pluginSitemapPath, renderPluginSitemap } from '~/helpers/plugins/discovery.mjs'
@@ -68,7 +69,7 @@ import { getSiteUrl } from '~/helpers/url.js'
             index === 0 ? deviceUrls : []
         )
 
-        await fs.writeFile( sitemapPath, updatedSitemapXml )
+        await fs.writeFile( sitemapPath, removeTrailingSlashesFromIndexUrls( updatedSitemapXml ) )
     }
 
 

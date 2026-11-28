@@ -6,16 +6,10 @@ import {
     sitemapLocation
 } from '~/helpers/constants.js'
 import { getSiteUrl } from '~/helpers/url.js'
+import { normalizeAstroPageUrlPath } from '~/helpers/api/sitemap/slashless.js'
 
 const astroPageTemplatePath = './src/pages'
 const unlistedPages = new Set([ '/plugin-scanner' ])
-
-// Index routes that the site 301s from the trailing-slash form to the slashless one
-const slashlessIndexPaths = new Set([ '/audio-plugins/' ])
-
-export function normalizeAstroPageUrlPath ( urlPath ) {
-    return slashlessIndexPaths.has( urlPath ) ? urlPath.slice( 0, -1 ) : urlPath
-}
 
 export async function getUrlsForAstroDefinedPages () {
     const siteUrl = getSiteUrl()
