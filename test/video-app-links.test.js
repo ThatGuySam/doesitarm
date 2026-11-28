@@ -1,12 +1,14 @@
+import { createHash } from 'node:crypto'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { pathToFileURL } from 'node:url'
 
+import { InferenceSession } from 'onnxruntime-node'
 import { expect, it, vi } from 'vitest'
 
 import { buildVideoListingFromFetchedVideo } from '~/helpers/build-video-list.js'
-import { createVideoAppSelector } from '~/helpers/video-metadata/classify.js'
+import { createVideoAppSelector, selectVideoApps } from '~/helpers/video-metadata/classify.js'
 import { lineFeatures, pairFeatures, prepareLines } from '~/helpers/video-metadata/features.js'
 import parity from './prebuild/fixtures/video-features.json'
 
@@ -27,7 +29,15 @@ it( 'matches Python line and app preprocessing, including Unicode, neighboring l
     expectVector( pairFeatures( row, pair ).vector, expectedPair )
 } )
 
-const apps = [
+const catalog = entries => entries.map( ([name, slug]) => ({
+    name,
+    endpoint: '/app/' + slug,
+    status: 'native',
+    lastUpdated: { raw: '2026-11-20T17:00:00Z' },
+    category: { slug: ['logic-pro', 'ableton'].includes( slug ) ? 'music-and-audio-tools' : 'photo-and-graphic-tools' }
+}) )
+
+const apps = catalog( [
     ['AutoCAD', 'autocad'],
     ['instagram', 'instagram'],
     ['Lens', 'lens'],
@@ -37,13 +47,7 @@ const apps = [
     ['Cubase', 'cubase'],
     ['REAPER', 'reaper'],
     ['CleanMyMac', 'cleanmymac']
-].map( ([name, slug]) => ({
-    name,
-    endpoint: '/app/' + slug,
-    status: 'native',
-    lastUpdated: { raw: '2026-11-20T17:00:00Z' },
-    category: { slug: ['logic-pro', 'ableton'].includes( slug ) ? 'music-and-audio-tools' : 'photo-and-graphic-tools' }
-}) )
+] )
 
 function video ( title, description, chapters = [] ) {
     return {
@@ -74,7 +78,8 @@ it( 'publishes the reviewed AutoCAD link and drops collisions', async () => {
     const selector = await createVideoAppSelector( apps, { cachePath: null } )
     expect( selector ).not.toBeNull()
     try {
-        const listing = await buildVideoListingFromFetchedVideo( autocad, 'KoFPoW86XoQ', apps, selector )
+        const links = await selector.select( autocad, 'KoFPoW86XoQ' )
+        const listing = buildVideoListingFromFetchedVideo( autocad, 'KoFPoW86XoQ', apps, links )
         expect( listing.appLinks ).toEqual([{
             name: 'AutoCAD',
             endpoint: '/app/autocad',
@@ -96,7 +101,14 @@ it( 'recognizes both featured DAWs with no overrides and reuses only exact cache
         await selector.finish()
 
         const initial = JSON.parse( await readFile( cachePath, 'utf8' ) )
-        expect( initial ).toMatchObject( { version: 1, manifest: expect.stringMatching( /^[a-f0-9]{64}$/u ) } )
+        const dir = new URL( '../helpers/video-metadata/', import.meta.url )
+        const hash = bytes => createHash( 'sha256' ).update( bytes ).digest( 'hex' )
+        const manifest = await readFile( new URL( 'manifest.json', dir ) )
+        const sources = await Promise.all( [
+            'features.js', 'case-fold.json', 'title-rules.js', 'ambiguous-names.json', '../matching.js', 'classify.js'
+        ].map( file => readFile( new URL( file, dir ) ) ) )
+        const digest = createHash( 'sha256' ).update( manifest ).update( sources.map( hash ).join( '' ) ).digest( 'hex' )
+        expect( initial ).toMatchObject( { version: 1, digest } )
         expect( new Set( initial.videos.fixture.links ) ).toEqual( expected )
         selector = await createVideoAppSelector( apps, { cachePath } )
         expect( await selector.select( audio, 'fixture' ) ).toEqual( expected )
@@ -106,6 +118,13 @@ it( 'recognizes both featured DAWs with no overrides and reuses only exact cache
         const updated = JSON.parse( await readFile( cachePath, 'utf8' ) )
         expect( updated.videos.fixture.fingerprint ).not.toBe( initial.videos.fixture.fingerprint )
         expect( updated.videos.fixture.links ).toEqual( [] )
+
+        initial.digest = hash( manifest )
+        initial.videos.fixture.links = ['/app/logic-pro']
+        await writeFile( cachePath, JSON.stringify( initial ) )
+        selector = await createVideoAppSelector( apps, { cachePath } )
+        expect( await selector.select( audio, 'fixture' ) ).toEqual( expected )
+        await selector.finish()
     } finally {
         await rm( dir, { recursive: true, force: true } )
     }
@@ -123,14 +142,102 @@ it( 'uses the old matcher on missing or corrupt artifacts and still applies over
         await writeFile( join( dir, 'lines-lexical.onnx' ), 'corrupt' )
         const selector = await createVideoAppSelector( apps, { modelDirectory, cachePath: null } )
         expect( selector ).toBeNull()
-        expect( warning ).toHaveBeenCalledTimes( 2 )
+        const messages = warning.mock.calls.flat().join( '\n' )
+        expect( messages ).toContain( 'BUILD WARNING' )
+        expect( messages ).toContain( 'ENOENT' )
+        expect( messages ).toContain( 'Model checksum mismatch' )
 
         const fallback = await buildVideoListingFromFetchedVideo( autocad, 'unreviewed', apps, selector )
-        expect( fallback.appLinks ).toContainEqual( { name: 'Lens', endpoint: '/app/lens' } )
+        expect( fallback.appLinks.map( app => app.endpoint ) ).toEqual( ['/app/autocad', '/app/instagram'] )
         const reviewed = await buildVideoListingFromFetchedVideo( autocad, 'KoFPoW86XoQ', apps, selector )
         expect( reviewed.appLinks.map( app => app.endpoint ) ).toEqual( ['/app/autocad'] )
     } finally {
         warning.mockRestore()
         await rm( dir, { recursive: true, force: true } )
+    }
+} )
+
+it( 'keeps whole app names in titles and chapters and requires product context for ambiguous names', async () => {
+    const apps = catalog( [
+        ['instagram', 'instagram'], ['TG Pro', 'tg-pro'], ['NightOwl', 'nightowl'],
+        ['Vanilla', 'vanilla'], ['NodeJS', 'nodejs'], ['Blender', 'blender'], ['Python', 'python'],
+        ['CrossOver', 'crossover'], ['OBS', 'obs'], ['Xournal++', 'xournal'], ['Massive', 'massive'],
+        ['battery', 'battery'], ['Install', 'install'], ['Graphic', 'graphic'], ['Flow', 'flow'],
+        ['Comments', 'comments'], ['Preview', 'preview'], ['Studio', 'studio'], ['Better', 'better'],
+        ['Exodus', 'exodus'], ['Around', 'around'], ['CleanMyMac', 'cleanmymac']
+    ] )
+    const cases = [
+        [video( 'Install Instagram app on M1 MacBook Air', '' ), ['/app/instagram']],
+        [video( '5 Apps You NEED To Download on Your Mac', '', [
+            '0:14 TG Pro Temperature and Fan Control', '1:52 NightOwl', '6:13 Vanilla'
+        ] ), ['/app/tg-pro', '/app/nightowl', '/app/vanilla']],
+        [video( 'Is Apple Silicon M1 Ready for Developers?', '', ['02:19 - Python', '02:58 - Node.js'] ),
+            ['/app/python', '/app/nodejs']],
+        [video( 'The NEW M1 Macs 8GB vs 16GB', '', ['04:30 Blender 3D Render'] ), ['/app/blender']],
+        [video( 'Testing 6 Windows Games Under Crossover 25 Preview', '' ), ['/app/crossover']],
+        [video( 'OBS on Apple Silicon', '' ), ['/app/obs']],
+        [video( 'CrossOvers and Xournal++Portable', '', ['3:20 Node.jsx'] ), []],
+        [video( 'Massive Profits from Mac Studio', 'A better battery, install every graphic setting, comments',
+            ['0:30 Flow Z13', '0:50 Preview', '1:00 Python snake'] ), []],
+        [video( 'Vanilla ice cream', '', ['0:15 Vanilla'] ), []],
+        [video( 'Metro Exodus on an M1 Mac', '', ['2:00 playing around', '3:14 Sponsor CleanMyMac X'] ), []]
+    ]
+    const selections = await selectVideoApps( cases.map( ([input], index) => [String( index ), input] ), apps, { cachePath: null } )
+    cases.forEach( ([, expected], index) => expect( selections.get( String( index ) ) ).toEqual( new Set( expected ) ) )
+} )
+
+it( 'discards cached and newly scored results together if later inference fails', async () => {
+    const dir = await mkdtemp( join( process.env.TMPDIR ?? tmpdir(), 'video-metadata-' ) )
+    const cachePath = join( dir, 'decisions.json' )
+    const options = { cachePath }
+    const cached = ['cached', audio]
+    const scored = ['scored', video( 'Ableton on Apple Silicon', '' )]
+    const late = ['late', video( 'Music production on Apple Silicon', 'Testing Ableton on the Mac' )]
+    const warning = vi.spyOn( console, 'warn' ).mockImplementation( () => {} )
+
+    try {
+        expect( await selectVideoApps( [cached], apps, options ) ).toBeInstanceOf( Map )
+        const initial = await readFile( cachePath, 'utf8' )
+        const run = vi.fn().mockRejectedValue(
+            new Error( 'Inference failed mid-run', { cause: new Error( 'Native runtime cause' ) } )
+        )
+        const release = vi.fn()
+        const create = vi.spyOn( InferenceSession, 'create' ).mockResolvedValue( { run, release } )
+        try {
+            const result = await selectVideoApps( [cached, scored, late], apps, options )
+            expect( result ).toBeNull()
+            expect( run ).toHaveBeenCalledOnce()
+            expect( release ).toHaveBeenCalledTimes( 2 )
+            expect( await readFile( cachePath, 'utf8' ) ).toBe( initial )
+            expect( warning.mock.calls.flat() ).toEqual( expect.arrayContaining( [
+                'Classifier inference', 'Inference failed mid-run', 'Native runtime cause'
+            ] ) )
+
+            const fallback = buildVideoListingFromFetchedVideo( audio, cached[0], apps, result?.get( cached[0] ) )
+            expect( fallback.appLinks ).toContainEqual( { name: 'Cubase', endpoint: '/app/cubase' } )
+            expect( fallback.appLinks.every( app => !app.status ) ).toBe( true )
+        } finally {
+            create.mockRestore()
+        }
+    } finally {
+        warning.mockRestore()
+        await rm( dir, { recursive: true, force: true } )
+    }
+} )
+
+it( 'reports native runtime initialization errors as a build warning', async () => {
+    const cause = new Error( 'Cannot load native runtime binding' )
+    const create = vi.spyOn( InferenceSession, 'create' ).mockRejectedValue(
+        new Error( 'Native session could not start', { cause } )
+    )
+    const warning = vi.spyOn( console, 'warn' ).mockImplementation( () => {} )
+    try {
+        expect( await selectVideoApps( [['fixture', audio]], apps, { cachePath: null } ) ).toBeNull()
+        expect( warning.mock.calls.flat() ).toEqual( expect.arrayContaining( [
+            'Classifier initialization', 'Native session could not start', 'Cannot load native runtime binding'
+        ] ) )
+    } finally {
+        create.mockRestore()
+        warning.mockRestore()
     }
 } )

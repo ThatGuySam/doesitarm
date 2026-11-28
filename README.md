@@ -1027,11 +1027,14 @@ Unless otherwise noted, this list available under the [Creative Commons Attribut
 
 The API build checks the two bundled classifiers against
 [the manifest](helpers/video-metadata/manifest.json) and runs them with the
-optional Node runtime on CPU. A description-only match must occur on a line
-scored as content (cutoff 0.20854). Title and chapter evidence stays eligible.
-The app cutoff is 0.85. This favors precision for public links and leaves
-less certain matches out. The build logs a warning and uses the legacy
-whole-word matcher when the artifacts or runtime are unavailable.
+optional Node runtime on CPU. Whole app names in titles and chapters can
+qualify on their own. Short identifiers require the catalog spelling, and
+[ambiguous names](helpers/video-metadata/ambiguous-names.json) require
+product-specific context or a reviewed override. The model still checks
+description-only evidence with a content line cutoff of 0.20854 and an app
+cutoff of 0.85. If classifier initialization or inference fails, the build
+logs the cause and uses the legacy matcher with ambiguity checks for the
+entire catalog.
 
 Use [the override file](helpers/video-metadata/overrides.json) for reviewed
 corrections. Keys are case-sensitive YouTube IDs. Use canonical listing paths
@@ -1043,8 +1046,8 @@ The decision cache lives in
 `node_modules/.cache/doesitarm/video-app-links-v1.json`. Vercel's static
 builder caches files under `node_modules` on builds that reuse its cache.
 A cold build can regenerate the file. Each decision is keyed by video ID
-and the SHA-256 of its model inputs in a cache pinned to the manifest digest.
-Bump the cache version when changing the feature or decision logic.
+and the SHA-256 of its inputs. The cache digest includes the model manifest,
+preprocessing code, matching rules, and ambiguity list.
 
 ### Hosting the optional benchmark encoder
 

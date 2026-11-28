@@ -4,9 +4,14 @@ import { dirname } from 'node:path'
 
 import { matchesWholeWord } from '../matching.js'
 import { lineFeatures, pairFeatures, prepareLines, videoEvidence } from './features.js'
+import { directAliases, hasContextualAppEvidence, hasDirectAppEvidence, isAmbiguousName, isContentChapter } from './title-rules.js'
 
 const MODEL_DIR = new URL( './', import.meta.url )
 const CACHE_VERSION = 1
+// These files determine which evidence reaches the models or bypasses them.
+const CACHE_INPUTS = [
+    'features.js', 'case-fold.json', 'title-rules.js', 'ambiguous-names.json', '../matching.js', 'classify.js'
+]
 const BATCH_SIZE = 16
 const CACHE_PATH = 'node_modules/.cache/doesitarm/video-app-links-v1.json'
 const sha256 = value => createHash( 'sha256' ).update( value ).digest( 'hex' )
@@ -15,6 +20,7 @@ export function prepareVideoAppCatalog ( apps ) {
     return Array.from( apps, app => ( {
         name: app.name,
         endpoint: app.endpoint,
+        directAlias: directAliases.get( app.endpoint ),
         category: app.category.slug,
         needle: app.name.toLowerCase(),
         short: /^\S{1,6}$/u.test( app.name.trim() )
@@ -24,29 +30,41 @@ export function prepareVideoAppCatalog ( apps ) {
 export function buildCandidates ( row, description, catalog ) {
     const lowerTitle = row.title.toLowerCase()
     const lowerDescription = description.toLowerCase()
-    const chapters = row.chapters.map( text => [text, text.toLowerCase()] )
+    const chapterTexts = row.chapters.filter( isContentChapter )
+    const chapters = chapterTexts.map( text => [text, text.toLowerCase()] )
     const lines = row.lines.map( line => [line, line.text.toLowerCase()] )
-    const matches = ( needle, text ) => text.includes( needle ) && matchesWholeWord( needle, text )
+    const matches = ( needle, text ) => text.includes( needle ) && matchesWholeWord( needle, text, { strictEnd: true } )
 
     const searchable = [lowerTitle, lowerDescription, ...chapters.map( ( [, text] ) => text )].join( '\n' )
     return catalog.flatMap( ( app ) => {
-        const { needle } = app
-        if ( !needle || !searchable.includes( needle ) ) return []
+        const { needle, directAlias } = app
+        const aliasNeedle = directAlias?.toLowerCase()
+        const aliasMatch = aliasNeedle && searchable.includes( aliasNeedle )
+            && hasDirectAppEvidence( { name: directAlias, needle: aliasNeedle }, row.title, chapterTexts )
+        if ( !needle || ( !aliasMatch && !searchable.includes( needle ) ) ) return []
         const title = matches( needle, lowerTitle )
         const chapterHits = chapters.filter( ( [, text] ) => matches( needle, text ) )
+        const matchingChapters = chapterHits.map( ( [text] ) => text )
+        const direct = aliasMatch || ( ( title || matchingChapters.length > 0 )
+            && hasDirectAppEvidence( app, row.title, matchingChapters ) )
+        const ambiguous = isAmbiguousName( needle )
         const lineHits = lowerDescription.includes( needle )
-            ? lines.filter( ( [, text] ) => matches( needle, text ) )
+            ? lines.filter( ( [line, text] ) => matches( needle, text )
+                && ( !ambiguous || hasContextualAppEvidence( app, line.text ) ) )
             : []
-        if ( !title && chapterHits.length === 0 && lineHits.length === 0 ) return []
+        const modelTitle = !ambiguous && title
+        const modelChapters = ambiguous ? [] : matchingChapters
+        if ( !direct && !modelTitle && modelChapters.length === 0 && lineHits.length === 0 ) return []
         return [{
             name: app.name,
             endpoint: app.endpoint,
             category: app.category,
             short: app.short,
             baseline: true,
+            direct,
             fields: {
-                title,
-                chapters: chapterHits.map( ( [text] ) => text ),
+                title: modelTitle,
+                chapters: modelChapters,
                 lines: lineHits.map( ( [line] ) => line )
             }
         }]
@@ -68,7 +86,12 @@ async function readModels ( directory ) {
             threshold: entry.threshold
         }
     }
-    return { digest: sha256( data ), models }
+    const cacheKey = createHash( 'sha256' ).update( data )
+    for ( const file of CACHE_INPUTS ) {
+        const source = await readFile( new URL( file, MODEL_DIR ) )
+        cacheKey.update( sha256( source ) )
+    }
+    return { digest: cacheKey.digest( 'hex' ), models }
 }
 
 async function loadClassifier ( { models } ) {
@@ -113,9 +136,9 @@ async function loadClassifier ( { models } ) {
 
     return {
         async classify ( row, candidates ) {
-            if ( candidates.length === 0 ) return []
-            // Preserve title and chapter evidence even when a description line is dropped.
-            const needsLines = candidates.some( pair => !pair.fields.title && pair.fields.chapters.length === 0 )
+            const direct = candidates.filter( pair => pair.direct ).map( pair => pair.endpoint )
+            const remaining = candidates.filter( pair => !pair.direct )
+            const needsLines = remaining.some( pair => !pair.fields.title && pair.fields.chapters.length === 0 )
             const contentLines = new Set()
             if ( needsLines ) {
                 const prepared = prepareLines( row )
@@ -125,14 +148,14 @@ async function loadClassifier ( { models } ) {
                 } )
             }
 
-            const eligible = candidates.flatMap( pair => {
+            const eligible = remaining.flatMap( pair => {
                 const { fields } = pair
                 if ( !fields.title && !fields.chapters.length && !fields.lines.some( line => contentLines.has( line.n ) ) ) return []
                 const { vector, chipCollision } = pairFeatures( row, pair )
                 return chipCollision ? [] : [{ endpoint: pair.endpoint, vector }]
             } )
             const decisions = await score( 'pairs', eligible, pair => pair.vector )
-            return eligible.filter( ( _, i ) => decisions[i] ).map( pair => pair.endpoint )
+            return [...direct, ...eligible.filter( ( _, i ) => decisions[i] ).map( pair => pair.endpoint )]
         },
         close
     }
@@ -142,7 +165,7 @@ async function readCache ( path, digest ) {
     if ( !path ) return {}
     try {
         const cache = JSON.parse( await readFile( path, 'utf8' ) )
-        if ( cache.version === CACHE_VERSION && cache.manifest === digest && cache.videos && typeof cache.videos === 'object' ) {
+        if ( cache.version === CACHE_VERSION && cache.digest === digest && cache.videos && typeof cache.videos === 'object' ) {
             return cache.videos
         }
     } catch ( error ) {
@@ -155,11 +178,18 @@ async function writeCache ( path, digest, videos ) {
     const temp = path + '.' + randomUUID() + '.tmp'
     try {
         await mkdir( dirname( path ), { recursive: true } )
-        await writeFile( temp, JSON.stringify( { version: CACHE_VERSION, manifest: digest, videos } ) + '\n' )
+        await writeFile( temp, JSON.stringify( { version: CACHE_VERSION, digest, videos } ) + '\n' )
         await rename( temp, path )
     } catch {
         console.warn( '[Video app links] Could not write cache' )
         await rm( temp, { force: true } ).catch( () => {} )
+    }
+}
+
+function warnFallback ( stage, error ) {
+    console.warn( '[Video app links] BUILD WARNING: %s failed. Using the legacy app matcher for the entire catalog.', stage )
+    for ( let cause = error; cause; cause = cause.cause ) {
+        console.warn( '[Video app links] %s', cause.message ?? String( cause ) )
     }
 }
 
@@ -170,24 +200,19 @@ export async function createVideoAppSelector ( apps, {
     const started = performance.now()
     let bundle
     let classifier
-    let fallback = 0
-    let scored = 0
-    let hits = 0
-
-    const warnFallback = () => {
-        console.warn( '[Video app links] WARNING: build-time classifier unavailable. Using the legacy app matcher for uncached videos.' )
-    }
     try {
         bundle = await readModels( modelDirectory )
-    } catch {
-        warnFallback()
+        classifier = await loadClassifier( bundle )
+    } catch ( error ) {
+        warnFallback( 'Classifier initialization', error )
         return null
     }
 
     const catalog = prepareVideoAppCatalog( apps )
     const cached = await readCache( cachePath, bundle.digest )
     const videos = Object.create( null )
-    let inferenceFailed = false
+    let scored = 0
+    let hits = 0
 
     return {
         async select ( video, id ) {
@@ -202,30 +227,40 @@ export async function createVideoAppSelector ( apps, {
                 return new Set( previous.links )
             }
 
-            if ( !inferenceFailed ) {
-                try {
-                    classifier ??= await loadClassifier( bundle )
-                    const links = await classifier.classify( row, candidates )
-                    scored++
-                    videos[id] = { fingerprint, links }
-                    return new Set( links )
-                } catch {
-                    warnFallback()
-                    inferenceFailed = true
-                }
-            }
-
-            fallback++
-            return null
+            const links = await classifier.classify( row, candidates )
+            scored++
+            videos[id] = { fingerprint, links }
+            return new Set( links )
         },
 
-        async finish () {
-            await classifier?.close()
+        async finish ( { discard = false } = {} ) {
+            await classifier.close()
+            if ( discard ) return
+
             if ( cachePath && (scored > 0 || Object.keys( cached ).length !== hits) ) {
                 await writeCache( cachePath, bundle.digest, videos )
             }
-            console.log( '[Video app links] %d scored, %d cache hits, %d fallback, %d ms',
-                scored, hits, fallback, Math.round( performance.now() - started ) )
+            console.log( '[Video app links] %d scored, %d cache hits, %d ms',
+                scored, hits, Math.round( performance.now() - started ) )
         }
     }
+}
+
+export async function selectVideoApps ( entries, apps, options ) {
+    const selector = await createVideoAppSelector( apps, options )
+    if ( !selector ) return null
+
+    const selections = new Map()
+    try {
+        for ( const [id, video] of entries ) {
+            selections.set( id, await selector.select( video, id ) )
+        }
+    } catch ( error ) {
+        warnFallback( 'Classifier inference', error )
+        await selector.finish( { discard: true } )
+        return null
+    }
+
+    await selector.finish()
+    return selections
 }

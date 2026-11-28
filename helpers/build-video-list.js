@@ -6,7 +6,8 @@ import { getVideoEndpoint } from './app-derived.js'
 import parseDate from './parse-date'
 import { makeSlug } from './slug.js'
 import { youtubeVideoPath } from '~/helpers/api/youtube/build.js'
-import { createVideoAppSelector } from './video-metadata/classify.js'
+import { selectVideoApps } from './video-metadata/classify.js'
+import { hasDirectAppEvidence, isAmbiguousName, isContentChapter } from './video-metadata/title-rules.js'
 import overrides from './video-metadata/overrides.json' with { type: 'json' }
 
 
@@ -24,6 +25,13 @@ const inTimestamps = ( name, video ) => {
 
 const videoFeaturesApp = function (app, video) {
     const appFuzzyName = app.name.toLowerCase()
+    if ( isAmbiguousName( appFuzzyName ) ) {
+        return hasDirectAppEvidence(
+            { name: app.name, needle: appFuzzyName },
+            video.title,
+            video.timestamps.map( chapter => chapter.fullText ).filter( isContentChapter )
+        )
+    }
 
     if ( fuzzyMatchesWholeWord(appFuzzyName, video.title ) ) return true
 
@@ -134,13 +142,10 @@ const makeThumbnailData = function ( thumbnails, widthLimit = null ) {
     }
 }
 
-export async function buildVideoListingFromFetchedVideo ( fetchedVideo, videoId, applist, selector ) {
+const isPublicVideo = video => video.title !== 'Private video' && video.title !== 'Deleted video'
 
-    // Skip private videos
-    if (fetchedVideo.title === 'Private video') return
-
-    // Skip deleted videos
-    if (fetchedVideo.title === 'Deleted video') return
+export function buildVideoListingFromFetchedVideo ( fetchedVideo, videoId, applist, selected = null ) {
+    if ( !isPublicVideo( fetchedVideo ) ) return
 
     // Build video slug
     const slug = makeVideoSlug( fetchedVideo.title, videoId )
@@ -149,7 +154,6 @@ export async function buildVideoListingFromFetchedVideo ( fetchedVideo, videoId,
     // Generate new tag set based on api data
     const tags = generateVideoTags(fetchedVideo)
 
-    const selected = await selector?.select( fetchedVideo, videoId ) ?? null
     const { allow = [], deny = [] } = Object.hasOwn( overrides, videoId ) ? overrides[videoId] : {}
 
     for ( const app of applist ) {
@@ -197,17 +201,8 @@ export async function buildVideoListingFromFetchedVideo ( fetchedVideo, videoId,
 
 export default async function buildVideoList ( applist ) {
     const fetchedVideos = await fs.readJson( youtubeVideoPath )
-    const selector = await createVideoAppSelector( applist )
-    const videos = []
-
-    try {
-        for ( const [ videoId, fetchedVideo ] of Object.entries( fetchedVideos ) ) {
-            const video = await buildVideoListingFromFetchedVideo( fetchedVideo, videoId, applist, selector )
-            if ( video ) videos.push( video )
-        }
-    } finally {
-        await selector?.finish()
-    }
-
-    return videos.sort( byTimeThenNull )
+    const entries = Object.entries( fetchedVideos ).filter( ( [, video] ) => isPublicVideo( video ) )
+    const selections = await selectVideoApps( entries, applist )
+    return entries.map( ( [id, video] ) => buildVideoListingFromFetchedVideo( video, id, applist, selections?.get( id ) ) )
+        .sort( byTimeThenNull )
 }

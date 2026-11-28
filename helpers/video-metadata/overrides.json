@@ -6,5 +6,11 @@
   "dhcwBMd2vIc": {
     "allow": ["/app/ableton", "/app/logic-pro"],
     "deny": ["/app/cleanmymac", "/app/cubase", "/app/reaper"]
+  },
+  "Td1eCSNocLs": {
+    "deny": ["/app/private-internet-access"]
+  },
+  "OZRbyInhbkg": {
+    "deny": ["/app/cleanmymac"]
   }
 }
