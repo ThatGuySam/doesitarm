@@ -26,3 +26,14 @@ Pass `--published-on YYYY-MM-DD` when recording a known date of substantive publ
 The imported capability rows supply the host format documentation shown on product pages. Add a loader path to [host-loader-paths.json](../data/plugins/host-loader-paths.json) only when the relevant matrix sources cover it. Add the reviewed exact host profile to [host-profiles.json](../data/plugins/host-profiles.json). The gate in [host-compatibility.mjs](../helpers/plugins/host-compatibility.mjs) and its [fixtures](../test/plugin-hosts.node.mjs) show the required IDs, version, edition, role, insert context, loader, process CPU, supported OS range, hardware and requirements.
 
 Put the result in [host-outcomes.json](../data/plugins/host-outcomes.json), tied to the exact build, component, profile, and tested macOS build. Use a shareable source for reproduced discovery, instantiation and processing, or an explicit vendor qualification for the same build and setup. Record session recall separately. A reviewed blocking failure for the same configuration suppresses the match. The initial corpus has no qualified results.
+
+## Directory search
+
+`/audio-plugins` uses the same list layout as the `/kind/` pages. The input, chips and results run in `components/plugin-search.vue` over the compact records from `pluginRecords` in [catalog.mjs](../helpers/plugins/catalog.mjs). The grammar is in [search.mjs](../helpers/plugins/search.mjs).
+
+- Free words match product name, aliases and vendor name.
+- `format:vst3` (also `fmt:`), `vendor:distrho` (also `by:`, quote multi-word names) and `status:intel-only` (also `arch:`) become removable chips. Format chips are `au`, `auv2`, `auv3`, `vst`, `vst2`, `vst3`, `clap`, `aax` and `standalone`. Status chips are `native`, `universal`, `apple-silicon`, `intel-only` and `mixed`.
+- A finished bare word that spells a format, a status, or a vendor name becomes a chip. Quote a word to keep it as text. Suggestions offer formats, statuses and vendors while typing.
+- Several formats must all be present. Several vendors or statuses are alternatives. Status applies to the highlighted release, limited to the chosen formats when there are format chips.
+- The state lives in `?q=`. Filtered URLs are `noindex,follow` with the hub as canonical. The old `?format=&arch=&vendor=` links redirect with a 301.
+- Plug-in URLs have no trailing slash. Middleware redirects `/plugin/<slug>/`, `/audio-plugins/` and `/audio-plugins/page/N/`.

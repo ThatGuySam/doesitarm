@@ -12,7 +12,7 @@ Software listings are under `/app/`, `/game/`, and `/formula/` on https://doesit
 ## Browse
 
 - [Categories](https://doesitarm.com/categories/)
-- [Audio plug-ins](https://doesitarm.com/audio-plugins/) — Scanned macOS architecture and format evidence by product, with verified host configurations where available.
+- [Audio plug-ins](https://doesitarm.com/audio-plugins) — Scanned macOS architecture and format evidence by product, with verified host configurations where available.
 - [Games](https://doesitarm.com/games/)
 - [Homebrew](https://doesitarm.com/kind/homebrew)
 - [Devices](https://doesitarm.com/devices)

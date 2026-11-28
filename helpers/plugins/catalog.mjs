@@ -1,7 +1,7 @@
 import identity from '../../data/plugins/identity.json' with { type: 'json' }
 import catalog from '../../data/plugins.json' with { type: 'json' }
 
-export const directoryPath = '/audio-plugins/'
+export const directoryPath = '/audio-plugins'
 export const formats = {
     auv2: 'AU (AUv2)',
     auv3: 'AUv3',
@@ -33,13 +33,13 @@ export const productBySlug = new Map(products.map(product => [product.slug, prod
 export const productById = new Map(products.map(product => [product.id, product]))
 export const vendorFor = product => catalog.vendors[product.vendorId]
 export const assetFor = build => catalog.assets[build.assetId]
-export const productPath = product => `/plugin/${product.slug}/`
+export const productPath = product => `/plugin/${product.slug}`
 export function redirectForProductSlug (slug) {
     if (!Object.hasOwn(identity.redirects, slug)) return null
     return productPath(productBySlug.get(identity.redirects[slug]))
 }
 export const buildAnchor = build => `build-${build.id}`
-export const vendorPath = vendor => `${directoryPath}?vendor=${encodeURIComponent(vendor.slug)}`
+export const vendorPath = vendor => `${directoryPath}?q=${encodeURIComponent(`vendor:${vendor.slug}`)}`
 
 const formatOrder = Object.keys(formats)
 const previews = new Set(['publisher beta', 'rolling preview'])
@@ -132,3 +132,30 @@ export function matchesFilters (product, { vendor, format, arch }) {
         return group.builds.some(build => build.verdict === arch || (arch === 'native' && build.verdict === 'universal'))
     }))
 }
+
+// Compact projection the directory search runs over, in the browser as well as on the server.
+export const pluginRecords = products.map(product => {
+    const summary = productSummary(product)
+    const formatVerdicts = {}
+    for (const group of summary.release.formats) {
+        const known = formatVerdicts[group.format]
+        formatVerdicts[group.format] = known && known !== group.verdict ? 'mixed' : group.verdict
+    }
+    return {
+        slug: product.slug,
+        name: product.name,
+        aliases: product.aliases,
+        endpoint: productPath(product),
+        headline: summary.headline,
+        verdict: summary.verdict,
+        formats: productFormats(product),
+        formatVerdicts,
+        vendor: { slug: vendorFor(product).slug, name: vendorFor(product).name }
+    }
+})
+
+export const pluginVendors = vendors.map(vendor => ({
+    slug: vendor.slug,
+    name: vendor.name,
+    count: products.filter(product => vendorFor(product).slug === vendor.slug).length
+})).filter(vendor => vendor.count > 0)

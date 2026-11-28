@@ -10,7 +10,11 @@ import {
 // (legal), for every route. Keep in sync with netlify.toml when rules change.
 export const onRequest = defineMiddleware( async ( context, next ) => {
     const rule = getRedirectRule( context.url.pathname )
-    if ( rule ) return context.redirect( rule.to, rule.status )
+    if ( rule ) {
+        const keepSearch = rule.to.startsWith( '/audio-plugins' ) || rule.to.startsWith( '/plugin/' )
+
+        return context.redirect( keepSearch ? `${ rule.to }${ context.url.search }` : rule.to, rule.status )
+    }
 
     const response = await next()
 

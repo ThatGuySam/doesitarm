@@ -4,8 +4,6 @@ import { browsePlugins } from '~/helpers/plugins/browse.mjs'
 
 const browse = browsePlugins(Astro.url.searchParams, Astro.params.page)
 if (!browse) return Astro.rewrite('/404')
-if (browse.page === 1 || browse.hasFilters || Astro.url.searchParams.has('page')) {
-    return Astro.redirect(browse.pathname, 301)
-}
+if ('redirect' in browse) return Astro.redirect(browse.redirect, 301)
 ---
 <Browse browse={ browse } />

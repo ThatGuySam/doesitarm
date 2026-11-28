@@ -14,7 +14,10 @@ describe( 'site middleware', () => {
         [ '/app/obs-studio', '/app/obs/' ],
         [ '/app/obs-studio/', '/app/obs/' ],
         [ '/app/visual-studio-code', '/app/vs-code/' ],
-        [ '/app/visual-studio-code/', '/app/vs-code/' ]
+        [ '/app/visual-studio-code/', '/app/vs-code/' ],
+        [ '/plugin/dexed/', '/plugin/dexed' ],
+        [ '/audio-plugins/', '/audio-plugins' ],
+        [ '/audio-plugins/page/2/', '/audio-plugins/page/2' ]
     ])( 'redirects %s to %s', ( path, expectedLocation ) => {
         const rule = getRedirectRule( path )
 

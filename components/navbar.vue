@@ -230,7 +230,7 @@ export default {
                 {
                     emoji: '🎛️',
                     label: 'Audio plug-ins',
-                    url: '/audio-plugins/',
+                    url: '/audio-plugins',
                 },
                 {
                     emoji: '🧪',

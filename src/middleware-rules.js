@@ -16,7 +16,14 @@ const REDIRECTS = new Map([
     [ '/\u3002',                    { to: '/',                                    status: 301 } ],
 ])
 
+// Audio plug-in directory URLs have no trailing slash: /audio-plugins, /audio-plugins/page/2, /plugin/<slug>
+const PLUGIN_SLASH_PATTERN = /^(\/audio-plugins(?:\/page\/\d+)?|\/plugin\/[^/]+)\/+$/
+
 export function getRedirectRule ( pathname ) {
+    const slashed = pathname.match( PLUGIN_SLASH_PATTERN )
+
+    if ( slashed ) return { to: slashed[1], status: 301 }
+
     return REDIRECTS.get( pathname ) || null
 }
 

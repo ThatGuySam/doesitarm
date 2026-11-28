@@ -4,7 +4,7 @@ import capabilities from '../data/plugins/host-capabilities.json' with { type: '
 import {
     collectVerifiedHostMatches, qualifiesHostMatch, hostCapabilitiesForFormat, verifiedPluginsForHost
 } from '../helpers/plugins/host-compatibility.mjs'
-import { matchesFilters, productBySlug, productSummary, products, redirectForProductSlug } from '../helpers/plugins/catalog.mjs'
+import { directoryPath, matchesFilters, productBySlug, productPath, productSummary, products, redirectForProductSlug } from '../helpers/plugins/catalog.mjs'
 
 const sourceUrl = 'https://example.com/exact-test-record'
 
@@ -134,12 +134,67 @@ test('browse routes bound pagination and normalize shareable filters', async () 
     const { browsePlugins } = await import('../helpers/plugins/browse.mjs')
     const browse = (search = '', page) => browsePlugins(new URLSearchParams(search), page)
     assert.equal(browse().pageCount, 8)
-    assert.equal(browse('', '2').pathname, '/audio-plugins/page/2/')
-    assert.equal(browse('vendor=guitarml&arch=intel-only&format=aax').pathname,
-        '/audio-plugins/?format=aax&arch=intel-only&vendor=guitarml')
-    assert.ok(browse('vendor=guitarml&arch=intel-only&format=aax').products.some(product => product.slug === 'proteus'))
+    assert.equal(browse('', '2').pathname, '/audio-plugins/page/2')
+    assert.equal(browse('', '2').previousPage, '/audio-plugins')
+    assert.deepEqual(browse('', '1'), { redirect: '/audio-plugins' })
+    assert.deepEqual(browse('vendor=guitarml&arch=intel-only&format=aax'),
+        { redirect: '/audio-plugins?q=format%3Aaax+status%3Aintel-only+vendor%3Aguitarml' })
+    assert.ok(browse('q=format:aax status:intel-only vendor:guitarml').products.some(product => product.slug === 'proteus'))
+    assert.equal(browse('q=format:aax').pathname, '/audio-plugins?q=format%3Aaax')
+    assert.equal(browse('q=format:aax').hasQuery, true)
+    assert.deepEqual(browse('q=vst3', '2'), { redirect: '/audio-plugins?q=format%3Avst3' })
     assert.equal(browse('', '9'), null)
     assert.equal(browse('format=__proto__'), null)
+    assert.equal(browse('vendor=nobody'), null)
+})
+
+test('search grammar turns keywords into chips and keeps other words as text', async () => {
+    const { parseQuery, serializeQuery, searchRecords, suggest } = await import('../helpers/plugins/search.mjs')
+    const { pluginRecords, pluginVendors } = await import('../helpers/plugins/catalog.mjs')
+    const parse = (query, options) => parseQuery(query, { vendors: pluginVendors, ...options })
+    const distrho = pluginVendors.find(vendor => vendor.slug === 'distrho')
+    assert.ok(distrho)
+
+    assert.deepEqual(parse('format:vst3 vendor:distrho dexed'), {
+        chips: [{ kind: 'format', value: 'vst3' }, { kind: 'vendor', value: 'distrho' }], text: 'dexed'
+    })
+    assert.deepEqual(parse('vst3 intel-only').chips, [{ kind: 'format', value: 'vst3' }, { kind: 'status', value: 'intel-only' }])
+    assert.deepEqual(parse('distrho').chips, [{ kind: 'vendor', value: 'distrho' }])
+    assert.deepEqual(parse('format:nope reverb'), { chips: [], text: 'format:nope reverb' })
+    assert.deepEqual(parse('"native" reverb').chips, [])
+    // The unfinished last word never turns into a chip while typing.
+    assert.deepEqual(parse('vst3', { commitLast: false }), { chips: [], text: 'vst3' })
+    assert.deepEqual(parse('vst3 ', { commitLast: false }).chips, [{ kind: 'format', value: 'vst3' }])
+    assert.equal(serializeQuery(parse('vst3 vendor:distrho dexed')), 'format:vst3 vendor:distrho dexed')
+    assert.equal(serializeQuery(parse(serializeQuery(parse('au intel-only distrho synth')))), 'format:au status:intel-only vendor:distrho synth')
+
+    const names = state => searchRecords(pluginRecords, state).map(record => record.slug)
+    assert.ok(names({ chips: [{ kind: 'vendor', value: 'distrho' }] }).length > 1)
+    assert.ok(names({ text: 'dexed' }).includes('dexed'))
+    assert.equal(names({ text: 'dexed' })[0], 'dexed')
+    assert.deepEqual(names({ chips: [{ kind: 'status', value: 'intel-only' }], text: 'dexed' }), [])
+    assert.ok(names({ chips: [{ kind: 'format', value: 'aax' }, { kind: 'status', value: 'intel-only' }, { kind: 'vendor', value: 'guitarml' }] }).includes('proteus'))
+    assert.ok(names({ chips: [{ kind: 'status', value: 'intel-only' }] }).length >= 7)
+    assert.ok(names({ chips: [{ kind: 'status', value: 'native' }] }).includes('dexed'))
+    assert.ok(!names({ chips: [{ kind: 'status', value: 'apple-silicon' }] }).includes('dexed'))
+    assert.ok(names({ chips: [{ kind: 'status', value: 'universal' }] }).includes('dexed'))
+
+    assert.ok(suggest('dist', { vendors: pluginVendors }).some(item => item.kind === 'vendor' && item.value === 'distrho'))
+    assert.ok(suggest('vs', { vendors: pluginVendors }).some(item => item.kind === 'format' && item.value === 'vst3'))
+    assert.deepEqual(suggest('', { vendors: pluginVendors }), [])
+    assert.ok(!suggest('vst3', { vendors: pluginVendors, chips: [{ kind: 'format', value: 'vst3' }] }).some(item => item.value === 'vst3'))
+})
+
+test('plug-in URLs have no trailing slash', async () => {
+    const { getRedirectRule } = await import('../src/middleware-rules.js')
+    assert.equal(directoryPath, '/audio-plugins')
+    assert.equal(productPath(productBySlug.get('dexed')), '/plugin/dexed')
+    assert.deepEqual(getRedirectRule('/plugin/dexed/'), { to: '/plugin/dexed', status: 301 })
+    assert.deepEqual(getRedirectRule('/audio-plugins/'), { to: '/audio-plugins', status: 301 })
+    assert.deepEqual(getRedirectRule('/audio-plugins/page/2/'), { to: '/audio-plugins/page/2', status: 301 })
+    assert.equal(getRedirectRule('/plugin/dexed'), null)
+    assert.equal(getRedirectRule('/audio-plugins/page/2'), null)
+    assert.equal(getRedirectRule('/app/dexed/'), null)
 })
 
 test('search records and sitemap derive from the same canonical products', async () => {
@@ -152,13 +207,13 @@ test('search records and sitemap derive from the same canonical products', async
     assert.equal(pluginPagefindEntries().filter(entry => entry.route.startsWith('/plugin/')).length,
         entries.filter(entry => entry.route.startsWith('/plugin/')).length)
     for (const entry of pluginPagefindEntries()) assert.ok(urls.has(entry.route))
-    assert.ok(renderPluginSitemap(origin).includes('<loc>https://doesitarm.com/plugin/dexed/</loc>'))
+    assert.ok(renderPluginSitemap(origin).includes('<loc>https://doesitarm.com/plugin/dexed</loc>'))
     const index = addPluginSitemapToIndex('<sitemapindex><sitemap><loc>https://doesitarm.com/sitemap-0.xml</loc></sitemap></sitemapindex>', origin)
     assert.equal(addPluginSitemapToIndex(index, origin), index)
 })
 
 test('only explicitly recorded slug aliases redirect to a canonical product', () => {
-    assert.equal(redirectForProductSlug('decentsampler'), '/plugin/decent-sampler/')
+    assert.equal(redirectForProductSlug('decentsampler'), '/plugin/decent-sampler')
     assert.equal(redirectForProductSlug('constructor'), null)
     assert.equal(redirectForProductSlug('decent-sampler'), null)
 })
