@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "provenance": {
+    "evaluation": "2026-11-28 video metadata bake-off at 85de2ed",
+    "sampleSha256": "ff0eb5b3a0effd412c9bc099a798564fc9ea9a39071b59e79a3235a42940a",
+    "featureSourceSha256": "c6605398175019a32cb5f1be51562981071afeac44d83672ba69bb86ea5345b4",
+    "training": "Channel-split gold metadata labels, balanced logistic regression, no pretrained weights",
+    "license": "Apache-2.0"
+  },
+  "lines": {
+    "file": "lines-lexical.onnx",
+    "sha256": "23d8442da269c05b2754602f090a02451c42e445922cf15d0b17097f06c91a80",
+    "labels": ["boilerplate", "content", "gear_affiliate", "social_links", "sponsor"],
+    "positive": "content",
+    "threshold": 0.20854027569293976
+  },
+  "pairs": {
+    "file": "pairs-lexical.onnx",
+    "sha256": "396609162480352097fe7daec2bcb3707dfa085a92cf5bb2363520a79b304685",
+    "labels": ["collision", "featured", "mentioned", "social_boilerplate", "sponsor_affiliate"],
+    "positive": "featured",
+    "threshold": 0.85
+  }
+}

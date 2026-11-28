@@ -1,5 +1,4 @@
 import fs from 'fs-extra'
-import { PromisePool } from '@supercharge/promise-pool'
 
 import { fuzzyMatchesWholeWord } from './matching.js'
 import { byTimeThenNull } from './sort-list.js'
@@ -7,6 +6,8 @@ import { getVideoEndpoint } from './app-derived.js'
 import parseDate from './parse-date'
 import { makeSlug } from './slug.js'
 import { youtubeVideoPath } from '~/helpers/api/youtube/build.js'
+import { createVideoAppSelector } from './video-metadata/classify.js'
+import overrides from './video-metadata/overrides.json' with { type: 'json' }
 
 
 const inTimestamps = ( name, video ) => {
@@ -133,7 +134,7 @@ const makeThumbnailData = function ( thumbnails, widthLimit = null ) {
     }
 }
 
-export async function buildVideoListingFromFetchedVideo ( fetchedVideo, videoId, applist ) {
+export async function buildVideoListingFromFetchedVideo ( fetchedVideo, videoId, applist, selector ) {
 
     // Skip private videos
     if (fetchedVideo.title === 'Private video') return
@@ -148,15 +149,20 @@ export async function buildVideoListingFromFetchedVideo ( fetchedVideo, videoId,
     // Generate new tag set based on api data
     const tags = generateVideoTags(fetchedVideo)
 
-    for ( const app of applist ) {
-        if (videoFeaturesApp(app, fetchedVideo)) {
-            appLinks.push({
-                name: app.name,
-                endpoint: app.endpoint
-            })
+    const selected = await selector?.select( fetchedVideo, videoId ) ?? null
+    const { allow = [], deny = [] } = Object.hasOwn( overrides, videoId ) ? overrides[videoId] : {}
 
-            tags.add(app.category.slug)
-        }
+    for ( const app of applist ) {
+        if ( deny.includes( app.endpoint ) ) continue
+        const verified = allow.includes( app.endpoint ) || selected?.has( app.endpoint )
+        if ( !verified && ( selected !== null || !videoFeaturesApp( app, fetchedVideo ) ) ) continue
+
+        appLinks.push({
+            name: app.name,
+            endpoint: app.endpoint,
+            ...(verified ? { status: app.status || 'unknown', lastUpdated: app.lastUpdated?.raw ?? null } : {})
+        })
+        tags.add( app.category.slug )
     }
 
     // console.log('fetchedVideo.rawData.snippet', fetchedVideo.rawData.snippet)
@@ -189,31 +195,19 @@ export async function buildVideoListingFromFetchedVideo ( fetchedVideo, videoId,
     }
 }
 
-export default async function ( applist ) {
-
-    // const videosJsonUrl = process.env.VIDEO_SOURCE || `${process.env.VFUNCTIONS_URL}/videos.json`
-
-    // Fetch Commits
-    // const response = await fetch( videosJsonUrl )
-    // Extract commit from response data
-    const fetchedVideos = await fs.readJson( youtubeVideoPath )//response.data
-
+export default async function buildVideoList ( applist ) {
+    const fetchedVideos = await fs.readJson( youtubeVideoPath )
+    const selector = await createVideoAppSelector( applist )
     const videos = []
 
-    await PromisePool
-        .withConcurrency(1000)
-        .for( Object.entries( fetchedVideos ) )
-        .process(async ( [ videoId, fetchedVideo ], index, pool ) => {
-            const mappedVideo = await buildVideoListingFromFetchedVideo( fetchedVideo, videoId, applist )
-            // Skip if this video is not an object
-            if ( Object( mappedVideo ) !== mappedVideo ) return
+    try {
+        for ( const [ videoId, fetchedVideo ] of Object.entries( fetchedVideos ) ) {
+            const video = await buildVideoListingFromFetchedVideo( fetchedVideo, videoId, applist, selector )
+            if ( video ) videos.push( video )
+        }
+    } finally {
+        await selector?.finish()
+    }
 
-            videos.push( mappedVideo )
-        })
-
-    // console.log('videos', videos)
-
-    // publishedAt
-
-    return videos.sort(byTimeThenNull)
+    return videos.sort( byTimeThenNull )
 }

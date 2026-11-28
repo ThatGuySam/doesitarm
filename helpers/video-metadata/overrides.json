@@ -1,0 +1,10 @@
+{
+  "KoFPoW86XoQ": {
+    "allow": ["/app/autocad"],
+    "deny": ["/app/instagram", "/app/lens", "/app/m1"]
+  },
+  "dhcwBMd2vIc": {
+    "allow": ["/app/ableton", "/app/logic-pro"],
+    "deny": ["/app/cleanmymac", "/app/cubase", "/app/reaper"]
+  }
+}

@@ -1022,3 +1022,65 @@ Unless otherwise noted, this list available under the [Creative Commons Attribut
 <a href="https://github.com/ThatGuySam/doesitarm/graphs/contributors">
   <img class="dark-light" src="https://contrib.rocks/image?repo=ThatGuySam/doesitarm&anon=0&columns=21&max=100&r=true" />
 </a>
+
+## Build-time video app links
+
+The API build checks the two bundled classifiers against
+[the manifest](helpers/video-metadata/manifest.json) and runs them with the
+optional Node runtime on CPU. A description-only match must occur on a line
+scored as content (cutoff 0.20854). Title and chapter evidence stays eligible.
+The app cutoff is 0.85. This favors precision for public links and leaves
+less certain matches out. The build logs a warning and uses the legacy
+whole-word matcher when the artifacts or runtime are unavailable.
+
+Use [the override file](helpers/video-metadata/overrides.json) for reviewed
+corrections. Keys are case-sensitive YouTube IDs. Use canonical listing paths
+in the `allow` and `deny` arrays. Denies take precedence. The build applies
+overrides to fresh, cached, and fallback results. It copies compatibility
+status and date from the current catalog on every build.
+
+The decision cache lives in
+`node_modules/.cache/doesitarm/video-app-links-v1.json`. Vercel's static
+builder caches files under `node_modules` on builds that reuse its cache.
+A cold build can regenerate the file. Each decision is keyed by video ID
+and the SHA-256 of its model inputs in a cache pinned to the manifest digest.
+Bump the cache version when changing the feature or decision logic.
+
+### Hosting the optional benchmark encoder
+
+The current build uses the bundled classifiers. To stage the larger encoder
+for future benchmark ranking, fetch these pinned Hugging Face files and
+verify the bytes before putting them in R2. The same pinned URLs and hashes
+can serve as the download fallback after the R2 objects are published.
+The encoder is Apache-2.0. The proposed bucket is `doesitarm-build-models`.
+
+~~~bash
+set -euo pipefail
+bundle=$(mktemp -d "${TMPDIR:?}/doesitarm-encoder.XXXXXXXX")
+trap 'rm -r -- "$bundle"' EXIT
+hf=https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/751bff37182d3f1213fa05d7196b954e230abad9
+curl -fsSL "$hf/onnx/model_quantized.onnx" -o "$bundle/model_quantized.onnx"
+curl -fsSL "$hf/tokenizer.json" -o "$bundle/tokenizer.json"
+curl -fsSL "$hf/config.json" -o "$bundle/config.json"
+(
+  cd "$bundle"
+  sha256sum -c - <<'SUMS'
+afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1  model_quantized.onnx
+da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0  tokenizer.json
+7135149f7cffa1a573466c6e4d8423ed73b62fd2332c575bf738a0d033f70df7  config.json
+SUMS
+  curl -fsSL https://www.apache.org/licenses/LICENSE-2.0.txt -o LICENSE
+  printf '%s\n' \
+    'Source: https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2' \
+    "Quantized conversion: $hf" > NOTICE
+  sha256sum LICENSE NOTICE config.json model_quantized.onnx tokenizer.json > SHA256SUMS
+)
+
+# Run after Wrangler authentication is restored and the bucket exists.
+bucket=doesitarm-build-models
+digest=$(sha256sum "$bundle/SHA256SUMS" | cut -d ' ' -f 1)
+for file in LICENSE NOTICE config.json model_quantized.onnx tokenizer.json SHA256SUMS; do
+  pnpm exec wrangler r2 object put "$bucket/video-metadata/v1/$digest/encoder/$file" \
+    --remote --file "$bundle/$file"
+done
+~~~

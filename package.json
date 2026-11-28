@@ -166,5 +166,8 @@
     "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^4.1.0",
     "wrangler": "4.105.0"
+  },
+  "optionalDependencies": {
+    "onnxruntime-node": "1.31.1"
   }
 }
