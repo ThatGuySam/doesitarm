@@ -8,12 +8,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "Live 11.1+ Apple Silicon profile",
+    "versions": "Live 11.1 and later",
     "loaderScope": "ARM; Apple AU translation; legacy whole-host Rosetta",
     "status": "conditional",
     "sourceUrl": "https://help.ableton.com/hc/en-us/articles/4410323149074-Plug-ins-on-Mac-in-Live-11-1-and-later",
     "supportingSourceUrl": null,
-    "conditions": "Enable AUv2 and verify the exact component. Some Intel AUs need translated Live.",
+    "conditions": "Turn on AUv2 in Live and check the exact plug-in. Some Intel-only Audio Units need Live opened with Rosetta.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -25,12 +25,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "Live 11.2+; macOS 10.15+ format floor",
+    "versions": "Live 11.2 and later",
     "loaderScope": "ARM; no Intel bridge assumption",
     "status": "documented",
     "sourceUrl": "https://www.ableton.com/en/release-notes/live-11/",
     "supportingSourceUrl": "https://help.ableton.com/hc/en-us/articles/5937501570460-Supported-Plug-in-Formats",
-    "conditions": "11.2 versioned notes resolve conflicting 11.3 prose. Intersect with host OS support.",
+    "conditions": "Needs a macOS version that supports AUv3 (10.15 or later).",
     "checkedOn": "2026-11-27"
   },
   {
@@ -42,12 +42,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "Live 11.1+ native profile; VST3 since 10.1",
+    "versions": "Live 11.1 and later (VST3 since Live 10.1)",
     "loaderScope": "ARM native; x86_64 under translated Live if supported",
     "status": "conditional",
     "sourceUrl": "https://help.ableton.com/hc/en-us/articles/4410323149074-Plug-ins-on-Mac-in-Live-11-1-and-later",
     "supportingSourceUrl": null,
-    "conditions": "Enable the exact format. Native Live requires Apple Silicon VST2/VST3. Verify mode and OS on each claimed host build.",
+    "conditions": "Turn on the format in Live. Native Live needs Apple Silicon builds of VST2 and VST3 plug-ins. Check it on your Live version and macOS.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -59,12 +59,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "Live 11.1+ native profile; VST3 since 10.1",
+    "versions": "Live 11.1 and later (VST3 since Live 10.1)",
     "loaderScope": "ARM native; x86_64 under translated Live if supported",
     "status": "conditional",
     "sourceUrl": "https://help.ableton.com/hc/en-us/articles/4410323149074-Plug-ins-on-Mac-in-Live-11-1-and-later",
     "supportingSourceUrl": null,
-    "conditions": "Enable the exact format. Native Live requires Apple Silicon VST2/VST3. Verify mode and OS on each claimed host build.",
+    "conditions": "Turn on the format in Live. Native Live needs Apple Silicon builds of VST2 and VST3 plug-ins. Check it on your Live version and macOS.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -75,12 +75,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "8; earlier version-specific check",
+    "versions": "Acoustica 8; check earlier versions separately",
     "loaderScope": "ARM candidate; no bridge assumption",
     "status": "documented",
     "sourceUrl": "https://acondigital.com/help/acoustica8/using-audio-plug-ins/",
     "supportingSourceUrl": null,
-    "conditions": "This is standalone effect hosting. ARA/plug-in edition is a separate path.",
+    "conditions": "Covers effects in the standalone editor. The plug-in and ARA edition is a separate case.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -91,12 +91,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "8; earlier version-specific check",
+    "versions": "Acoustica 8; check earlier versions separately",
     "loaderScope": "ARM candidate; no bridge assumption",
     "status": "documented",
     "sourceUrl": "https://acondigital.com/help/acoustica8/using-audio-plug-ins/",
     "supportingSourceUrl": null,
-    "conditions": "This is standalone effect hosting. ARA/plug-in edition is a separate path.",
+    "conditions": "Covers effects in the standalone editor. The plug-in and ARA edition is a separate case.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -107,12 +107,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "8; earlier version-specific check",
+    "versions": "Acoustica 8; check earlier versions separately",
     "loaderScope": "ARM candidate; no bridge assumption",
     "status": "documented",
     "sourceUrl": "https://acondigital.com/help/acoustica8/using-audio-plug-ins/",
     "supportingSourceUrl": null,
-    "conditions": "This is standalone effect hosting. ARA/plug-in edition is a separate path.",
+    "conditions": "Covers effects in the standalone editor. The plug-in and ARA edition is a separate case.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -123,12 +123,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "Current docs; 24.0+ Rosetta retirement",
+    "versions": "Current Adobe docs; Audition 24.0 and later run natively only",
     "loaderScope": "ARM native; Intel Mac where supported",
     "status": "documented",
     "sourceUrl": "https://helpx.adobe.com/audition/using/adding-third-party-plug-ins.html",
     "supportingSourceUrl": "https://helpx.adobe.com/after-effects/desktop/get-started/technical-requirements/after-effects-apple-silicon.html",
-    "conditions": "Use Audio Plug-In Manager; 24.0+ general Adobe audio/video policy removes translated host mode. Verify the build, effect and OS.",
+    "conditions": "Manage plug-ins in Audio Plug-In Manager. From 24.0, Adobe audio and video apps no longer run under Rosetta. Check your version, the effect and macOS.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -139,12 +139,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "Current docs; 24.0+ Rosetta retirement",
+    "versions": "Current Adobe docs; Audition 24.0 and later run natively only",
     "loaderScope": "ARM native; Intel Mac where supported",
     "status": "documented",
     "sourceUrl": "https://helpx.adobe.com/audition/using/adding-third-party-plug-ins.html",
     "supportingSourceUrl": "https://helpx.adobe.com/after-effects/desktop/get-started/technical-requirements/after-effects-apple-silicon.html",
-    "conditions": "Use Audio Plug-In Manager; 24.0+ general Adobe audio/video policy removes translated host mode. Verify the build, effect and OS.",
+    "conditions": "Manage plug-ins in Audio Plug-In Manager. From 24.0, Adobe audio and video apps no longer run under Rosetta. Check your version, the effect and macOS.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -155,12 +155,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "Current docs; 24.0+ Rosetta retirement",
+    "versions": "Current Adobe docs; Audition 24.0 and later run natively only",
     "loaderScope": "ARM native; Intel Mac where supported",
     "status": "documented",
     "sourceUrl": "https://helpx.adobe.com/audition/using/adding-third-party-plug-ins.html",
     "supportingSourceUrl": "https://helpx.adobe.com/after-effects/desktop/get-started/technical-requirements/after-effects-apple-silicon.html",
-    "conditions": "Use Audio Plug-In Manager; 24.0+ general Adobe audio/video policy removes translated host mode. Verify the build, effect and OS.",
+    "conditions": "Manage plug-ins in Audio Plug-In Manager. From 24.0, Adobe audio and video apps no longer run under Rosetta. Check your version, the effect and macOS.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -172,12 +172,12 @@
       "effect",
       "sequence_render"
     ],
-    "versions": "2026 audio effects guide; exact minimum unresolved",
+    "versions": "2026 Adobe audio effects guide; first supported version unclear",
     "loaderScope": "Render/import sequence natively",
     "status": "conditional",
-    "sourceUrl": "https://helpx.adobe.com/no/media-encoder/desktop/encoding-quick-start-and-basics/adding-third-party-plugins.html",
+    "sourceUrl": "https://helpx.adobe.com/media-encoder/desktop/encoding-quick-start-and-basics/adding-third-party-plugins.html",
     "supportingSourceUrl": null,
-    "conditions": "Effects applied in Premiere and scanned for native sequence import/render. No generic insert claims.",
+    "conditions": "Audio effects applied in Premiere Pro are used when Media Encoder renders a Premiere sequence. Media Encoder has no plug-in insert of its own.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -189,12 +189,12 @@
       "effect",
       "sequence_render"
     ],
-    "versions": "2026 audio effects guide; exact minimum unresolved",
+    "versions": "2026 Adobe audio effects guide; first supported version unclear",
     "loaderScope": "Render/import sequence natively",
     "status": "conditional",
-    "sourceUrl": "https://helpx.adobe.com/no/media-encoder/desktop/encoding-quick-start-and-basics/adding-third-party-plugins.html",
+    "sourceUrl": "https://helpx.adobe.com/media-encoder/desktop/encoding-quick-start-and-basics/adding-third-party-plugins.html",
     "supportingSourceUrl": null,
-    "conditions": "Effects applied in Premiere and scanned for native sequence import/render. No generic insert claims.",
+    "conditions": "Audio effects applied in Premiere Pro are used when Media Encoder renders a Premiere sequence. Media Encoder has no plug-in insert of its own.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -206,12 +206,12 @@
       "effect",
       "sequence_render"
     ],
-    "versions": "2026 audio effects guide; exact minimum unresolved",
+    "versions": "2026 Adobe audio effects guide; first supported version unclear",
     "loaderScope": "Render/import sequence natively",
     "status": "conditional",
-    "sourceUrl": "https://helpx.adobe.com/no/media-encoder/desktop/encoding-quick-start-and-basics/adding-third-party-plugins.html",
+    "sourceUrl": "https://helpx.adobe.com/media-encoder/desktop/encoding-quick-start-and-basics/adding-third-party-plugins.html",
     "supportingSourceUrl": null,
-    "conditions": "Effects applied in Premiere and scanned for native sequence import/render. No generic insert claims.",
+    "conditions": "Audio effects applied in Premiere Pro are used when Media Encoder renders a Premiere sequence. Media Encoder has no plug-in insert of its own.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -222,12 +222,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "2.8.4+ translated family; 3.0 native beta observed",
+    "versions": "Amadeus Pro 2.8.4 and later; a native 3.0 beta exists",
     "loaderScope": "x86_64 whole-host Rosetta in v2; exact v3 profile required",
     "status": "conditional",
     "sourceUrl": "https://www.hairersoft.com/pro.html",
     "supportingSourceUrl": "https://www.hairersoft.com/forum/viewtopic.php?t=7999",
-    "conditions": "Confirm distributor build and selected effect context.",
+    "conditions": "Check the exact build you download and the effect you want to use.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -272,12 +272,12 @@
       "instrument",
       "MIDI where supported"
     ],
-    "versions": "Current manual and version-specific build",
+    "versions": "Current manual; depends on your Ardour build",
     "loaderScope": "ARM macOS 11+; no bridge assumption",
     "status": "conditional",
     "sourceUrl": "https://manual.ardour.org/working-with-plugins/",
     "supportingSourceUrl": "https://manual.ardour.org/preferences-and-session-properties/preferences-dialog/",
-    "conditions": "Check built-in format support and scanning preferences in the selected Mac build. CLAP pending in Nov 2026 maintainer discussion.",
+    "conditions": "Check that your Ardour download includes this format and that plug-in scanning is turned on in Preferences.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -290,12 +290,12 @@
       "instrument",
       "MIDI where supported"
     ],
-    "versions": "Current manual and version-specific build",
+    "versions": "Current manual; depends on your Ardour build",
     "loaderScope": "ARM macOS 11+; no bridge assumption",
     "status": "conditional",
     "sourceUrl": "https://manual.ardour.org/working-with-plugins/",
     "supportingSourceUrl": "https://manual.ardour.org/preferences-and-session-properties/preferences-dialog/",
-    "conditions": "Check built-in format support and scanning preferences in the selected Mac build. CLAP pending in Nov 2026 maintainer discussion.",
+    "conditions": "Check that your Ardour download includes this format and that plug-in scanning is turned on in Preferences.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -308,12 +308,12 @@
       "instrument",
       "MIDI where supported"
     ],
-    "versions": "Current manual and version-specific build",
+    "versions": "Current manual; depends on your Ardour build",
     "loaderScope": "ARM macOS 11+; no bridge assumption",
     "status": "conditional",
     "sourceUrl": "https://manual.ardour.org/working-with-plugins/",
     "supportingSourceUrl": "https://manual.ardour.org/preferences-and-session-properties/preferences-dialog/",
-    "conditions": "Check built-in format support and scanning preferences in the selected Mac build. CLAP pending in Nov 2026 maintainer discussion.",
+    "conditions": "Check that your Ardour download includes this format and that plug-in scanning is turned on in Preferences.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -326,12 +326,12 @@
       "instrument",
       "MIDI where supported"
     ],
-    "versions": "Current manual and version-specific build",
+    "versions": "Current manual; depends on your Ardour build",
     "loaderScope": "ARM macOS 11+; no bridge assumption",
     "status": "conditional",
     "sourceUrl": "https://manual.ardour.org/working-with-plugins/",
     "supportingSourceUrl": "https://manual.ardour.org/preferences-and-session-properties/preferences-dialog/",
-    "conditions": "Check built-in format support and scanning preferences in the selected Mac build. CLAP pending in Nov 2026 maintainer discussion.",
+    "conditions": "Check that your Ardour download includes this format and that plug-in scanning is turned on in Preferences.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -342,12 +342,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "3.2+ for modern realtime path; verify format and build",
+    "versions": "Audacity 3.2 and later; check the format and your build",
     "loaderScope": "ARM candidate; no bridge assumption",
     "status": "documented",
     "sourceUrl": "https://support.audacityteam.org/audio-editing/using-realtime-effects",
     "supportingSourceUrl": null,
-    "conditions": "Audio effects only for join. LADSPA/LV2 need separate artifact evidence. No VST instruments.",
+    "conditions": "Effects only. Audacity does not load plug-in instruments.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -358,12 +358,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "3.2+ for modern realtime path; verify format and build",
+    "versions": "Audacity 3.2 and later; check the format and your build",
     "loaderScope": "ARM candidate; no bridge assumption",
     "status": "documented",
     "sourceUrl": "https://support.audacityteam.org/audio-editing/using-realtime-effects",
     "supportingSourceUrl": null,
-    "conditions": "Audio effects only for join. LADSPA/LV2 need separate artifact evidence. No VST instruments.",
+    "conditions": "Effects only. Support depends on your Audacity build, so check it before relying on it.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -374,12 +374,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "3.2+ for modern realtime path; verify format and build",
+    "versions": "Audacity 3.2 and later; check the format and your build",
     "loaderScope": "ARM candidate; no bridge assumption",
     "status": "documented",
     "sourceUrl": "https://support.audacityteam.org/audio-editing/using-realtime-effects",
     "supportingSourceUrl": null,
-    "conditions": "Audio effects only for join. LADSPA/LV2 need separate artifact evidence. No VST instruments.",
+    "conditions": "Effects only. Support depends on your Audacity build, so check it before relying on it.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -390,12 +390,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "3.2+ for modern realtime path; verify format and build",
+    "versions": "Audacity 3.2 and later; check the format and your build",
     "loaderScope": "ARM candidate; no bridge assumption",
     "status": "documented",
     "sourceUrl": "https://support.audacityteam.org/audio-editing/using-realtime-effects",
     "supportingSourceUrl": null,
-    "conditions": "Audio effects only for join. LADSPA/LV2 need separate artifact evidence. No VST instruments.",
+    "conditions": "Effects only. Audacity does not load plug-in instruments.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -406,12 +406,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "3.2+ for modern realtime path; verify format and build",
+    "versions": "Audacity 3.2 and later; check the format and your build",
     "loaderScope": "ARM candidate; no bridge assumption",
     "status": "documented",
     "sourceUrl": "https://support.audacityteam.org/audio-editing/using-realtime-effects",
     "supportingSourceUrl": null,
-    "conditions": "Audio effects only for join. LADSPA/LV2 need separate artifact evidence. No VST instruments.",
+    "conditions": "Effects only. Audacity does not load plug-in instruments.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -422,12 +422,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "3.8.0 documents emulated AU; 3.8.11 separate host process",
+    "versions": "Audio Hijack 3.8.0 and later; 3.8.11 runs Audio Units in a separate process",
     "loaderScope": "ARM; documented translated reader where supported",
     "status": "conditional",
     "sourceUrl": "https://rogueamoeba.com/support/releasenotes/?product=Audio+Hijack",
     "supportingSourceUrl": "https://www.rogueamoeba.com/support/knowledgebase/?product=Audio+Hijack&showArticle=AH-Third-Party-Audio-Units",
-    "conditions": "Scope to Audio Unit Effects blocks and verified version/mode.",
+    "conditions": "Works in Audio Unit Effects blocks. Check your Audio Hijack version and how it runs.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -438,12 +438,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "AAX guide covers Media Composer; native release and edition qualification needed",
+    "versions": "AAX guide covers Media Composer; check your release and edition",
     "loaderScope": "ARM or Intel subject to exact software qualification",
     "status": "conditional",
     "sourceUrl": "https://resources.avid.com/SupportFiles/PT/Audio_Plug-Ins_Guide_2023.3.pdf",
     "supportingSourceUrl": null,
-    "conditions": "Require Media Composer effect/AudioSuite-specific qualification. Pro Tools certification, instrument and HDX do not transfer.",
+    "conditions": "Needs Media Composer effect and AudioSuite checks of its own. Pro Tools results, instruments and HDX hardware do not carry over.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -456,12 +456,12 @@
       "instrument",
       "AudioSuite"
     ],
-    "versions": "2023.3+ qualified native; 2022.12 public beta separate",
+    "versions": "Pro Tools 2023.3 and later run natively; 2022.12 was a public beta",
     "loaderScope": "ARM AAX or supported whole-host Rosetta with x86_64",
     "status": "conditional",
     "sourceUrl": "https://kb.avid.com/pkb/articles/en_US/Knowledge/Pro-Tools-Apple-Silicon-Support-FAQ",
     "supportingSourceUrl": "https://resources.avid.com/SupportFiles/PT/Audio_Plug-Ins_Guide_2023.3.pdf",
-    "conditions": "Require AAX Native/AudioSuite registration and use evidence. AAX DSP is hardware-specific. Observe actual host process mode.",
+    "conditions": "Check that the plug-in is registered as AAX Native or AudioSuite. AAX DSP needs Avid hardware. Check whether Pro Tools runs natively on your Mac.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -473,12 +473,12 @@
       "playback_instrument",
       "mixer_effect"
     ],
-    "versions": "2026.5 docs confirm existing support",
+    "versions": "Sibelius 2026.5 docs confirm existing support",
     "loaderScope": "ARM candidate; no bridge assumption",
     "status": "documented",
     "sourceUrl": "https://resources.avid.com/SupportFiles/Sibelius/2026.5/Whats_New_in_Sibelius.pdf",
     "supportingSourceUrl": null,
-    "conditions": "Check the exact Playback Configuration or Mixer scope and edition.",
+    "conditions": "Check where you load it (Playback Configuration or Mixer) and your edition.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -490,12 +490,12 @@
       "playback_instrument",
       "mixer_effect"
     ],
-    "versions": "2026.5 docs confirm existing support",
+    "versions": "Sibelius 2026.5 docs confirm existing support",
     "loaderScope": "ARM candidate; no bridge assumption",
     "status": "documented",
     "sourceUrl": "https://resources.avid.com/SupportFiles/Sibelius/2026.5/Whats_New_in_Sibelius.pdf",
     "supportingSourceUrl": null,
-    "conditions": "Check the exact Playback Configuration or Mixer scope and edition.",
+    "conditions": "Check where you load it (Playback Configuration or Mixer) and your edition.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -507,12 +507,12 @@
       "playback_instrument",
       "mixer_effect"
     ],
-    "versions": "2026.5+",
+    "versions": "Sibelius 2026.5 and later",
     "loaderScope": "ARM candidate; no bridge assumption",
     "status": "documented",
     "sourceUrl": "https://resources.avid.com/SupportFiles/Sibelius/2026.5/Whats_New_in_Sibelius.pdf",
     "supportingSourceUrl": null,
-    "conditions": "VST3 introduced in 2026.5.",
+    "conditions": "VST3 support was added in 2026.5.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -525,12 +525,12 @@
       "instrument",
       "note_effect"
     ],
-    "versions": "4.3+",
+    "versions": "Bitwig 4.3 and later",
     "loaderScope": "ARM candidate; no Intel CLAP bridge assumption",
     "status": "documented",
     "sourceUrl": "https://downloads.bitwig.com/4.3/Release-Notes-4.3.html",
     "supportingSourceUrl": null,
-    "conditions": "CLAP support includes per-note features. Check host and plug-in release for a given feature.",
+    "conditions": "CLAP support includes per-note features. Check that both your Bitwig and plug-in versions support the feature you need.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -542,12 +542,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "4.0+ native family; 4.0.1 notes",
+    "versions": "Bitwig 4.0 and later (see the 4.0.1 notes)",
     "loaderScope": "ARM; Intel via Bitwig’s documented separate loader",
     "status": "conditional",
     "sourceUrl": "https://downloads.bitwig.com/stable/4.0.1/Release-Notes-4.0.1.html",
     "supportingSourceUrl": "https://www.bitwig.com/learnings/plug-in-hosting-crash-protection-in-bitwig-studio-20/",
-    "conditions": "VST2.4 and VST3. Check hosting mode and Rosetta availability. No AU.",
+    "conditions": "Supports VST2.4 and VST3, not Audio Units. Check whether Bitwig runs natively or under Rosetta.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -559,12 +559,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "4.0+ native family; 4.0.1 notes",
+    "versions": "Bitwig 4.0 and later (see the 4.0.1 notes)",
     "loaderScope": "ARM; Intel via Bitwig’s documented separate loader",
     "status": "conditional",
     "sourceUrl": "https://downloads.bitwig.com/stable/4.0.1/Release-Notes-4.0.1.html",
     "supportingSourceUrl": "https://www.bitwig.com/learnings/plug-in-hosting-crash-protection-in-bitwig-studio-20/",
-    "conditions": "VST2.4 and VST3. Check hosting mode and Rosetta availability. No AU.",
+    "conditions": "Supports VST2.4 and VST3, not Audio Units. Check whether Bitwig runs natively or under Rosetta.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -576,12 +576,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "Current manual and selected host release",
+    "versions": "Current manual; check your host release",
     "loaderScope": "ARM candidate; AU bridging only with release evidence",
     "status": "conditional",
     "sourceUrl": "https://www.bluecataudio.com/Doc/Product_Axiom/",
     "supportingSourceUrl": null,
-    "conditions": "Axiom effect chain versus Tools instrument slots.",
+    "conditions": "Effects load in the Axiom effect chain and instruments in its Tools slots.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -593,12 +593,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "2.4+",
+    "versions": "Axiom 2.4 and later",
     "loaderScope": "ARM candidate",
     "status": "conditional",
     "sourceUrl": "https://www.bluecataudio.com/Doc/Product_Axiom/",
     "supportingSourceUrl": null,
-    "conditions": "Axiom effect chain versus Tools instrument slots.",
+    "conditions": "Effects load in the Axiom effect chain and instruments in its Tools slots.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -610,12 +610,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "Current manual and selected host release",
+    "versions": "Current manual; check your host release",
     "loaderScope": "ARM candidate; AU bridging only with release evidence",
     "status": "conditional",
     "sourceUrl": "https://www.bluecataudio.com/Doc/Product_Axiom/",
     "supportingSourceUrl": null,
-    "conditions": "Axiom effect chain versus Tools instrument slots.",
+    "conditions": "Effects load in the Axiom effect chain and instruments in its Tools slots.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -627,12 +627,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "Current manual and selected host release",
+    "versions": "Current manual; check your host release",
     "loaderScope": "ARM candidate; AU bridging only with release evidence",
     "status": "conditional",
     "sourceUrl": "https://www.bluecataudio.com/Doc/Product_Axiom/",
     "supportingSourceUrl": null,
-    "conditions": "Axiom effect chain versus Tools instrument slots.",
+    "conditions": "Effects load in the Axiom effect chain and instruments in its Tools slots.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -644,12 +644,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "Current manual and selected host release",
+    "versions": "Current manual; check your host release",
     "loaderScope": "ARM candidate; AU bridging only with release evidence",
     "status": "conditional",
     "sourceUrl": "https://www.bluecataudio.com/Doc/Product_PatchWork/",
     "supportingSourceUrl": null,
-    "conditions": "Use standalone PatchWork limitations for this page. Nested DAW route is separate.",
+    "conditions": "These notes cover standalone PatchWork. Using it inside a DAW is a separate case.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -661,12 +661,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "2.78+",
+    "versions": "PatchWork 2.78 and later",
     "loaderScope": "ARM candidate",
     "status": "conditional",
     "sourceUrl": "https://www.bluecataudio.com/Doc/Product_PatchWork/",
     "supportingSourceUrl": null,
-    "conditions": "Use standalone PatchWork limitations for this page. Nested DAW route is separate.",
+    "conditions": "These notes cover standalone PatchWork. Using it inside a DAW is a separate case.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -678,12 +678,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "Current manual and selected host release",
+    "versions": "Current manual; check your host release",
     "loaderScope": "ARM candidate; AU bridging only with release evidence",
     "status": "conditional",
     "sourceUrl": "https://www.bluecataudio.com/Doc/Product_PatchWork/",
     "supportingSourceUrl": null,
-    "conditions": "Use standalone PatchWork limitations for this page. Nested DAW route is separate.",
+    "conditions": "These notes cover standalone PatchWork. Using it inside a DAW is a separate case.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -695,12 +695,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "Current manual and selected host release",
+    "versions": "Current manual; check your host release",
     "loaderScope": "ARM candidate; AU bridging only with release evidence",
     "status": "conditional",
     "sourceUrl": "https://www.bluecataudio.com/Doc/Product_PatchWork/",
     "supportingSourceUrl": null,
-    "conditions": "Use standalone PatchWork limitations for this page. Nested DAW route is separate.",
+    "conditions": "These notes cover standalone PatchWork. Using it inside a DAW is a separate case.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -712,12 +712,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "11 legacy; 12–13 translated; 14+ opt in where shipped",
+    "versions": "Cubase 11 supports VST2; 12 and 13 run it in a translated mode; 14 and later need you to opt in where offered",
     "loaderScope": "x86_64 legacy; no native ARM path",
     "status": "conditional",
     "sourceUrl": "https://helpcenter.steinberg.de/hc/en-us/articles/31858223176210-Using-VST-2-Plug-ins-in-Cubase-Nuendo-14-and-newer",
     "supportingSourceUrl": "https://helpcenter.steinberg.de/hc/en-us/articles/32056309094290-Cubase-Nuendo-Using-the-native-Apple-Silicon-version",
-    "conditions": "Verify the released host build still has the VST2 option. Enable it from 14. General translation through macOS 27.",
+    "conditions": "Check that your Cubase build still has the VST2 option, and turn it on from Cubase 14. Rosetta translation is available through macOS 27.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -729,12 +729,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "12+ native; 11 Rosetta-only on Apple Silicon",
+    "versions": "Cubase 12 and later run natively; Cubase 11 on Apple Silicon needs Rosetta",
     "loaderScope": "ARM native or x86_64 in supported translated build",
     "status": "documented",
     "sourceUrl": "https://helpcenter.steinberg.de/hc/en-us/articles/32056309094290-Cubase-Nuendo-Using-the-native-Apple-Silicon-version",
     "supportingSourceUrl": null,
-    "conditions": "Verify host edition and OS. Use actual process mode; version 12 default differed.",
+    "conditions": "Check your edition and macOS, and whether Cubase is running natively or under Rosetta. Cubase 12 opened differently by default, so confirm how yours runs.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -745,12 +745,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "19.1 manual; verify later host build",
+    "versions": "Resolve 19.1 manual; check later builds",
     "loaderScope": "ARM candidate; no bridge assumption",
     "status": "documented",
     "sourceUrl": "https://documents.blackmagicdesign.com/UserManuals/DaVinci_Resolve_19_Reference_Manual.pdf",
     "supportingSourceUrl": null,
-    "conditions": "Fairlight effects; require compatible input/output configuration. Video OFX is a separate system.",
+    "conditions": "Covers Fairlight audio effects, which need a matching input and output setup. Video OFX plug-ins are a separate system.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -761,12 +761,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "19.1 manual; verify later host build",
+    "versions": "Resolve 19.1 manual; check later builds",
     "loaderScope": "ARM candidate; no bridge assumption",
     "status": "documented",
     "sourceUrl": "https://documents.blackmagicdesign.com/UserManuals/DaVinci_Resolve_19_Reference_Manual.pdf",
     "supportingSourceUrl": null,
-    "conditions": "Fairlight effects; require compatible input/output configuration. Video OFX is a separate system.",
+    "conditions": "Covers Fairlight audio effects, which need a matching input and output setup. Video OFX plug-ins are a separate system.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -777,12 +777,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "19.1 manual; verify later host build",
+    "versions": "Resolve 19.1 manual; check later builds",
     "loaderScope": "ARM candidate; no bridge assumption",
     "status": "documented",
     "sourceUrl": "https://documents.blackmagicdesign.com/UserManuals/DaVinci_Resolve_19_Reference_Manual.pdf",
     "supportingSourceUrl": null,
-    "conditions": "Fairlight effects; require compatible input/output configuration. Video OFX is a separate system.",
+    "conditions": "Covers Fairlight audio effects, which need a matching input and output setup. Video OFX plug-ins are a separate system.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -793,12 +793,12 @@
     "roles": [
       "playback_instrument"
     ],
-    "versions": "6.2 guide; opt in where supported",
+    "versions": "Dorico 6.2 guide; opt in where supported",
     "loaderScope": "x86_64 whole-host Rosetta on Apple Silicon",
     "status": "conditional",
     "sourceUrl": "https://www.steinberg.help/r/dorico-pro/6.2/en/dorico/topics/play_mode/play_mode_vst_instruments_allow_block_t.html",
     "supportingSourceUrl": null,
-    "conditions": "Check the allow-list and exact OS/host edition; native Apple Silicon mode uses VST3.",
+    "conditions": "Check Dorico's allow-list and your exact macOS and edition. Native Apple Silicon Dorico uses VST3.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -809,12 +809,12 @@
     "roles": [
       "playback_instrument"
     ],
-    "versions": "6.2 guide; 4 native family requires exact version review",
+    "versions": "Dorico 6.2 guide; check the exact version for Dorico 4 and later",
     "loaderScope": "ARM native VST3",
     "status": "documented",
     "sourceUrl": "https://www.steinberg.help/r/dorico-pro/6.2/en/dorico/topics/play_mode/play_mode_vst_midi_panel_r.html",
     "supportingSourceUrl": null,
-    "conditions": "Playback instrument context. Verify any mixer effect path separately.",
+    "conditions": "Covers playback instruments. Check any mixer effect use separately.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -825,12 +825,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "4.4+",
+    "versions": "Ecamm Live 4.4 and later",
     "loaderScope": "ARM candidate; bridge needs exact proof",
     "status": "conditional",
     "sourceUrl": "https://support.ecamm.com/en/articles/3280020-ecamm-modification-history",
     "supportingSourceUrl": "https://support.ecamm.com/en/articles/3324007-adjusting-sound-levels",
-    "conditions": "Audio Filters on primary/secondary mic or Interview guest audio. Requires an effect component.",
+    "conditions": "Works as an audio filter on the main or second microphone, or on interview guest audio. Needs an effect plug-in.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -841,12 +841,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "Apple Silicon support article; 12.4 current effect guide",
+    "versions": "Apple Silicon support article; Final Cut Pro 12.4 effects guide",
     "loaderScope": "ARM; Apple AU translation when supported",
     "status": "conditional",
     "sourceUrl": "https://support.apple.com/en-gb/102082",
     "supportingSourceUrl": "https://support.apple.com/guide/final-cut-pro/add-audio-effects-verb71ca88f/12.4/mac/26.6",
-    "conditions": "64-bit audio effects only. Use native Final Cut on Apple Silicon, with Apple AU translation where supported. Check mono/stereo slot and test.",
+    "conditions": "64-bit audio effects only. Use native Final Cut Pro on Apple Silicon, which loads Audio Units through Apple's translation where supported. Check the mono or stereo slot and test it.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -857,12 +857,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "Apple Silicon support article; 12.4 current effect guide",
+    "versions": "Apple Silicon support article; Final Cut Pro 12.4 effects guide",
     "loaderScope": "ARM; Apple AU translation when supported",
     "status": "conditional",
     "sourceUrl": "https://support.apple.com/en-gb/102082",
     "supportingSourceUrl": "https://support.apple.com/guide/final-cut-pro/add-audio-effects-verb71ca88f/12.4/mac/26.6",
-    "conditions": "64-bit audio effects only. Use native Final Cut on Apple Silicon, with Apple AU translation where supported. Check mono/stereo slot and test.",
+    "conditions": "64-bit audio effects only. Use native Final Cut Pro on Apple Silicon, which loads Audio Units through Apple's translation where supported. Check the mono or stereo slot and test it.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -874,12 +874,12 @@
       "playback_instrument",
       "effect"
     ],
-    "versions": "v25–27 Mac; verify exact supported macOS",
+    "versions": "Finale v25 to v27 on Mac; check your macOS",
     "loaderScope": "Legacy profile; verify native/translated mode in release",
     "status": "conditional",
     "sourceUrl": "https://makemusic.zendesk.com/hc/en-us/articles/225103168-Using-3rd-party-VST-AU-libraries-with-Finale-and-PrintMusic",
     "supportingSourceUrl": null,
-    "conditions": "Mac Audio Units Banks & Effects. Windows VST2 guidance does not apply.",
+    "conditions": "Covers Mac Audio Unit banks and effects. The Windows VST2 guidance does not apply.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -891,12 +891,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "20.8.4+ native family; current manual",
+    "versions": "FL Studio 20.8.4 and later (native); current manual",
     "loaderScope": "ARM; Apple AU translation; translated FL where supported",
     "status": "conditional",
     "sourceUrl": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_externalplugins.htm",
     "supportingSourceUrl": null,
-    "conditions": "64-bit AU and Verify plug-ins scan. No inferred MIDI-out or AUv3 support.",
+    "conditions": "64-bit Audio Units. Use Verify plug-ins to scan. MIDI out and AUv3 are not documented.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -908,12 +908,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "2024.1+",
+    "versions": "FL Studio 2024.1 and later",
     "loaderScope": "ARM candidate; no Intel CLAP bridge assumption",
     "status": "documented",
     "sourceUrl": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_externalplugins.htm",
     "supportingSourceUrl": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins_supported.htm",
-    "conditions": "Check exact wrapper behavior. Documented Intel VST bridge does not establish CLAP bridging.",
+    "conditions": "Check how FL Studio wraps your CLAP plug-in. Its Intel VST bridge does not apply to CLAP.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -925,12 +925,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "20.8.4+ native family; verify bridge in target release",
+    "versions": "FL Studio 20.8.4 and later (native); check the bridge in your release",
     "loaderScope": "ARM; Intel via FL VST bridge; translated FL where supported",
     "status": "conditional",
     "sourceUrl": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_externalplugins.htm",
     "supportingSourceUrl": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins_supported.htm",
-    "conditions": "Rescan in each mode. Verify exact format and process. Intel bridging is not native plug-in execution.",
+    "conditions": "Rescan plug-ins after changing mode and confirm the format. An Intel plug-in running through a bridge is not running natively.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -942,12 +942,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "20.8.4+ native family; verify bridge in target release",
+    "versions": "FL Studio 20.8.4 and later (native); check the bridge in your release",
     "loaderScope": "ARM; Intel via FL VST bridge; translated FL where supported",
     "status": "conditional",
     "sourceUrl": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_externalplugins.htm",
     "supportingSourceUrl": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins_supported.htm",
-    "conditions": "Rescan in each mode. Verify exact format and process. Intel bridging is not native plug-in execution.",
+    "conditions": "Rescan plug-ins after changing mode and confirm the format. An Intel plug-in running through a bridge is not running natively.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -959,12 +959,12 @@
       "effect",
       "playback_dsp"
     ],
-    "versions": "v2.6 release notes confirm AU DSP",
+    "versions": "foobar2000 2.6 release notes",
     "loaderScope": "ARM candidate; native Mac build supported",
     "status": "documented",
     "sourceUrl": "https://www.foobar2000.org/changelog-mac",
     "supportingSourceUrl": "https://www.foobar2000.org/?page=Overview",
-    "conditions": "Scope to audio DSP effects in the Mac player. Windows VST adapter does not qualify Mac builds.",
+    "conditions": "Audio effects (DSP) in the Mac player. The Windows VST adapter does not apply to Mac builds.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -976,12 +976,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "10.4.14 guide and Apple installation article",
+    "versions": "GarageBand 10.4.14 guide and Apple's installation article",
     "loaderScope": "ARM candidate; Intel bridge needs separate proof",
     "status": "conditional",
     "sourceUrl": "https://support.apple.com/en-us/102239",
     "supportingSourceUrl": "https://support.apple.com/guide/garageband/welcome/mac",
-    "conditions": "Enable Audio Units. Do not inherit Logic’s bridge rule or AUv3 claim.",
+    "conditions": "Turn on Audio Units. Logic Pro's bridging and AUv3 behavior do not carry over to GarageBand.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -993,12 +993,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "Plugin Alliance 4.x unlocked edition; pin exact build",
+    "versions": "Plugin Alliance 4.x unlocked edition; check your exact build",
     "loaderScope": "ARM or translated host depending on PA build",
     "status": "conditional",
     "sourceUrl": "https://gigperformer.com/docs/GP4/Gig%20Performer%204%20User%20Guide.pdf",
     "supportingSourceUrl": "https://test.gigperformer.com/docs/GP4UserManual/licensing-and-support-options.html",
-    "conditions": "Locked PA variant is limited to its own collection. Confirm the listed build is Unlocked and supports requested mode.",
+    "conditions": "The locked Plugin Alliance edition only loads its own collection. Confirm yours is the unlocked edition and supports the format you need.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1010,12 +1010,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "Plugin Alliance 4.x unlocked edition; pin exact build",
+    "versions": "Plugin Alliance 4.x unlocked edition; check your exact build",
     "loaderScope": "ARM or translated host depending on PA build",
     "status": "conditional",
     "sourceUrl": "https://gigperformer.com/docs/GP4/Gig%20Performer%204%20User%20Guide.pdf",
     "supportingSourceUrl": "https://test.gigperformer.com/docs/GP4UserManual/licensing-and-support-options.html",
-    "conditions": "Locked PA variant is limited to its own collection. Confirm the listed build is Unlocked and supports requested mode.",
+    "conditions": "The locked Plugin Alliance edition only loads its own collection. Confirm yours is the unlocked edition and supports the format you need.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1027,12 +1027,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "Plugin Alliance 4.x unlocked edition; pin exact build",
+    "versions": "Plugin Alliance 4.x unlocked edition; check your exact build",
     "loaderScope": "ARM or translated host depending on PA build",
     "status": "conditional",
     "sourceUrl": "https://gigperformer.com/docs/GP4/Gig%20Performer%204%20User%20Guide.pdf",
     "supportingSourceUrl": "https://test.gigperformer.com/docs/GP4UserManual/licensing-and-support-options.html",
-    "conditions": "Locked PA variant is limited to its own collection. Confirm the listed build is Unlocked and supports requested mode.",
+    "conditions": "The locked Plugin Alliance edition only loads its own collection. Confirm yours is the unlocked edition and supports the format you need.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1077,12 +1077,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "RX 10.4.0+ for VST3",
+    "versions": "RX 10 (see the RX 10.4.0 notes)",
     "loaderScope": "ARM native or x86_64 in supported mode",
     "status": "documented",
     "sourceUrl": "https://izotope.com/pages/release-notes/rx-standard",
     "supportingSourceUrl": null,
-    "conditions": "Offline selection-based module. Scope to RX 10 standalone Audio Editor and exact license/format.",
+    "conditions": "Works as an offline, selection-based module in the standalone RX 10 Audio Editor. Check your license and format.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1098,7 +1098,7 @@
     "status": "conditional",
     "sourceUrl": "https://izotope.com/pages/release-notes/rx-standard",
     "supportingSourceUrl": null,
-    "conditions": "Do not transfer newer RX version rules to RX 10.",
+    "conditions": "Newer RX versions' rules do not apply to RX 10.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1109,12 +1109,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "RX 10.4.0+ for VST3",
+    "versions": "RX 10.4.0 and later",
     "loaderScope": "ARM native or x86_64 in supported mode",
     "status": "documented",
     "sourceUrl": "https://izotope.com/pages/release-notes/rx-standard",
     "supportingSourceUrl": null,
-    "conditions": "Offline selection-based module. Scope to RX 10 standalone Audio Editor and exact license/format.",
+    "conditions": "Works as an offline, selection-based module in the standalone RX 10 Audio Editor. Check your license and format.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1127,12 +1127,12 @@
       "instrument",
       "MIDI where supported"
     ],
-    "versions": "Apple Silicon releases covered by Apple KB; verify exact version",
+    "versions": "Apple Silicon releases covered by Apple's support article; check your version",
     "loaderScope": "ARM; Apple AU translation; verified whole-host Rosetta workflows",
     "status": "conditional",
     "sourceUrl": "https://support.apple.com/en-gb/102082",
     "supportingSourceUrl": "https://support.apple.com/en-gb/121464",
-    "conditions": "Validated 64-bit components. ARA/version/session workflow is separate.",
+    "conditions": "Validated 64-bit components only. ARA and project workflows are a separate case.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1145,12 +1145,12 @@
       "instrument",
       "MIDI where supported"
     ],
-    "versions": "Apple Silicon releases covered by Apple KB; verify exact version",
+    "versions": "Apple Silicon releases covered by Apple's support article; check your version",
     "loaderScope": "ARM; Apple AU translation; verified whole-host Rosetta workflows",
     "status": "conditional",
     "sourceUrl": "https://support.apple.com/en-gb/102082",
     "supportingSourceUrl": "https://support.apple.com/en-gb/121464",
-    "conditions": "Validated 64-bit components. ARA/version/session workflow is separate.",
+    "conditions": "Validated 64-bit components only. ARA and project workflows are a separate case.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1162,12 +1162,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "Max 8.2+ native profile",
+    "versions": "Max 8.2 and later (native)",
     "loaderScope": "ARM or whole-host Rosetta in supported build",
     "status": "conditional",
     "sourceUrl": "https://docs.cycling74.com/reference/vst~/",
     "supportingSourceUrl": "https://docs.cycling74.com/legacy/max8/vignettes/apple_arm64",
-    "conditions": "Use the vst~ object; Max for Live nesting is separate. 64-bit matches only on modern macOS.",
+    "conditions": "Load plug-ins with the vst~ object. Max for Live is a separate case. 64-bit plug-ins only match on modern macOS.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1179,12 +1179,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "Max 8.2+ native profile",
+    "versions": "Max 8.2 and later (native)",
     "loaderScope": "ARM or whole-host Rosetta in supported build",
     "status": "conditional",
     "sourceUrl": "https://docs.cycling74.com/reference/vst~/",
     "supportingSourceUrl": "https://docs.cycling74.com/legacy/max8/vignettes/apple_arm64",
-    "conditions": "Use the vst~ object; Max for Live nesting is separate. 64-bit matches only on modern macOS.",
+    "conditions": "Load plug-ins with the vst~ object. Max for Live is a separate case. 64-bit plug-ins only match on modern macOS.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1196,12 +1196,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "Max 8.2+ native profile",
+    "versions": "Max 8.2 and later (native)",
     "loaderScope": "ARM or whole-host Rosetta in supported build",
     "status": "conditional",
     "sourceUrl": "https://docs.cycling74.com/reference/vst~/",
     "supportingSourceUrl": "https://docs.cycling74.com/legacy/max8/vignettes/apple_arm64",
-    "conditions": "Use the vst~ object; Max for Live nesting is separate. 64-bit matches only on modern macOS.",
+    "conditions": "Load plug-ins with the vst~ object. Max for Live is a separate case. 64-bit plug-ins only match on modern macOS.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1264,12 +1264,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "11.3 guide; VST3 introduced in 10.1",
+    "versions": "Digital Performer 11.3 guide; VST3 since 10.1",
     "loaderScope": "ARM from 11 family; no bridge assumption",
     "status": "conditional",
     "sourceUrl": "https://cdn-data.motu.com/manuals/software/dp/v113/Digital%20Performer%20Getting%20Started.pdf",
     "supportingSourceUrl": "https://cdn-data.motu.com/site/docs/dp/v10/DP101ReadMe.pdf",
-    "conditions": "Choose or individually enable the correct format. Verify exact component/edition and Apple Silicon loader.",
+    "conditions": "Pick or turn on the right format individually. Check the exact plug-in, edition and whether it runs on Apple Silicon.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1298,12 +1298,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "11.3 guide; VST3 introduced in 10.1",
+    "versions": "Digital Performer 11.3 guide; VST3 since 10.1",
     "loaderScope": "ARM from 11 family; no bridge assumption",
     "status": "conditional",
     "sourceUrl": "https://cdn-data.motu.com/manuals/software/dp/v113/Digital%20Performer%20Getting%20Started.pdf",
     "supportingSourceUrl": "https://cdn-data.motu.com/site/docs/dp/v10/DP101ReadMe.pdf",
-    "conditions": "Choose or individually enable the correct format. Verify exact component/edition and Apple Silicon loader.",
+    "conditions": "Pick or turn on the right format individually. Check the exact plug-in, edition and whether it runs on Apple Silicon.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1315,12 +1315,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "11.3 guide; VST3 introduced in 10.1",
+    "versions": "Digital Performer 11.3 guide; VST3 since 10.1",
     "loaderScope": "ARM from 11 family; no bridge assumption",
     "status": "conditional",
     "sourceUrl": "https://cdn-data.motu.com/manuals/software/dp/v113/Digital%20Performer%20Getting%20Started.pdf",
     "supportingSourceUrl": "https://cdn-data.motu.com/site/docs/dp/v10/DP101ReadMe.pdf",
-    "conditions": "Choose or individually enable the correct format. Verify exact component/edition and Apple Silicon loader.",
+    "conditions": "Pick or turn on the right format individually. Check the exact plug-in, edition and whether it runs on Apple Silicon.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1332,12 +1332,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "Current Mac guide; first CLAP build unresolved",
+    "versions": "Current Mac guide",
     "loaderScope": "ARM candidate; no bridge assumption",
     "status": "documented",
     "sourceUrl": "https://get.ntrack.com/help/manual.html?platform=mac",
     "supportingSourceUrl": "https://ntrack.com/specs.php",
-    "conditions": "Use exact host release with the documented format. Check instrument versus effect mode.",
+    "conditions": "Use a host release that documents the format. Check whether the plug-in is an instrument or an effect.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1349,12 +1349,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "Current Mac guide; first CLAP build unresolved",
+    "versions": "Current Mac guide; first release with CLAP unclear",
     "loaderScope": "ARM candidate; no bridge assumption",
     "status": "documented",
     "sourceUrl": "https://get.ntrack.com/help/manual.html?platform=mac",
     "supportingSourceUrl": "https://ntrack.com/specs.php",
-    "conditions": "Use exact host release with the documented format. Check instrument versus effect mode.",
+    "conditions": "Use a host release that documents the format. Check whether the plug-in is an instrument or an effect.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1366,12 +1366,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "Current Mac guide; first CLAP build unresolved",
+    "versions": "Current Mac guide",
     "loaderScope": "ARM candidate; no bridge assumption",
     "status": "documented",
     "sourceUrl": "https://get.ntrack.com/help/manual.html?platform=mac",
     "supportingSourceUrl": "https://ntrack.com/specs.php",
-    "conditions": "Use exact host release with the documented format. Check instrument versus effect mode.",
+    "conditions": "Use a host release that documents the format. Check whether the plug-in is an instrument or an effect.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1383,12 +1383,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "Current Mac guide; first CLAP build unresolved",
+    "versions": "Current Mac guide",
     "loaderScope": "ARM candidate; no bridge assumption",
     "status": "documented",
     "sourceUrl": "https://get.ntrack.com/help/manual.html?platform=mac",
     "supportingSourceUrl": "https://ntrack.com/specs.php",
-    "conditions": "Use exact host release with the documented format. Check instrument versus effect mode.",
+    "conditions": "Use a host release that documents the format. Check whether the plug-in is an instrument or an effect.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1400,12 +1400,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "11 legacy; 12–13 translated; 14+ opt in where shipped",
+    "versions": "Nuendo 11 supports VST2; 12 and 13 run it in a translated mode; 14 and later need you to opt in where offered",
     "loaderScope": "x86_64 legacy; no native ARM path",
     "status": "conditional",
     "sourceUrl": "https://helpcenter.steinberg.de/hc/en-us/articles/31858223176210-Using-VST-2-Plug-ins-in-Cubase-Nuendo-14-and-newer",
     "supportingSourceUrl": "https://helpcenter.steinberg.de/hc/en-us/articles/32056309094290-Cubase-Nuendo-Using-the-native-Apple-Silicon-version",
-    "conditions": "Verify the released host build still has the VST2 option. Enable it from 14. General translation through macOS 27.",
+    "conditions": "Check that your Nuendo build still has the VST2 option, and turn it on from Nuendo 14. Rosetta translation is available through macOS 27.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1417,12 +1417,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "12+ native; 11 Rosetta-only on Apple Silicon",
+    "versions": "Nuendo 12 and later run natively; Nuendo 11 on Apple Silicon needs Rosetta",
     "loaderScope": "ARM native or x86_64 in supported translated build",
     "status": "documented",
     "sourceUrl": "https://helpcenter.steinberg.de/hc/en-us/articles/32056309094290-Cubase-Nuendo-Using-the-native-Apple-Silicon-version",
     "supportingSourceUrl": null,
-    "conditions": "Verify host edition and OS. Use actual process mode; version 12 default differed.",
+    "conditions": "Check your edition and macOS, and whether Nuendo is running natively or under Rosetta. Nuendo 12 opened differently by default, so confirm how yours runs.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1433,12 +1433,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "33.0.3 tagged release; Mac filter documented",
+    "versions": "OBS 33.0.3; documented for Mac audio filters",
     "loaderScope": "Match OBS architecture; Intel edition only for Intel VST2",
     "status": "conditional",
     "sourceUrl": "https://obsproject.com/kb/vst-2-x-plugin-filter",
     "supportingSourceUrl": "https://github.com/obsproject/obs-studio/blob/33.0.3/plugins/CMakeLists.txt",
-    "conditions": "No MIDI control/input or shell VST. Unreleased VST3 source does not establish support in 33.0.3.",
+    "conditions": "VST2 only, with no MIDI input and no shell plug-ins. VST3 code in unreleased source does not mean 33.0.3 supports it.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1449,12 +1449,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "Version-specific changelog; exact Mac build needed",
+    "versions": "Check the changelog for your Mac build",
     "loaderScope": "ARM candidate; no bridge assumption",
     "status": "documented",
     "sourceUrl": "https://www.ocenaudio.com/update/ocenaudio64",
     "supportingSourceUrl": null,
-    "conditions": "Scope the evidence to Mac and effect workflow. Verify precise VST3 introduction before making minimum claims.",
+    "conditions": "Covers effects on Mac.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1465,12 +1465,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "Version-specific changelog; exact Mac build needed",
+    "versions": "Check the changelog for your Mac build",
     "loaderScope": "ARM candidate; no bridge assumption",
     "status": "documented",
     "sourceUrl": "https://www.ocenaudio.com/update/ocenaudio64",
     "supportingSourceUrl": null,
-    "conditions": "Scope the evidence to Mac and effect workflow. Verify precise VST3 introduction before making minimum claims.",
+    "conditions": "Covers effects on Mac. The first version with VST3 has not been confirmed.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1482,12 +1482,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "11.3 guide",
+    "versions": "Digital Performer 11.3 guide",
     "loaderScope": "ARM candidate; exact build and OS required",
     "status": "conditional",
     "sourceUrl": "https://cdn-data.motu.com/manuals/software/perflite/v113/Performer%20Lite%2011%20User%20Guide.pdf",
     "supportingSourceUrl": null,
-    "conditions": "Choose or enable the exact format. Hardware/license entitlement applies. DP tests do not transfer.",
+    "conditions": "Pick or turn on the exact format. Your hardware and license may be required. Digital Performer results do not carry over.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1499,12 +1499,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "11.3 guide",
+    "versions": "Digital Performer 11.3 guide",
     "loaderScope": "ARM candidate; exact build and OS required",
     "status": "conditional",
     "sourceUrl": "https://cdn-data.motu.com/manuals/software/perflite/v113/Performer%20Lite%2011%20User%20Guide.pdf",
     "supportingSourceUrl": null,
-    "conditions": "Choose or enable the exact format. Hardware/license entitlement applies. DP tests do not transfer.",
+    "conditions": "Pick or turn on the exact format. Your hardware and license may be required. Digital Performer results do not carry over.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1516,12 +1516,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "11.3 guide",
+    "versions": "Digital Performer 11.3 guide",
     "loaderScope": "ARM candidate; exact build and OS required",
     "status": "conditional",
     "sourceUrl": "https://cdn-data.motu.com/manuals/software/perflite/v113/Performer%20Lite%2011%20User%20Guide.pdf",
     "supportingSourceUrl": null,
-    "conditions": "Choose or enable the exact format. Hardware/license entitlement applies. DP tests do not transfer.",
+    "conditions": "Pick or turn on the exact format. Your hardware and license may be required. Digital Performer results do not carry over.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1533,12 +1533,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "Current 0.9793 family; verify edition",
+    "versions": "Bidule 0.9793 family; check your edition",
     "loaderScope": "ARM candidate; check Bidule and child process mode",
     "status": "conditional",
     "sourceUrl": "https://www.plogue.com/bidule/help/ch14.html",
     "supportingSourceUrl": "https://www.plogue.com/bidule/latest/",
-    "conditions": "Use standalone evidence to establish inner hosting. Some marketing lists Bidule’s outputs as a plug-in.",
+    "conditions": "Based on the standalone app, which hosts plug-ins inside it. Some marketing describes Bidule's own outputs as a plug-in, which is a different case.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1567,12 +1567,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "Current 0.9793 family; verify edition",
+    "versions": "Bidule 0.9793 family; check your edition",
     "loaderScope": "ARM candidate; check Bidule and child process mode",
     "status": "conditional",
     "sourceUrl": "https://www.plogue.com/bidule/help/ch14.html",
     "supportingSourceUrl": "https://www.plogue.com/bidule/latest/",
-    "conditions": "Use standalone evidence to establish inner hosting. Some marketing lists Bidule’s outputs as a plug-in.",
+    "conditions": "Based on the standalone app, which hosts plug-ins inside it. Some marketing describes Bidule's own outputs as a plug-in, which is a different case.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1584,12 +1584,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "Current 0.9793 family; verify edition",
+    "versions": "Bidule 0.9793 family; check your edition",
     "loaderScope": "ARM candidate; check Bidule and child process mode",
     "status": "conditional",
     "sourceUrl": "https://www.plogue.com/bidule/help/ch14.html",
     "supportingSourceUrl": "https://www.plogue.com/bidule/latest/",
-    "conditions": "Use standalone evidence to establish inner hosting. Some marketing lists Bidule’s outputs as a plug-in.",
+    "conditions": "Based on the standalone app, which hosts plug-ins inside it. Some marketing describes Bidule's own outputs as a plug-in, which is a different case.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1600,12 +1600,12 @@
     "roles": [
       "analysis_effect"
     ],
-    "versions": "v2 manual and current product page",
+    "versions": "Plugindoctor 2 manual and current product page",
     "loaderScope": "ARM candidate; verify analysis context",
     "status": "conditional",
     "sourceUrl": "https://ddmf.eu/plugindoctor/",
     "supportingSourceUrl": null,
-    "conditions": "Analysis of audio effects. AAX in which Plugindoctor ships is not an input hosting capability.",
+    "conditions": "Analyzes audio effects. The AAX version of Plugindoctor is a plug-in, not a host.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1616,12 +1616,12 @@
     "roles": [
       "analysis_effect"
     ],
-    "versions": "v2 manual and current product page",
+    "versions": "Plugindoctor 2 manual and current product page",
     "loaderScope": "ARM candidate; verify analysis context",
     "status": "conditional",
     "sourceUrl": "https://ddmf.eu/plugindoctor/",
     "supportingSourceUrl": null,
-    "conditions": "Analysis of audio effects. AAX in which Plugindoctor ships is not an input hosting capability.",
+    "conditions": "Analyzes audio effects. The AAX version of Plugindoctor is a plug-in, not a host.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1632,12 +1632,12 @@
     "roles": [
       "analysis_effect"
     ],
-    "versions": "v2 manual and current product page",
+    "versions": "Plugindoctor 2 manual and current product page",
     "loaderScope": "ARM candidate; verify analysis context",
     "status": "conditional",
     "sourceUrl": "https://ddmf.eu/plugindoctor/",
     "supportingSourceUrl": null,
-    "conditions": "Analysis of audio effects. AAX in which Plugindoctor ships is not an input hosting capability.",
+    "conditions": "Analyzes audio effects. The AAX version of Plugindoctor is a plug-in, not a host.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1648,12 +1648,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "2026 audio effects guide; verify exact build",
+    "versions": "2026 Adobe audio effects guide; check your build",
     "loaderScope": "ARM native for 24.0+ Adobe policy; Intel Mac where supported",
     "status": "documented",
     "sourceUrl": "https://helpx.adobe.com/premiere/desktop/use-premiere-with-other-apps/plug-ins.html",
     "supportingSourceUrl": "https://helpx.adobe.com/after-effects/desktop/get-started/technical-requirements/after-effects-apple-silicon.html",
-    "conditions": "Audio effects only. Confirm legacy VST with the targeted build.",
+    "conditions": "Audio effects only.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1664,12 +1664,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "2026 audio effects guide; verify exact build",
+    "versions": "2026 Adobe audio effects guide; check your build",
     "loaderScope": "ARM native for 24.0+ Adobe policy; Intel Mac where supported",
     "status": "documented",
     "sourceUrl": "https://helpx.adobe.com/premiere/desktop/use-premiere-with-other-apps/plug-ins.html",
     "supportingSourceUrl": "https://helpx.adobe.com/after-effects/desktop/get-started/technical-requirements/after-effects-apple-silicon.html",
-    "conditions": "Audio effects only. Confirm legacy VST with the targeted build.",
+    "conditions": "Audio effects only. Confirm that legacy VST works on your build.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1680,12 +1680,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "2026 audio effects guide; verify exact build",
+    "versions": "2026 Adobe audio effects guide; check your build",
     "loaderScope": "ARM native for 24.0+ Adobe policy; Intel Mac where supported",
     "status": "documented",
     "sourceUrl": "https://helpx.adobe.com/premiere/desktop/use-premiere-with-other-apps/plug-ins.html",
     "supportingSourceUrl": "https://helpx.adobe.com/after-effects/desktop/get-started/technical-requirements/after-effects-apple-silicon.html",
-    "conditions": "Audio effects only. Confirm legacy VST with the targeted build.",
+    "conditions": "Audio effects only.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1698,12 +1698,12 @@
       "instrument",
       "MIDI where supported"
     ],
-    "versions": "Universal build; exact release must be checked",
+    "versions": "Universal build; check your release",
     "loaderScope": "ARM or documented VST bridging where validated",
     "status": "conditional",
     "sourceUrl": "https://www.reaper.fm/about.php",
     "supportingSourceUrl": "https://dlx.reaper.fm/userguide/ReaperUserGuide786c.pdf",
-    "conditions": "Test bridge per format and architecture. AU translation is not inherited from a VST bridge.",
+    "conditions": "Test each format on your Mac. Audio Unit support does not follow automatically from VST bridging.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1716,12 +1716,12 @@
       "instrument",
       "MIDI where supported"
     ],
-    "versions": "6.71+",
+    "versions": "REAPER 6.71 and later",
     "loaderScope": "ARM candidate; Intel bridge not assumed",
     "status": "documented",
     "sourceUrl": "https://www.reaper.fm/userguide/REAPER%20main%20changes%20669%20to%20673.pdf",
     "supportingSourceUrl": "https://www.reaper.fm/about.php",
-    "conditions": "JSFX and REAPER extensions are separate ecosystems.",
+    "conditions": "JSFX and REAPER extensions are separate plug-in types.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1734,12 +1734,12 @@
       "instrument",
       "MIDI where supported"
     ],
-    "versions": "Universal build; exact release must be checked",
+    "versions": "Universal build; check your release",
     "loaderScope": "ARM or documented VST bridging where validated",
     "status": "conditional",
     "sourceUrl": "https://www.reaper.fm/about.php",
     "supportingSourceUrl": "https://dlx.reaper.fm/userguide/ReaperUserGuide786c.pdf",
-    "conditions": "Test bridge per format and architecture. AU translation is not inherited from a VST bridge.",
+    "conditions": "Test each format on your Mac. Audio Unit support does not follow automatically from VST bridging.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1752,12 +1752,12 @@
       "instrument",
       "MIDI where supported"
     ],
-    "versions": "Universal build; exact release must be checked",
+    "versions": "Universal build; check your release",
     "loaderScope": "ARM or documented VST bridging where validated",
     "status": "conditional",
     "sourceUrl": "https://www.reaper.fm/about.php",
     "supportingSourceUrl": "https://dlx.reaper.fm/userguide/ReaperUserGuide786c.pdf",
-    "conditions": "Test bridge per format and architecture. AU translation is not inherited from a VST bridge.",
+    "conditions": "Test each format on your Mac. Audio Unit support does not follow automatically from VST bridging.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1770,12 +1770,12 @@
       "instrument",
       "MIDI where supported"
     ],
-    "versions": "Universal build; exact release must be checked",
+    "versions": "Universal build; check your release",
     "loaderScope": "ARM or documented VST bridging where validated",
     "status": "conditional",
     "sourceUrl": "https://www.reaper.fm/about.php",
     "supportingSourceUrl": "https://dlx.reaper.fm/userguide/ReaperUserGuide786c.pdf",
-    "conditions": "Test bridge per format and architecture. AU translation is not inherited from a VST bridge.",
+    "conditions": "Test each format on your Mac. Audio Unit support does not follow automatically from VST bridging.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1787,12 +1787,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "VST3 12.5+; native 12.6+",
+    "versions": "VST3 from Reason 12.5; native from 12.6",
     "loaderScope": "ARM native or x86_64 whole-host Rosetta where supported",
     "status": "conditional",
     "sourceUrl": "https://www.reasonstudios.com/reason/updates/release-notes",
     "supportingSourceUrl": "https://help.reasonstudios.com/hc/en-us/articles/11294327356306-My-VSTs-are-missing-in-Reason-12-and-later-on-my-Apple-Silicon-Mac-what-s-up",
-    "conditions": "Standalone Reason only. Reason Rack Plugin and Rack Extensions use separate rules.",
+    "conditions": "Covers standalone Reason only. Reason Rack Plugin and Rack Extensions follow separate rules.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1804,12 +1804,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "VST3 12.5+; native 12.6+",
+    "versions": "VST3 from Reason 12.5; native from 12.6",
     "loaderScope": "ARM native or x86_64 whole-host Rosetta where supported",
     "status": "conditional",
     "sourceUrl": "https://www.reasonstudios.com/reason/updates/release-notes",
     "supportingSourceUrl": "https://help.reasonstudios.com/hc/en-us/articles/11294327356306-My-VSTs-are-missing-in-Reason-12-and-later-on-my-Apple-Silicon-Mac-what-s-up",
-    "conditions": "Standalone Reason only. Reason Rack Plugin and Rack Extensions use separate rules.",
+    "conditions": "Covers standalone Reason only. Reason Rack Plugin and Rack Extensions follow separate rules.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1825,7 +1825,7 @@
     "status": "conditional",
     "sourceUrl": "https://info.soundminer.com/docs/dsp-rack",
     "supportingSourceUrl": null,
-    "conditions": "64-bit AU2 and VST2.4 in DSPRack. No instrument implication.",
+    "conditions": "Loads 64-bit AU2 and VST2.4 in DSPRack. Instruments are not covered.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1841,7 +1841,7 @@
     "status": "conditional",
     "sourceUrl": "https://info.soundminer.com/docs/dsp-rack",
     "supportingSourceUrl": null,
-    "conditions": "64-bit AU2 and VST2.4 in DSPRack. No instrument implication.",
+    "conditions": "Loads 64-bit AU2 and VST2.4 in DSPRack. Instruments are not covered.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1852,12 +1852,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "5.2.0 documents emulated AU; 5.3.0 separate host process",
+    "versions": "SoundSource 5.2.0 and later; 5.3.0 runs Audio Units in a separate process",
     "loaderScope": "ARM; separate AU process and Intel translation on supported versions",
     "status": "conditional",
     "sourceUrl": "https://rogueamoeba.com/support/releasenotes/?product=&product=SoundSource",
     "supportingSourceUrl": "https://rogueamoeba.com/support/manuals/soundsource/?page=audio-unit-effects",
-    "conditions": "Effects only. Check target release and OS availability of named mode.",
+    "conditions": "Effects only. Check your version and macOS.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1869,12 +1869,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "5.4+ native; Pro 7 docs",
+    "versions": "Studio One 5.4 and later (native); Pro 7 docs",
     "loaderScope": "ARM native; Apple AU translation; supported translated Studio One",
     "status": "conditional",
     "sourceUrl": "https://support.presonus.com/hc/en-us/articles/29252556213773-Studio-One-Pro-7-How-can-I-get-my-3rd-party-plug-ins-to-show-up-in-Studio-One",
     "supportingSourceUrl": "https://support.presonus.com/hc/en-us/articles/29252407194509-Studio-One-Pro-7-Support-for-Apple-Silicon-Macs-everything-you-need-to-know",
-    "conditions": "Match edition and enabled format. Native Intel-only VST unavailable. Keep Fender Studio Pro version as a reviewed alias/edition.",
+    "conditions": "Match your edition and the format you turned on. Intel-only VST plug-ins do not load natively. Fender Studio Pro versions are treated as the same app.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1886,12 +1886,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "Studio One Pro 7.0.0 introduced CLAP",
+    "versions": "Studio One Pro 7.0.0 and later",
     "loaderScope": "ARM candidate; no Intel bridge assumption",
     "status": "documented",
     "sourceUrl": "https://assets.ctfassets.net/b7gl3dxk4jyc/2RnD4exKaDajTrR1zGj9kh/2e44026185d2625d34fde7d10c702d57/Studio_One_7_-_Release_Notes.pdf",
     "supportingSourceUrl": "https://feedback-software.fender.com/feedback/139438",
-    "conditions": "Pro edition. Verify the target macOS and host build and the matching plug-in component.",
+    "conditions": "Pro edition only. Check your macOS, your Studio One build and the matching plug-in.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1903,12 +1903,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "5.4+ native; Pro 7 docs",
+    "versions": "Studio One 5.4 and later (native); Pro 7 docs",
     "loaderScope": "ARM native; Apple AU translation; supported translated Studio One",
     "status": "conditional",
     "sourceUrl": "https://support.presonus.com/hc/en-us/articles/29252556213773-Studio-One-Pro-7-How-can-I-get-my-3rd-party-plug-ins-to-show-up-in-Studio-One",
     "supportingSourceUrl": "https://support.presonus.com/hc/en-us/articles/29252407194509-Studio-One-Pro-7-Support-for-Apple-Silicon-Macs-everything-you-need-to-know",
-    "conditions": "Match edition and enabled format. Native Intel-only VST unavailable. Keep Fender Studio Pro version as a reviewed alias/edition.",
+    "conditions": "Match your edition and the format you turned on. Intel-only VST plug-ins do not load natively. Fender Studio Pro versions are treated as the same app.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1920,12 +1920,12 @@
       "effect",
       "instrument"
     ],
-    "versions": "5.4+ native; Pro 7 docs",
+    "versions": "Studio One 5.4 and later (native); Pro 7 docs",
     "loaderScope": "ARM native; Apple AU translation; supported translated Studio One",
     "status": "conditional",
     "sourceUrl": "https://support.presonus.com/hc/en-us/articles/29252556213773-Studio-One-Pro-7-How-can-I-get-my-3rd-party-plug-ins-to-show-up-in-Studio-One",
     "supportingSourceUrl": "https://support.presonus.com/hc/en-us/articles/29252407194509-Studio-One-Pro-7-Support-for-Apple-Silicon-Macs-everything-you-need-to-know",
-    "conditions": "Match edition and enabled format. Native Intel-only VST unavailable. Keep Fender Studio Pro version as a reviewed alias/edition.",
+    "conditions": "Match your edition and the format you turned on. Intel-only VST plug-ins do not load natively. Fender Studio Pro versions are treated as the same app.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1936,12 +1936,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "32.5+ exhibits all listed formats; check earlier release separately",
+    "versions": "TwistedWave 32.5 and later; check earlier versions separately",
     "loaderScope": "ARM candidate; no bridge assumption",
     "status": "documented",
     "sourceUrl": "https://twistedwave.com/store/changes?platform=mac",
     "supportingSourceUrl": "https://twistedwave.com/mac",
-    "conditions": "Batch/selection processing. Match official Mac build rather than browser or iOS editions.",
+    "conditions": "Batch and selection processing. Use the official Mac app, not the browser or iOS editions.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1952,12 +1952,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "32.5+ exhibits all listed formats; check earlier release separately",
+    "versions": "TwistedWave 32.5 and later; check earlier versions separately",
     "loaderScope": "ARM candidate; no bridge assumption",
     "status": "documented",
     "sourceUrl": "https://twistedwave.com/store/changes?platform=mac",
     "supportingSourceUrl": "https://twistedwave.com/mac",
-    "conditions": "Batch/selection processing. Match official Mac build rather than browser or iOS editions.",
+    "conditions": "Batch and selection processing. Use the official Mac app, not the browser or iOS editions.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -1968,12 +1968,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "32.5+ exhibits all listed formats; check earlier release separately",
+    "versions": "TwistedWave 32.5 and later; check earlier versions separately",
     "loaderScope": "ARM candidate; no bridge assumption",
     "status": "documented",
     "sourceUrl": "https://twistedwave.com/store/changes?platform=mac",
     "supportingSourceUrl": "https://twistedwave.com/mac",
-    "conditions": "Batch/selection processing. Match official Mac build rather than browser or iOS editions.",
+    "conditions": "Batch and selection processing. Use the official Mac app, not the browser or iOS editions.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -2040,7 +2040,7 @@
     "status": "conditional",
     "sourceUrl": "https://autoupdate.virtualdj.com/manuals/virtualdj/appendix/optionslist.html",
     "supportingSourceUrl": "https://virtualdj.com/products/virtualdj/changelog.html",
-    "conditions": "Require exact effect/instrument and deck context. Check hardware and license if required.",
+    "conditions": "Check the exact effect or instrument and deck. Hardware and license may be required.",
     "checkedOn": "2026-11-27"
   },
   {
@@ -2099,12 +2099,12 @@
     "roles": [
       "effect"
     ],
-    "versions": "Wirecast resource guide; verify target release",
+    "versions": "Wirecast resource guide; check your release",
     "loaderScope": "ARM candidate; native or translated mode needs exact release evidence",
     "status": "documented",
     "sourceUrl": "https://www.telestream.net/pdfs/technical/Wirecast-VST-Plugins-Resource-Guide.pdf",
     "supportingSourceUrl": null,
-    "conditions": "VST3 effects only on audio sources. No VSTi.",
+    "conditions": "VST3 effects on audio sources only. No VST instruments.",
     "checkedOn": "2026-11-27"
   }
 ]

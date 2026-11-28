@@ -172,7 +172,9 @@ export const dawAppSlugs = [
     'acoustica', 'amadeus-pro', 'avid-sibelius', 'dorico', 'blue-cats-axiom', 'blue-cats-patchwork',
     'gigperformer4-pa-full', 'izotope-rx-10', 'max', 'mixbus32c-7', 'motu-digital-performer',
     'ocenaudio', 'performer-lite', 'plogue-bidule', 'soundminer-v5pro', 'twistedwave',
-    'wavelab-pro-100', 'wavepad-audio-editor', 'vienna-ensemble-pro', 'vienna-ensemble-pro-au3'
+    'wavelab-pro-100', 'wavepad-audio-editor', 'vienna-ensemble-pro', 'vienna-ensemble-pro-au3',
+    // MuseScore 4 loads VST3 instruments and effects in its mixer (musescore.org handbook)
+    'musescore'
 ]
 
 // Audio apps outside Music and Audio Tools (many come from app scans and have
@@ -193,7 +195,34 @@ export const audioAppSlugs = [
     'steven-slate-audio-center', 'uad-meter-and-control-panel', 'avid-link', 'synthtribe',
     'ezdrummer', 'ezdrummer-3', 'ezkeys', 'ezkeys-2', 'ezmix', 'ezbass', 'toontrack-solo',
     'apogee-maestro-2', 'apogee-control-2', 'saffire-mixcontrol', 'totalmixfx', 'cuemix-fx',
-    'cuemix-5', 'mpkmini-mk2-editor', 'mediahuman-audio-converter', 'vienna-synchron-pianos', 'play'
+    'cuemix-5', 'mpkmini-mk2-editor', 'vienna-synchron-pianos', 'play',
+    // Instruments, samplers, amp modelers, plug-in installers and vendor managers found
+    // uncategorized in the app list (reviewed 2026-11-28 by vendor and bundle id)
+    'sampletank-3', 'sampletank-4', 'sampletank-3-instruments-installer', 'sampletron-2',
+    'modo-drum', 'modo-bass', 'modo-bass-2', 'amplitube-4', 'syntronik', 'syntronik-2',
+    'philharmonik-2', 't-racks-5', 'arc-4', 'string-studio-vs-3', 'multiphonics-cv-3-synth',
+    'aas-player', 'pure-synth-platinum', 'fm-tines-2', 'initial-808-studio-ii', 'initial-slicer',
+    'pianoteq-7', 'essential-keyboard-collection', 'decentsampler', 'neuralampmodeler',
+    'archetype-plini', 'archetype-cory-wong', 'archetype-nolly', 'fortin-cali-suite', 'clavinet',
+    'uviworkstation', 'uvi-portal', 'cfx-concert-grand', 'pod-farm-2', 'line-6-license-manager',
+    'tonex', 'tonelib-gfx', 'amped-vx30', 'ravegenerator3', 'ujam', 'vadi-sound-library',
+    'plugsearch', 'analog-four', 'stylusrmx', 'muse-hub', 'ua-mixer-engine', 'adsr-sample-manager',
+    'sonarworks-soundid-listen', 'soundid-reference', 'antelope-launcher', 'revoice-pro',
+    'vocaloid5-editor'
+]
+
+// Audio utilities that belong in Music and Audio Tools but do not load plug-ins or run
+// plug-in sessions: converters, taggers, rippers, analyzers, MIDI utilities, notation and
+// practice apps, mixer editors and hardware control panels. They get the category, no card.
+export const audioUtilitySlugs = [
+    'musicbrainz-picard', 'the-tagger', 'dbpoweramp-music-converter', 'freac-free-audio-converter',
+    'mp3gain-express', 'openaudible', 'uvr', 'spek', 'sonic-visualiser', 'supercollider', 'cabbage',
+    'pd', 'midi-monitor', 'sysex-librarian', 'qmidi-pro', 'aria-maestosa', 'radiologik-dj',
+    'radiologik-scheduler', 'guitar-pro-7', 'guitar-pro-8', 'soundly', 'hauptwerk',
+    'room-eq-wizard', 'x32-edit', 'm32-edit', 'ax8-edit', 'pod-go-edit', 'components',
+    'rode-connect', 'rode-central', 'shureplus-motiv', 'smaart', 'eucontrol', 'motu-audio-setup',
+    'motu-smpte-setup', 'audio-midi-setup', 'melodyne-uninstaller', 'uninstall-ua-software',
+    'remove-soundtoys'
 ]
 
 // Playback, listening, practice and standalone diagnostics were reviewed by app.
@@ -202,7 +231,12 @@ const studioAuditExcludedSlugs = new Set([
     'airfoil', 'auralia-5-student', 'bitperfect', 'capo', 'colibri', 'colibri-dac-dsd-test',
     'foobar2000', 'forscore', 'fretello', 'instuner', 'kugoumusic', 'midi-player',
     'motu-audio-tools', 'noizio', 'pine-player', 'silicio', 'somafm', 'tunesart',
-    'ultimate-guitar-chords-and-tabs', 'whatson'
+    'ultimate-guitar-chords-and-tabs', 'whatson',
+    // Converters, taggers, rippers and utilities that do not host plug-ins (reviewed 2026-11-28)
+    'mp3tag', 'to-mp3-converter', 'audio-converter-pro', 'mediahuman-audio-converter',
+    'easyringtones', 'audiobook-builder', 'doggiebox', 'metadatics', 'piezo',
+    'x-lossless-decoder-xld', 'vinylstudio', 'mixed-in-key-10', 'staventabs', 'fission',
+    ...audioUtilitySlugs
 ])
 const uninstallerPattern = /^(?:remove[ -])|\buninstall(?:er)?\b/
 
