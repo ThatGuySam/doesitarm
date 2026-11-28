@@ -39,6 +39,8 @@ request that is already closed.
 
 Use the current [PR template](../.github/PULL_REQUEST_TEMPLATE/app_addition_template.md) for listing format, ordering, status wording, and supported-version requirements. Use the matching [request](../.github/ISSUE_TEMPLATE/app-request-template.yml) or [update](../.github/ISSUE_TEMPLATE/app-update-template.yml) form for issue completeness. Check the existing README category, duplicates, and related contributions.
 
+Plug-in requests arrive through the [plug-in request form](../.github/ISSUE_TEMPLATE/plugin-request.yml) with the `New Plug-in Request` label, opened from the buttons on [/audio-plugins](https://doesitarm.com/audio-plugins). Triage them with the same evidence, duplicate and follow-up rules; plug-in listings are not README app entries.
+
 - Before adding or renaming a README entry, check the name against other listings and follow the [app name collision rules](app-name-collisions.md). A README name absorbs every scan it matches, which can remove another app's page.
 - Confirm the exact product, edition, platform, and aliases before using evidence. Related products, successors, host apps, plugins, and ARM guest images do not establish one another's compatibility.
 - Open the official app/download page and compatibility evidence. Confirm that the evidence supports the stated architecture, app version, and stable or prerelease channel. Distinguish native or universal binaries from translation support. Identify official, community, and source builds and the installation path covered. Source builds can be valid when they are normal for that app's users; community evidence does not establish an official stable release.
