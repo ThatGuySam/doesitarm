@@ -790,6 +790,161 @@
           "url": "https://support.apple.com/en-us/108052"
         }
       ]
+    },
+    {
+      "name": "2026 Mac Studio with M5 Max or M5 Ultra",
+      "shortName": "Mac Studio",
+      "slug": "2026-mac-studio-m5-max-m5-ultra",
+      "endpoint": "/device/2026-mac-studio-m5-max-m5-ultra",
+      "type": "mac-apple-silicon",
+      "releaseYear": 2026,
+      "chips": [
+        "M5 Max",
+        "M5 Ultra"
+      ],
+      "listed": true,
+      "productUrl": "https://www.apple.com/mac-studio/specs/",
+      "description": "The 2026 Mac Studio is a compact desktop with M5 Max or M5 Ultra, up to 512GB of unified memory, four rear Thunderbolt 5 ports, and 10Gb Ethernet.",
+      "seoTitle": "Mac Studio M5 Max and M5 Ultra app support (2026)",
+      "seoDescription": "Check native and Rosetta app reports for the 2026 Mac Studio with M5 Max or M5 Ultra, plus its memory, Thunderbolt 5 ports, display support, and storage limits.",
+      "intro": [
+        "Mac Studio is Apple’s compact desktop for sustained pro work, and the 2026 models use M5 Max or M5 Ultra instead of a laptop chip. It has no built-in display or battery, so the choice is about chip tier, memory, and which external displays and storage you connect.",
+        "For app compatibility, the first check is the same as on any Mac with Apple silicon: Native and Universal Mac apps run without Rosetta, and Intel-only app reports rely on Apple’s Rosetta compatibility layer while it remains available."
+      ],
+      "facts": [
+        {
+          "label": "Chip options",
+          "value": "M5 Max with an 18-core CPU, or M5 Ultra with a 30-core CPU"
+        },
+        {
+          "label": "GPU options",
+          "value": "32 or 40 cores on M5 Max; 64 or 80 cores on M5 Ultra"
+        },
+        {
+          "label": "Unified memory",
+          "value": "36GB to 128GB on M5 Max; 96GB to 512GB on M5 Ultra"
+        },
+        {
+          "label": "Storage",
+          "value": "512GB to 8TB SSD with M5 Max; 1TB to 16TB SSD with M5 Ultra"
+        },
+        {
+          "label": "Rear ports",
+          "value": "Four Thunderbolt 5 ports, two USB-A, HDMI 2.1, 10Gb Ethernet, and a headphone jack"
+        },
+        {
+          "label": "Front ports",
+          "value": "Two USB-C ports on M5 Max or two Thunderbolt 5 ports on M5 Ultra, plus an SDXC card slot"
+        },
+        {
+          "label": "External displays",
+          "value": "Up to five with M5 Max or up to eight with M5 Ultra"
+        },
+        {
+          "label": "Size and weight",
+          "value": "3.7 by 7.7 by 7.7 inches; 6.0 pounds with M5 Max or 8.0 pounds with M5 Ultra"
+        },
+        {
+          "label": "Wireless",
+          "value": "Apple N1 chip with Wi-Fi 7 and Bluetooth 6"
+        },
+        {
+          "label": "Model identifiers",
+          "value": "Mac17,14 and Mac17,15"
+        }
+      ],
+      "comparison": {
+        "heading": "Mac Studio versus the 16-inch MacBook Pro for workstation tasks",
+        "body": "Mac Studio pairs the M5 Max with an M5 Ultra option, a far higher memory ceiling, and a desktop port layout with 10Gb Ethernet. The 16-inch MacBook Pro keeps the XDR display and battery, so it suits work that has to travel.",
+        "href": "/device/2026-macbook-pro-16-inch-m5-pro-m5-max"
+      },
+      "decisionGuide": {
+        "heading": "Read the Mac Studio chip tier before comparing app results",
+        "summary": "An app that is native on one Mac Studio is native on the other, but the M5 Ultra changes how much memory, GPU, and display bandwidth a heavy project can use. Match the compatibility report to the chip and memory you plan to buy.",
+        "points": [
+          "M5 Max tops out at 128GB of unified memory, while M5 Ultra starts at 96GB and reaches 512GB for very large scenes, datasets, or local models.",
+          "Display support follows the chip: up to five external displays with M5 Max and up to eight with M5 Ultra.",
+          "Apple lists the two models with different front ports, so check whether front Thunderbolt 5 or USB-C suits your drives and capture gear."
+        ]
+      },
+      "buyerProfile": {
+        "primaryReason": "Sustained desktop performance and memory capacity for studio work that does not need to be portable.",
+        "evidenceSummary": "Apple positions Mac Studio as a compact desktop for demanding creative and technical workloads, with a chip and memory range that extends beyond the laptops. This profile follows that positioning and Apple’s published specifications, not independent benchmark data.",
+        "useCases": [
+          {
+            "label": "Video and film finishing",
+            "description": "Editing, grading, and encoding projects that benefit from the extra media engines and memory bandwidth."
+          },
+          {
+            "label": "3D, animation, and rendering",
+            "description": "Modeling, simulation, and rendering scenes that need a high GPU core count and large unified memory."
+          },
+          {
+            "label": "Music and audio production",
+            "description": "Large sample libraries and plug-in sessions in a quiet desktop with many ports."
+          },
+          {
+            "label": "Software development and local AI",
+            "description": "Big builds, virtual machines, and local model work that scale with memory capacity."
+          }
+        ],
+        "appCategories": [
+          {
+            "slug": "video-and-motion-tools",
+            "rotationOffset": 0,
+            "label": "Video and motion",
+            "description": "Editing, grading, compositing, and encoding for high-resolution projects."
+          },
+          {
+            "slug": "3d-and-architecture",
+            "rotationOffset": 1,
+            "label": "3D and animation",
+            "description": "Modeling, sculpting, simulation, and rendering tools for GPU-heavy scenes."
+          },
+          {
+            "slug": "music-and-audio-tools",
+            "rotationOffset": 1,
+            "label": "Music and audio",
+            "description": "Digital audio workstations, instruments, and plug-in hosts for studio sessions."
+          },
+          {
+            "slug": "developer-tools",
+            "rotationOffset": 0,
+            "label": "Development and local AI",
+            "description": "Compilers, game engines, virtual machines, and tools for running local models."
+          }
+        ],
+        "featuredAppSlugs": [
+          "final-cut-pro",
+          "logic-pro",
+          "blender",
+          "houdini",
+          "zbrush",
+          "unreal-engine",
+          "lm-studio",
+          "ollama"
+        ],
+        "researchSources": [
+          {
+            "label": "Apple Mac Studio technical specifications",
+            "url": "https://www.apple.com/mac-studio/specs/"
+          },
+          {
+            "label": "Apple Mac Studio overview",
+            "url": "https://www.apple.com/mac-studio/"
+          }
+        ]
+      },
+      "officialSources": [
+        {
+          "label": "Apple Mac Studio technical specifications",
+          "url": "https://www.apple.com/mac-studio/specs/"
+        },
+        {
+          "label": "Apple: Identify your Mac Studio model",
+          "url": "https://support.apple.com/en-us/102231"
+        }
+      ]
     }
   ]
 }

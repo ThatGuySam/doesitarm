@@ -47,22 +47,23 @@ function jaccardSimilarity ( leftWords, rightWords ) {
 }
 
 describe( 'Apple silicon device catalog', () => {
-    it( 'lists the five Mac models Apple introduced in 2026', () => {
+    it( 'lists the six Mac models Apple introduced in 2026', () => {
         const listedDevices = getListedDeviceListings()
 
         expect( deviceCatalog.schemaVersion ).toBe( 2 )
         expect( deviceCatalog.lastReviewed ).toBe( '2026-07-25' )
         expect( deviceCatalog.buyerIntentMethodology.lastResearched ).toBe( '2026-07-25' )
-        expect( listedDevices ).toHaveLength( 5 )
+        expect( listedDevices ).toHaveLength( 6 )
         expect( listedDevices.map( device => device.slug ) ).toEqual([
             '2026-macbook-neo-a18-pro',
             '2026-macbook-air-13-inch-m5',
             '2026-macbook-air-15-inch-m5',
             '2026-macbook-pro-14-inch-m5-pro-m5-max',
-            '2026-macbook-pro-16-inch-m5-pro-m5-max'
+            '2026-macbook-pro-16-inch-m5-pro-m5-max',
+            '2026-mac-studio-m5-max-m5-ultra'
         ])
         expect( new Set( listedDevices.flatMap( device => device.chips ) ) ).toEqual(
-            new Set( [ 'A18 Pro', 'M5', 'M5 Pro', 'M5 Max' ] )
+            new Set( [ 'A18 Pro', 'M5', 'M5 Pro', 'M5 Max', 'M5 Ultra' ] )
         )
     })
 

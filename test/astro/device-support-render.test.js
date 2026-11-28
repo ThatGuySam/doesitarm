@@ -31,6 +31,35 @@ describe( 'app page device support', () => {
         expect( html ).toContain( 'As an Amazon Associate' )
     } )
 
+    it( 'renders six devices so the three-column grid fills two rows', async () => {
+        const container = await AstroContainer.create()
+        const html = await container.renderToString( Devices, {
+            props: { listing: { name: 'Pro Tools', text: '✅ Yes, Native Apple Silicon Support' } }
+        } )
+
+        expect( getListedDeviceListings() ).toHaveLength( 6 )
+        expect( parse( html ).querySelectorAll( 'ul.device-support-apps li' ) ).toHaveLength( 6 )
+    } )
+
+    it( 'moves the affiliate disclosure into an accessible info button popover', async () => {
+        const container = await AstroContainer.create()
+        const html = await container.renderToString( Devices, {
+            props: { listing: { name: 'Pro Tools', text: '✅ Yes, Native Apple Silicon Support' } }
+        } )
+        const root = parse( html )
+        const button = root.querySelector( 'button[data-affiliate-info-button]' )
+        const popover = root.querySelector( '#affiliate-info-popover' )
+
+        expect( button.getAttribute( 'type' ) ).toBe( 'button' )
+        expect( button.getAttribute( 'aria-label' ) ).toBe( 'About affiliate links' )
+        expect( button.getAttribute( 'aria-expanded' ) ).toBe( 'false' )
+        expect( button.getAttribute( 'aria-controls' ) ).toBe( 'affiliate-info-popover' )
+        expect( popover.hasAttribute( 'hidden' ) ).toBe( true )
+        expect( popover.text ).toBe( 'As an Amazon Associate, Does It ARM earns from qualifying purchases.' )
+        expect( root.querySelector( '.device-support > p' ) ).toBeNull()
+        expect( root.querySelector( '.device-support-heading h2' ).text.trim() ).toBe( '💻 Device Support' )
+    } )
+
     it( 'builds an Amazon search with the doesitarm-20 tag', () => {
         const url = new URL( getDeviceAmazonUrl( { shortName: 'MacBook Neo', chips: [ 'A18 Pro' ] } ) )
 
