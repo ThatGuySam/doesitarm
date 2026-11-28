@@ -24,7 +24,7 @@ const video = {
     ]
 }
 
-it( 'renders current status, dates and newer updates on a watch page panel', async () => {
+it( 'renders current status and dates of listing updates on a watch page panel', async () => {
     const container = await AstroContainer.create()
     const html = await container.renderToString( CompatibilityToday, { props: { video } } )
     const panel = parse( html ).querySelector( '[data-video-compatibility]' )
@@ -36,11 +36,13 @@ it( 'renders current status, dates and newer updates on a watch page panel', asy
     )
     expect( newer.text ).toContain( 'Native Apple Silicon support' )
     expect( newer.querySelector( 'time' ).getAttribute( 'datetime' ) ).toBe( '2026-11-28' )
-    expect( newer.text ).toContain( 'Changed since this video' )
+    expect( newer.querySelector( 'time' ).parentNode.text.trim() ).toBe( 'Listing updated Nov 28, 2026' )
     expect( older.text ).toContain( 'Runs via Rosetta 2' )
-    expect( older.text ).not.toContain( 'Changed since this video' )
+    expect( older.text ).toContain( 'Listing updated Jan 10, 2025' )
+    expect( panel.text ).not.toContain( 'Changed since this video' )
     expect( undated.text ).toContain( 'Unsupported' )
-    expect( undated.text ).toContain( 'Update date unavailable' )
+    expect( undated.querySelector( 'time' ) ).toBeNull()
+    expect( undated.text ).not.toContain( 'Update date unavailable' )
 } )
 
 it( 'renders compact panels within benchmark cards with independent listing links', async () => {

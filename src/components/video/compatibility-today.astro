@@ -17,10 +17,11 @@ const Title = compact ? 'h3' : 'h2'
                 <li class="border-t border-white/10 py-2">
                     <a class="font-bold underline" href={app.endpoint}>{ app.name }</a>
                     <div class="mt-1">{ app.statusLabel }</div>
-                    <div class="mt-1 text-gray-300">
-                        { app.date ? <>Updated <time datetime={app.date}>{ app.dateLabel }</time></> : app.dateLabel }
-                        { app.changed && <span class="block font-semibold">Changed since this video</span> }
-                    </div>
+                    { app.date && (
+                        <div class="mt-1 text-gray-300">
+                            Listing updated <time datetime={app.date}>{ app.dateLabel }</time>
+                        </div>
+                    ) }
                 </li>
             )) }
         </ul>

@@ -14,7 +14,6 @@ const dateFormatter = new Intl.DateTimeFormat( 'en-US', {
 } )
 
 export function videoCompatibility ( video ) {
-    const uploaded = Date.parse( video.lastUpdated?.raw )
     return ( video.appLinks ?? [] ).filter( app => app.status ).map( app => {
         const updated = Date.parse( app.lastUpdated )
         const date = Number.isFinite( updated ) ? new Date( updated ) : null
@@ -23,8 +22,7 @@ export function videoCompatibility ( video ) {
             endpoint: app.endpoint,
             statusLabel: statusLabels.get( app.status ) ?? 'Support unknown',
             date: date?.toISOString().slice( 0, 10 ),
-            dateLabel: date ? dateFormatter.format( date ) : 'Update date unavailable',
-            changed: updated > uploaded
+            dateLabel: date ? dateFormatter.format( date ) : null
         }
     } )
 }
