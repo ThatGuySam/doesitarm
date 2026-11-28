@@ -160,6 +160,14 @@
                         label="🌎 Search Everything"
                     />
                 </div>
+
+                <div class="w-full flex flex-col items-center gap-4 pb-6 px-6">
+                    <p class="text-center">Not listed? Scan your copy or request it on GitHub.</p>
+                    <ListEndButtons
+                        kind="plugin"
+                        :query="text"
+                    />
+                </div>
             </template>
 
             <ul
@@ -253,8 +261,14 @@
             </ul>
         </div>
 
-        <div class="list-end-area flex justify-center py-6">
-            <ListEndButtons :query="text" />
+        <div
+            v-if="listings.length > 0"
+            class="list-end-area flex justify-center py-6"
+        >
+            <ListEndButtons
+                kind="plugin"
+                :query="text"
+            />
         </div>
     </div>
 </template>

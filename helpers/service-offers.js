@@ -167,7 +167,12 @@ export const logicAppSlugs = [ 'logic-pro', 'mainstage' ]
 export const dawAppSlugs = [
     'ableton', 'avid-pro-tools', 'cubase', 'fl-studio', 'studio-one', 'reaper',
     'bitwig-studio', 'garageband', 'reason', 'n-track-studio', 'ardour', 'audacity',
-    'adobe-audition', 'mixcraft', 'digital-performer', 'renoise', 'hindenburg'
+    'adobe-audition', 'mixcraft', 'digital-performer', 'renoise', 'hindenburg',
+    // Editors, plug-in hosts and notation apps that load plug-ins (host matrix, 2026-11-28)
+    'acoustica', 'amadeus-pro', 'avid-sibelius', 'dorico', 'blue-cats-axiom', 'blue-cats-patchwork',
+    'gigperformer4-pa-full', 'izotope-rx-10', 'max', 'mixbus32c-7', 'motu-digital-performer',
+    'ocenaudio', 'performer-lite', 'plogue-bidule', 'soundminer-v5pro', 'twistedwave',
+    'wavelab-pro-100', 'wavepad-audio-editor'
 ]
 
 // Audio apps outside Music and Audio Tools (many come from app scans and have
@@ -180,7 +185,15 @@ export const audioAppSlugs = [
     'ilok-license-manager', 'ua-connect', 'universal-audio-software', 'arturia-software-center',
     'amplitube-5', 'toontrack-product-manager', 'superior-drummer-3', 'addictive-drums-2',
     'xln-online-installer', 'slate-digital-connect', 'focusrite-control', 'universal-control', 'splice',
-    'vital', 'surge-xt', 'loopback'
+    'vital', 'surge-xt', 'loopback',
+    // Plug-in utilities and standalone instruments (host matrix, 2026-11-28)
+    'hosting-au', 'plugindoctor', 'vcv-rack-2-free', 'audio-hijack', 'soundsource', 'virtualdj',
+    // Vendor managers, instruments and interface control apps found uncategorized in the app list
+    'softube-central', 'pa-installationmanager', 'antares-central', 'auto-tune-central',
+    'steven-slate-audio-center', 'uad-meter-and-control-panel', 'avid-link', 'synthtribe',
+    'ezdrummer', 'ezdrummer-3', 'ezkeys', 'ezkeys-2', 'ezmix', 'ezbass', 'toontrack-solo',
+    'apogee-maestro-2', 'apogee-control-2', 'saffire-mixcontrol', 'totalmixfx', 'cuemix-fx',
+    'cuemix-5', 'mpkmini-mk2-editor', 'mediahuman-audio-converter'
 ]
 
 // Playback, listening, practice and standalone diagnostics were reviewed by app.
@@ -203,12 +216,17 @@ const audioNameTerms = [
     'soundtoys', 'plugin alliance', 'slate digital', 'toontrack', 'superior drummer',
     'addictive drums', 'amplitube', 'auto-tune', 'antares', 'eventide', 'valhalla', 'u-he',
     'output hub', 'eastwest', 'vienna symphonic', 'audacity', 'ardour', 'adobe audition',
-    'digital performer', 'mixcraft', 'renoise', 'tracktion', 'hindenburg'
+    'digital performer', 'mixcraft', 'renoise', 'tracktion', 'hindenburg',
+    'acon digital', 'acondigital', 'acoustica', 'wavelab', 'blue cat', 'gig performer', 'mixbus',
+    'plogue', 'soundminer', 'twistedwave', 'amadeus pro', 'ocenaudio', 'wavepad', 'vcv rack',
+    'ddmf', 'plugindoctor', 'sibelius', 'dorico', 'performer lite'
 ]
 const dawNameTerms = [
     'ableton', 'pro tools', 'cubase', 'nuendo', 'fl studio', 'studio one', 'reaper', 'bitwig',
     'luna recording', 'audacity', 'ardour', 'garageband', 'adobe audition', 'digital performer',
-    'mixcraft', 'renoise', 'tracktion', 'hindenburg'
+    'mixcraft', 'renoise', 'tracktion', 'hindenburg', 'acoustica', 'wavelab', 'blue cat',
+    'gig performer', 'mixbus', 'plogue', 'soundminer', 'twistedwave', 'amadeus pro', 'ocenaudio',
+    'wavepad', 'sibelius', 'dorico', 'performer lite', 'izotope rx'
 ]
 
 // Home page search terms that show the audio card

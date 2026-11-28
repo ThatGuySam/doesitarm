@@ -21,6 +21,20 @@ import { serviceOffers } from '~/workers/subscriptions/src/services.js'
 const audio = { slug: 'music-and-audio-tools' }
 
 describe( 'service card placement', () => {
+    it( 'shows the daw card on uncategorized plug-in hosts and editors, and the audio card on their utilities', () => {
+        const uncategorized = { slug: 'uncategorized' }
+        const card = ( slug, name, aliases = [] ) => getServiceCardType( { endpoint: `/app/${ slug }`, name, aliases, status: 'native', category: uncategorized } )
+
+        expect( card( 'acoustica', 'Acoustica', [ 'AconDigital Acoustica' ] ) ).toBe( 'daw' )
+        expect( card( 'some-slug', 'Brand New Editor', [ 'AconDigital Acoustica' ] ) ).toBe( 'daw' )
+        expect( card( 'wavelab-pro-100', 'WaveLab Pro 10.0' ) ).toBe( 'daw' )
+        expect( card( 'plogue-bidule', 'Plogue Bidule' ) ).toBe( 'daw' )
+        expect( card( 'hosting-au', 'Hosting AU' ) ).toBe( 'audio' )
+        expect( card( 'softube-central', 'Softube Central' ) ).toBe( 'audio' )
+        expect( card( 'foobar2000', 'foobar2000' ) ).toBe( null )
+        expect( card( 'final-cut-pro', 'Final Cut Pro' ) ).toBe( null )
+    } )
+
     it( 'shows the generic audio card on audio tools that are not DAWs', () => {
         expect( getServiceCardType( { endpoint: '/app/native-access', status: 'rosetta', category: audio } ) ).toBe( 'audio' )
         expect( getServiceCardType( { endpoint: '/app/old-synth', status: 'no', category: audio } ) ).toBe( 'audio' )

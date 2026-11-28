@@ -23,9 +23,33 @@ export default {
             type: String,
             required: true,
         },
+        kind: {
+            type: String,
+            default: 'app',
+        },
     },
     computed: {
         links () {
+            if ( this.kind === 'plugin' ) {
+                const params = new URLSearchParams({
+                    template: 'plugin-request.yml',
+                    labels: 'New Plug-in Request',
+                })
+
+                if ( this.query.trim().length > 0 ) params.set( 'plugin-name', this.query.trim() )
+
+                return [
+                    {
+                        label: '🧪 Scan Plug-ins',
+                        href: '/plugin-scanner/'
+                    },
+                    {
+                        label: '🙋 Request a Plug-in on GitHub',
+                        href: `https://github.com/ThatGuySam/doesitarm/issues/new?${ params.toString() }`
+                    }
+                ]
+            }
+
             return [
                 {
                     label: '🧪 Scan Apps',
