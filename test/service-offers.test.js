@@ -128,6 +128,19 @@ describe( 'service card placement', () => {
         expect( serviceCards.revival.secondary.href ).toBe( '/services/abandoned-app-revival/' )
     } )
 
+    it( 'gives uncategorized instruments, samplers and managers the audio card', () => {
+        for ( const slug of [ 'sampletank-4', 'sampletron-2', 'pianoteq-7', 'decentsampler', 'neuralampmodeler', 'revoice-pro', 'vocaloid5-editor', 'muse-hub' ] ) {
+            expect( getServiceCardType( { endpoint: `/app/${ slug }`, name: slug, status: 'native' } ), slug ).toBe( 'audio' )
+        }
+        expect( getServiceCardType( { endpoint: '/app/musescore', name: 'MuseScore', status: 'native' } ) ).toBe( 'daw' )
+    } )
+
+    it( 'keeps converters, taggers and utilities in the audio category without the audit card', () => {
+        for ( const slug of [ 'mp3tag', 'to-mp3-converter', 'audio-converter-pro', 'mediahuman-audio-converter', 'easyringtones', 'audiobook-builder', 'doggiebox', 'metadatics', 'piezo', 'x-lossless-decoder-xld', 'vinylstudio', 'musicbrainz-picard', 'guitar-pro-8', 'soundly' ] ) {
+            expect( getServiceCardType( { endpoint: `/app/${ slug }`, status: 'native', category: audio } ), slug ).toBeNull()
+        }
+    } )
+
     it( 'shows nothing on games, formulas or other categories', () => {
         expect( getServiceCardType( { endpoint: '/game/world-of-warcraft', status: 'native', category: { slug: 'games' } } ) ).toBeNull()
         expect( getServiceCardType( { endpoint: '/formula/ffmpeg', status: 'rosetta', category: { slug: 'homebrew' } } ) ).toBeNull()

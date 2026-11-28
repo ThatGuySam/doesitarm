@@ -4,7 +4,7 @@ import MarkdownIt from 'markdown-it'
 import statuses, { getStatusName } from './statuses.js'
 import appStoreGenres from './app-store/genres.js'
 import { findCategoryForTagsSet } from './categories.js'
-import { audioAppSlugs, audioCategorySlug } from './service-offers.js'
+import { audioAppSlugs, audioUtilitySlugs, audioCategorySlug } from './service-offers.js'
 import parseDate from './parse-date'
 import { assignScansToReadmeEntries, laterScanTakesSlug } from './readme-scan-match.js'
 import { getAppEndpoint } from './app-derived'
@@ -406,7 +406,7 @@ export function buildScanListMap ( appList, bundleGenres = new Map() ) {
 
         // Scans without a usable App Store genre fall back to Music and Audio Tools
         // when the app is a reviewed audio app (plug-in hosts, editors, managers)
-        if ( !foundCategory && audioAppSlugs.includes( appSlug ) ) {
+        if ( !foundCategory && ( audioAppSlugs.includes( appSlug ) || audioUtilitySlugs.includes( appSlug ) ) ) {
             category.slug = audioCategorySlug
             category.label = 'Music and Audio Tools'
         }
