@@ -137,6 +137,12 @@ export function hostCapabilitiesForFormat (format) {
         .sort((a, b) => a.hostName.localeCompare(b.hostName, 'en'))
 }
 
+// Documented plug-in formats for one host listing, for the host's own app page
+export function hostFormatsForEndpoint (endpoint) {
+    const canonicalEndpoint = endpoint.replace(/\/$/, '')
+    return capabilities.filter(rule => rule.endpoint === canonicalEndpoint && rule.status !== 'hold')
+}
+
 export function describeHostMatch ({ build, profile, outcome, rule }) {
     const version = build.bundleVersion ? `v${build.bundleVersion.replace(/^v/i, '')}` : assetFor(build).filename
     const mode = profile.hostMode === 'rosetta' ? 'host opened using Rosetta'

@@ -1,0 +1,27 @@
+---
+import { directoryPath, formats } from '~/helpers/plugins/catalog.mjs'
+import { hostFormatsForEndpoint } from '~/helpers/plugins/host-compatibility.mjs'
+
+interface Props {
+    endpoint: string
+}
+const { endpoint } = Astro.props
+const rules = hostFormatsForEndpoint(endpoint)
+---
+{ rules.length > 0 && (
+    <section class="w-full space-y-3 text-left" aria-labelledby="host-plugin-formats">
+        <h2 id="host-plugin-formats" class="text-xl font-semibold">Plug-in formats</h2>
+        <p class="text-sm text-gray-300">
+            Formats this host documents for plug-ins. Check the host version, settings and CPU requirements for your build, then look up the exact plug-in in the <a class="underline" href={ directoryPath }>audio plug-in directory</a>.
+        </p>
+        <ul class="divide-y divide-white/10 text-sm">
+            { rules.map(rule => (
+                <li class="space-y-1 py-3">
+                    <p><span class="font-semibold">{ formats[rule.format] ?? rule.format.toUpperCase() }</span> · { rule.versions }</p>
+                    <p class="text-gray-300">{ rule.conditions }</p>
+                    <p class="text-xs"><a class="underline" href={ rule.sourceUrl }>Host documentation</a></p>
+                </li>
+            )) }
+        </ul>
+    </section>
+) }
