@@ -15,13 +15,17 @@ const routeGroups = {
     '/formula/bash',
     '/kind/developer-tools',
     '/device/2026-macbook-air-13-inch-m5',
-    '/app/expressvpn/benchmarks'
+    '/app/logic-pro/benchmarks'
   ],
   video: [
     '/tv/m2-macbook-air-vs-m1-vs-m1-pro-i-nxcumau5khs',
     '/tv/install-instagram-app-on-m1-macbook-air-apple-silicon-tutorial-i-vfbmworal6i',
     '/tv/xamarin-and-visual-studio-on-apple-macbook-pro-13-m1-in-4k-i-rwpspmmlos',
     '/tv/watch-this-before-buying-apple-m1-macbook-for-xampp-or-apple-silicon-tests-in-4k-i-ebwwewsis8s'
+  ],
+  missing: [
+    '/tv/',
+    '/tv/doesitarm-health-check-missing-video'
   ],
   staticAssets: [
     '/robots.txt',
@@ -54,8 +58,9 @@ function extractTitle(html) {
 
 async function runCheck(host, path) {
   const url = new URL(path, host)
+  const shouldBeMissing = routeGroups.missing.includes(path)
   const response = await fetch(url, {
-    redirect: 'follow',
+    redirect: shouldBeMissing ? 'manual' : 'follow',
     headers: {
       'user-agent': 'doesitarm-health-check'
     }
@@ -68,7 +73,7 @@ async function runCheck(host, path) {
     host: new URL(host).host,
     path,
     status: response.status,
-    ok: response.ok,
+    ok: shouldBeMissing ? response.status === 404 && html.includes('Page not found') : response.ok,
     finalPath: new URL(finalUrl).pathname,
     title: extractTitle(html)
   }
