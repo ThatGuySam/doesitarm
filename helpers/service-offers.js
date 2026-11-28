@@ -172,7 +172,7 @@ export const dawAppSlugs = [
     'acoustica', 'amadeus-pro', 'avid-sibelius', 'dorico', 'blue-cats-axiom', 'blue-cats-patchwork',
     'gigperformer4-pa-full', 'izotope-rx-10', 'max', 'mixbus32c-7', 'motu-digital-performer',
     'ocenaudio', 'performer-lite', 'plogue-bidule', 'soundminer-v5pro', 'twistedwave',
-    'wavelab-pro-100', 'wavepad-audio-editor'
+    'wavelab-pro-100', 'wavepad-audio-editor', 'vienna-ensemble-pro', 'vienna-ensemble-pro-au3'
 ]
 
 // Audio apps outside Music and Audio Tools (many come from app scans and have
@@ -193,7 +193,7 @@ export const audioAppSlugs = [
     'steven-slate-audio-center', 'uad-meter-and-control-panel', 'avid-link', 'synthtribe',
     'ezdrummer', 'ezdrummer-3', 'ezkeys', 'ezkeys-2', 'ezmix', 'ezbass', 'toontrack-solo',
     'apogee-maestro-2', 'apogee-control-2', 'saffire-mixcontrol', 'totalmixfx', 'cuemix-fx',
-    'cuemix-5', 'mpkmini-mk2-editor', 'mediahuman-audio-converter'
+    'cuemix-5', 'mpkmini-mk2-editor', 'mediahuman-audio-converter', 'vienna-synchron-pianos', 'play'
 ]
 
 // Playback, listening, practice and standalone diagnostics were reviewed by app.
