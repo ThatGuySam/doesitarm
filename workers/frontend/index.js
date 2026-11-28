@@ -6,11 +6,12 @@ const scannerApi = new Set([ '/api/scan', '/api/resolve', '/api/scan-download' ]
 // The scanner shell resolves its assets and data relative to the page.
 const scannerAsset = /^\/(?:pkg\/)?[a-z0-9_-]+\.(?:css|js|json|wasm)$/
 
-function uncached ( response, policy = 'no-store' ) {
+function uncached ( response, policy = 'no-store', { indexable = false } = {} ) {
     const result = new Response( response.body, { status: response.status, headers: response.headers } )
     result.headers.set( 'Cache-Control', policy )
     result.headers.set( 'Cloudflare-CDN-Cache-Control', 'no-store' )
-    result.headers.set( 'X-Robots-Tag', 'noindex, nofollow' )
+    if ( indexable ) result.headers.delete( 'X-Robots-Tag' )
+    else result.headers.set( 'X-Robots-Tag', 'noindex, nofollow' )
     result.headers.delete( 'Age' )
     result.headers.delete( 'CF-Cache-Status' )
     return result
@@ -59,16 +60,15 @@ const scannerAssets = `<link rel="stylesheet" href="${ scannerPage }/style.css">
 // Mount the scanner inside the site's own rendered page: the layout's head, navbar,
 // footer and analytics stay as the default page renders them.
 function mountScanner ( page, fragment ) {
-    const switcher = `<p class="scanner-switch"><span>Scanner v3 (preview)</span> · <a href="?v=1">Switch to v1</a></p>`
+    const switcher = `<p class="scanner-switch"><a href="?v=1">Use the previous scanner</a></p>`
     let mounted = false
 
     return new HTMLRewriter()
         .on( 'head', { element: element => element.append(
-            `<meta name="robots" content="noindex">${ scannerAssets }`,
+            scannerAssets,
             { html: true }
         ) } )
         .on( 'link[rel="canonical"]', { element: element => element.setAttribute( 'href', `https://doesitarm.com${ scannerPage }` ) } )
-        .on( 'nav a[aria-current="page"]', { element: element => element.setAttribute( 'href', '?v=3' ) } )
         .on( 'div.app-main', { element: element => {
             if ( mounted ) return
             mounted = true
@@ -101,7 +101,8 @@ export default {
 
         if ( pathname === scannerPage || pathname === `${ scannerPage }/` ) {
             const version = searchParams.get( 'v' )
-            if ( version === '3' && searchParams.get( 'scanner' ) !== 'next' ) {
+            // Scanner v3 is the default; ?v=1 keeps the previous scanner reachable.
+            if ( version !== '1' && searchParams.get( 'scanner' ) !== 'next' ) {
                 if ( pathname === scannerPage ) {
                     url.pathname = `${ scannerPage }/`
                     return redirectPreview( url )
@@ -114,13 +115,9 @@ export default {
                         headers: plainHeaders( request.headers )
                     } ), env, context )
                 ] )
-                if ( !upstream.ok || !page.ok ) {
-                    return uncached( new Response( 'Scanner v3 is temporarily unavailable. Return to the scanner page with ?v=1.', {
-                        status: 502,
-                        headers: { 'Content-Type': 'text/plain; charset=utf-8' }
-                    } ) )
-                }
-                const response = uncached( page, 'no-store, no-transform' )
+                // If the scanner Worker is down, serve the previous scanner instead of an error.
+                if ( !upstream.ok || !page.ok ) return handle( request, env, context )
+                const response = uncached( page, 'no-store, no-transform', { indexable: true } )
                 response.headers.delete( 'ETag' )
                 response.headers.delete( 'Last-Modified' )
                 response.headers.delete( 'Content-Length' )
