@@ -1,7 +1,9 @@
 import ambiguousNames from './ambiguous-names.json' with { type: 'json' }
 
 const ambiguous = new Set( ambiguousNames )
-export const contextRequired = new Set( ['keep it'] )
+export const contextRequired = new Set( [
+    'battery', 'comments', 'flow', 'graphic', 'install', 'keep it', 'massive', 'preview', 'studio', 'vanilla'
+] )
 const chapterPromotion = /\b(?:sponsor(?:ed|ship)?|exclusive offer|affiliate link|coupon code|supported by|brought to you by)\b/iu
 const chapterPrefix = /^\s*(?:\d+:)?\d+:\d+\s*[-–—:]?\s*/u
 
@@ -35,10 +37,13 @@ export const directAliases = new Map( [
     ['/app/parallels-desktop', [{ name: 'Parallels' }]],
     ['/app/vs-code', [{ name: 'Visual Studio Code' }, { name: 'VSCode' }]],
     ['/app/nodejs', [{ name: 'Node.js' }, { name: 'Node JS' }]],
-    ['/app/final-cut-pro', [{ name: 'FCPX' }]],
+    ['/app/final-cut-pro', [{ name: 'FCPX' }, {
+        name: 'Final Cut',
+        context: /\bfinal cut (?:pro|features?|updates?|plug-?ins?|for (?:mac|ipad))\b/iu
+    }]],
     ['/app/logic-pro', [{
         name: 'Logic',
-        context: /\b(?:ableton|apple logic|bitwig|cubase|daw|music production|garageband|audio (?:editing|production|tracks?)|logic (?:pro|x|project|session))\b/iu
+        context: /\b(?:ableton|apple logic|bitwig|cubase|daw|music production|garageband|audio (?:editing|production|tracks?)|mix test|logic (?:pro|x|project|session))\b/iu
     }]],
     ['/app/premiere-pro', [{
         name: 'Premiere',
@@ -46,7 +51,7 @@ export const directAliases = new Map( [
     }]],
     ['/app/davinci-resolve', [{
         name: 'Resolve',
-        context: /\b(?:blackmagic|color (?:grading|correction)|davinci|final cut|video editing|fusion|fairlight|resolve (?:studio|v?\d+))\b/iu
+        context: /\b(?:blackmagic|color (?:grading|correction)|davinci|final cut|video editing|fusion|fairlight|secret resolve version|resolve (?:studio|v?\d+))\b/iu
     }]]
 ] )
 
