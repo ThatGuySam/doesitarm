@@ -63,3 +63,17 @@ describe( 'video listings from the snapshot Worker', () => {
         expect( listings.sort( byTimeThenNull ).map( listing => listing.id ) ).toEqual([ 'new00000000', 'mid00000000', 'old00000000' ])
     } )
 } )
+
+it( 'uses the mobile status for a video explicitly linked to a same-name iPhone/iPad build', () => {
+    const desktop = { name: 'Example Video App', endpoint: '/app/example-video-app', status: 'native', category: { slug: 'uncategorized' } }
+    const mobile = { ...desktop, endpoint: '/app/example-video-app-ios', platform: 'ios', status: 'ios-runs' }
+    const video = snapshotVideo( { id: 'abcdefghijk', title: desktop.name, publishedAt: '2026-11-26T00:00:00Z' } )
+
+    const explicit = buildVideoListingFromFetchedVideo( video, 'abcdefghijk', [desktop, mobile], new Set( [mobile.endpoint] ) )
+    expect( explicit.appLinks ).toEqual( [{
+        name: mobile.name, endpoint: mobile.endpoint, status: 'ios-runs', platform: 'ios', lastUpdated: null
+    }] )
+
+    const inferred = buildVideoListingFromFetchedVideo( video, 'abcdefghijk', [desktop, mobile] )
+    expect( inferred.appLinks.map( link => link.endpoint ) ).toEqual( [desktop.endpoint] )
+} )

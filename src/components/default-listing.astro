@@ -9,6 +9,7 @@ import {
 import ListingMeta from '~/src/components/listing-parts/listing-meta.astro'
 import ThomasCredit from '~/components/thomas-credit.vue'
 import RelatedLinks from '~/src/components/listing-parts/related-links.astro'
+import RelatedVersions from './listing-parts/related-versions.astro'
 import Virtualization from './listing-parts/virtualization.astro'
 import ServiceCard from '~/src/components/service-card.astro'
 import { getListingSlug, getServiceCardType } from '~/helpers/service-offers.js'
@@ -34,7 +35,8 @@ const {
 const details = new ListingDetails( listing )
 
 // At most one service card per listing. Games and formulas get none.
-const serviceCardType = getServiceCardType( listing )
+const isIos = listing.platform === 'ios'
+const serviceCardType = isIos ? null : getServiceCardType( listing )
 
 
 const adName = (() => {
@@ -85,9 +87,11 @@ const adName = (() => {
 
                 <RelatedLinks listing={ listing } />
 
+                <RelatedVersions listing={ listing } />
+
                 <slot />
 
-                { ( serviceCardType || listing.status !== 'native' ) && <div class="service-slot w-full flex flex-col items-center gap-3">
+                { !isIos && ( serviceCardType || listing.status !== 'native' ) && <div class="service-slot w-full flex flex-col items-center gap-3">
                     { serviceCardType && (
                         <ServiceCard
                             type={ serviceCardType }
@@ -108,7 +112,7 @@ const adName = (() => {
                 <ThomasCredit />
             )}
 
-            <Devices listing={ listing } />
+            { !isIos && <Devices listing={ listing } /> }
 
             <RelatedVideos listing={ listing } />
         </div>

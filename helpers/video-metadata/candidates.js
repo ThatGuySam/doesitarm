@@ -18,7 +18,9 @@ const nameSuffixes = new Map( [
 ] )
 
 export function prepareVideoAppCatalog ( apps ) {
-    const listings = Array.from( apps )
+    // Same-name builds cannot be distinguished by title alone. Mobile video
+    // links are curated by endpoint in overrides.json.
+    const listings = Array.from( apps ).filter( app => app.platform !== 'ios' )
     const gameNames = new Set( listings.filter( app => app.endpoint.startsWith( '/game/' ) )
         .map( app => app.name.toLowerCase() ) )
     return listings.flatMap( app => {

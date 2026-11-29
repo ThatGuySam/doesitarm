@@ -10,6 +10,7 @@ import has from 'just-has'
 import { saveYouTubeVideos } from '~/helpers/api/youtube/build.js'
 import buildAppList from '~/helpers/build-app-list.js'
 import buildGamesList from '~/helpers/build-game-list.js'
+import { addIosListings } from '~/helpers/build-ios-listings.js'
 import buildHomebrewList from '~/helpers/build-homebrew-list.js'
 import buildVideoList from '~/helpers/build-video-list.js'
 import buildDeviceList from '~/helpers/build-device-list.js'
@@ -196,6 +197,8 @@ class BuildLists {
     }
 
     shouldHaveDeviceSupport ( app ) {
+        if ( app.platform === 'ios' ) return false
+
         const appType = getAppType( app )
 
         return appType === 'app' || appType === 'formula' || appType === 'game'
@@ -314,6 +317,12 @@ class BuildLists {
 
 
         for ( const listOptions of this.listsOptions ) {
+
+            if ( listOptions.name === 'video' ) {
+                const { apps, games } = addIosListings( [...this.lists.app], [...this.lists.game] )
+                this.lists.app = new Set( apps )
+                this.lists.game = new Set( games )
+            }
 
             const methodName = `Building ${listOptions.name}`
             console.time(methodName)

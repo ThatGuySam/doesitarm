@@ -16,7 +16,7 @@ import {
 export const samChannelId = 'UCB3jOb5QVjX7lYecvyCoTqQ'
 
 function makeTitle ( listing ) {
-    return `Does ${ listing.name } work on Apple Silicon? - ${ nuxtHead.title }`
+    return `Does ${ listing.name }${ listing.platform === 'ios' ? ' for iPhone/iPad' : '' } work on Apple Silicon? - ${ nuxtHead.title }`
 }
 
 function makeDescription ( listing ) {
@@ -111,6 +111,10 @@ export class ListingDetails {
 
         if ( this.type === 'formula' ) {
             return `Does <code class="bg-darkest rounded px-2 py-1">${ this.api.name }</code> work on Apple Silicon when installed via Homebrew?`
+        }
+
+        if ( this.api.platform === 'ios' ) {
+            return `Does the iPhone/iPad version of ${ this.api.name } work on Mac?`
         }
 
         return `Does ${ this.api.name } work on Apple Silicon?`

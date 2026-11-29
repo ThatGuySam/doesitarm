@@ -1,0 +1,38 @@
+---
+import { iosCompatibilityLabels } from '~/helpers/ios-compatibility.js'
+
+const { listing } = Astro.props
+const { macVersion, iosAvailability, iosVersions = [] } = listing
+const linkClass = 'font-semibold underline underline-offset-2 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2'
+---
+{ iosVersions.length > 0 && (
+    <div class="w-full space-y-2 text-left">
+        { iosVersions.map( version => {
+            const heading = version.status === 'ios-runs' ? 'Also runs on Mac'
+                : version.relatedTitle ? 'Related iPhone/iPad game' : 'iPhone/iPad version'
+            return (
+                <section class="rounded-xl bg-darker p-3 text-sm" aria-label={ heading }>
+                    <h3 class="font-bold">{ heading }</h3>
+                    <p class="mt-1">
+                        <a class={ linkClass } href={ version.endpoint }>{ version.name } for iPhone/iPad</a>
+                    </p>
+                    <p class="mt-1 text-gray-300">{ iosCompatibilityLabels[version.status] }</p>
+                </section>
+            )
+        } ) }
+    </div>
+) }
+
+{ macVersion && (
+    <section class="w-full space-y-2 rounded-xl bg-darker p-3 text-left text-sm" aria-label="Mac listing">
+        <h3 class="font-bold">{ macVersion.relatedTitle ? 'Related Mac game' : 'Mac version' }</h3>
+        <a class={ linkClass } href={ macVersion.endpoint }>{ macVersion.name } for Mac</a>
+        { iosAvailability.note && <p class="text-gray-300">{ iosAvailability.note }</p> }
+        { iosAvailability.appStoreUrl && (
+            <p class="text-gray-300">
+                <a class={ linkClass } href={ iosAvailability.appStoreUrl }>View iPhone/iPad app on the App Store</a>
+                { iosAvailability.storeLabel && <span> · { iosAvailability.storeLabel }</span> }
+            </p>
+        ) }
+    </section>
+) }

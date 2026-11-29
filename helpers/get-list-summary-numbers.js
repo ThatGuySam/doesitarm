@@ -5,7 +5,8 @@ export default function ( appList ) {
         throw new Error(`List must be an array but is ${typeof appList}`)
     }
 
-    const totalApps = appList.length
+    const macApps = appList.filter( app => app.platform !== 'ios' )
+    const totalApps = macApps.length
 
     // Create a totals object to collect amounts
     const totals = {}
@@ -16,7 +17,7 @@ export default function ( appList ) {
     })
 
     // Count uses of each status
-    appList.forEach( app => {
+    macApps.forEach( app => {
         // console.log('app.status', app.status)
 
         for (const statusKey in statuses) {

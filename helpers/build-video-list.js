@@ -140,6 +140,7 @@ export function buildVideoListingFromFetchedVideo ( fetchedVideo, videoId, appli
         appLinks.push({
             name: app.name,
             endpoint: app.endpoint,
+            ...(app.platform === 'ios' && { platform: app.platform }),
             ...(verified ? {
                 status: app.status || 'unknown',
                 lastUpdated: app.listingUpdated ?? null,

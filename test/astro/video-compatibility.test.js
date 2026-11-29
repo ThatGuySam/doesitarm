@@ -66,3 +66,18 @@ it( 'renders one compatibility heading for multiple benchmark cards', async () =
     }
     expect( cards[0].querySelector( 'a' ).getAttribute( 'href' ) ).toBe( '/tv/fixture' )
 } )
+
+it( 'distinguishes explicit Mac and iPhone/iPad links for the same product', async () => {
+    const container = await AstroContainer.create()
+    const html = await container.renderToString( CompatibilityToday, { props: { video: {
+        appLinks: [
+            { name: 'Example', endpoint: '/game/example', status: 'rosetta' },
+            { name: 'Example', endpoint: '/app/example-ios', platform: 'ios', status: 'ios-runs' }
+        ]
+    } } } )
+    const [mac, ios] = parse( html ).querySelectorAll( 'li' )
+    expect( mac.text ).toContain( 'Runs via Rosetta 2' )
+    expect( ios.text ).toContain( 'Works on Apple Silicon Macs as an iPhone/iPad app' )
+    expect( ios.querySelector( 'a' ).text ).toBe( 'Example for iPhone/iPad' )
+    expect( ios.querySelector( 'a' ).getAttribute( 'href' ) ).toBe( '/app/example-ios' )
+} )

@@ -52,7 +52,7 @@ const isBenchmarkPage = subSlug === 'benchmarks'
 const appListing = await getListing( 'app', pathSlug )
 if ( appListing === null ) return renderNotFound( Astro )
 
-const appKey = rosettaLaunchEnabled && subSlug === null
+const appKey = rosettaLaunchEnabled && appListing.platform !== 'ios' && subSlug === null
     ? appListingPath.exec( appListing.endpoint )?.[1]
     : undefined
 
