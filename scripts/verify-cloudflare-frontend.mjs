@@ -3,6 +3,7 @@
 import fs from 'node:fs'
 
 import { replaceDeviceUrlsInSitemap } from '../helpers/api/sitemap/devices.js'
+import { legacyListingRedirects } from '../src/middleware-rules.js'
 
 const DEFAULT_HOST = 'https://cf.doesitarm.com'
 const API_HOST = 'https://api.doesitarm.com'
@@ -66,13 +67,15 @@ async function verifyIndexingHeader ( host ) {
 
 async function verifyRedirects ( host ) {
     const redirects = new Map([
-        [ '/categories', '/categories/' ],
-        [ '/games', '/games/' ],
-        [ '/app/node', '/app/nodejs' ],
-        [ '/device/apple-silicon-imac', '/device/m1-imac/' ]
+        [ '/categories', [ '/categories/', 301 ] ],
+        [ '/games', [ '/games/', 301 ] ],
+        [ '/app/node', [ '/app/nodejs', 301 ] ],
+        [ '/device/apple-silicon-imac', [ '/device/m1-imac/', 307 ] ],
+        [ '/app/applepibaker/', [ '/app/applepi-baker', 301 ] ],
+        [ '/game/baldurs-gate-3/benchmarks', [ '/tv/baldurs-gate-3-on-apple-m1-performance-review-i-bzfj7ukg86k', 301 ] ]
     ])
 
-    for ( const [ path, expectedPath ] of redirects ) {
+    for ( const [ path, [ expectedPath, expectedStatus ] ] of redirects ) {
         const response = await fetch( new URL( path, host ), {
             redirect: 'manual'
         } )
@@ -81,12 +84,28 @@ async function verifyRedirects ( host ) {
             ? new URL( location, host ).pathname
             : null
 
-        if ( response.status < 300 || response.status >= 400 ) {
-            throw new Error( `${ path } returned ${ response.status }, expected a redirect` )
+        if ( response.status !== expectedStatus ) {
+            throw new Error( `${ path } returned ${ response.status }, expected ${ expectedStatus }` )
         }
 
         if ( actualPath !== expectedPath ) {
             throw new Error( `${ path } redirected to ${ actualPath }, expected ${ expectedPath }` )
+        }
+
+        if ( legacyListingRedirects.has( path.replace( /\/$/, '' ) ) ) {
+            await fetchOk( new URL( expectedPath, host ), { method: 'HEAD', redirect: 'manual' } )
+        }
+    }
+}
+
+async function verifyMissingListings ( host ) {
+    for ( const [ path, expectedStatus ] of [
+        [ '/app/adobe-zii-2021-617', 410 ],
+        [ '/kind/app/99999', 404 ]
+    ] ) {
+        const response = await fetch( new URL( path, host ), { method: 'HEAD', redirect: 'manual' } )
+        if ( response.status !== expectedStatus ) {
+            throw new Error( `${ path } returned ${ response.status }, expected ${ expectedStatus }` )
         }
     }
 }
@@ -131,6 +150,12 @@ async function verifySitemapParity ( host ) {
         )
     }
 
+    for ( const destination of new Set( legacyListingRedirects.values() ) ) {
+        if ( !deployed.has( new URL( destination, PRODUCTION_HOST ).href ) ) {
+            throw new Error( `Legacy listing destination missing from the sitemap: ${ destination }` )
+        }
+    }
+
     console.log( `Sitemap parity: ${ deployed.size } URLs` )
 }
 
@@ -149,6 +174,7 @@ async function main () {
 
     await verifyIndexingHeader( host )
     await verifyRedirects( host )
+    await verifyMissingListings( host )
     await verifyFreshHomepage( host )
     await verifySitemapParity( host )
     await verifyStaticAssets( host )

@@ -3,12 +3,13 @@
 // https://docs.astro.build/core-concepts/astro-components/
 
 
-import { DoesItAPI } from '~/helpers/api/client.js'
+import { getListing } from '~/helpers/api/client.js'
 import { publicRuntimeConfig } from '~/helpers/public-runtime-config.mjs'
 import { getPathPartsFromAstroRequest } from '~/helpers/url.js'
 import {
     catchRedirectResponse,
-    applyResponseDefaults
+    applyResponseDefaults,
+    renderNotFound
 } from '~/helpers/astro/request.js'
 import {
     categories,
@@ -48,7 +49,10 @@ applyResponseDefaults( Astro )
 // so we can load from category slugs
 const kindName = getCategoryKindName( pathSlug ) ? getCategoryKindName( pathSlug ) : pathSlug
 
-const rawKindPage = await DoesItAPI.kind( kindName )( subSlug ).get()
+if ( !kindName ) return renderNotFound( Astro )
+
+const rawKindPage = await getListing( 'kind', `${ kindName }/${ subSlug }` )
+if ( rawKindPage === null ) return renderNotFound( Astro )
 
 // Clean up unused kind data
 const kindPage = {
