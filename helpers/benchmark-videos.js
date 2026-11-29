@@ -7,11 +7,14 @@ export function isMacVideo ( video ) {
 }
 
 const testEvidence = /\b(?:benchmark(?:s|ing)?|test(?:s|ed|ing)?|fps|render(?:s|ing|ed)?)\b/i
+const gamePerformanceEvidence = /\bperformance\b/iu
+const gameplayEvidence = /\b(?:gameplay|boss fights?|(?:[248]k|\d{3,4}p) performance comparison)\b/iu
 const instructionTitle = /\b(?:how to|tutorial|(?:setup|installation) guide|troubleshoot(?:ing)?)\b/i
 
 function testRank ( video ) {
     const instructional = instructionTitle.test( video.name )
-    if ( !instructional && testEvidence.test( video.name ) ) return 2
+    const gamePerformance = gamePerformanceEvidence.test( video.name ) && gameplayEvidence.test( video.name )
+    if ( !instructional && ( testEvidence.test( video.name ) || gamePerformance ) ) return 2
     if ( video.timestamps?.some( chapter =>
         testEvidence.test( chapter.fullText ) && !instructionTitle.test( chapter.fullText )
     ) ) return 1

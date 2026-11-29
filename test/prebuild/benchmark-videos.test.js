@@ -35,6 +35,21 @@ describe( 'benchmark videos', () => {
         expect( macVideos ).toEqual( [...videos.slice( 3, 6 ), videos[1], videos[2], videos[6]] )
     } )
 
+    it( 'ranks demonstrated game performance above hardware opinions and event reactions', () => {
+        const opinions = [
+            video( "The M6 Mac mini is all the Mac you'll ever need", [], [ '3:00 Mac mini test' ] ),
+            video( 'MacBook Neo: UNBOXING | M5 vs M4' ),
+            video( 'Apple "Peek Performance" Event Reaction | Mac Studio' ),
+            video( 'M6 MacBook Pro will have the same performance!' )
+        ]
+        const games = [
+            video( 'Tales of Arise on M4 Max - 4K High Gameplay & Boss Fight Performance' ),
+            video( 'Atelier Yumia on M4 Max - Memory Leak Fix & 1440p Performance Comparison' )
+        ]
+
+        expect( selectBenchmarkVideos( [...opinions, ...games] ).macVideos ).toEqual( [...games, ...opinions] )
+    } )
+
     it( 'falls back to the newest Mac video, then the newest video', () => {
         const noBenchmarks = [ video( 'iPhone Duo' ), video( 'M6 Mac mini review' ) ]
         const noMacs = [ video( 'iPhone Duo' ), video( 'RTX Pro 6000' ) ]
