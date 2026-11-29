@@ -8,8 +8,11 @@ import { InferenceSession } from 'onnxruntime-node'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 
 import { buildVideoListingFromFetchedVideo } from '~/helpers/build-video-list.js'
+import { buildCandidates, prepareVideoAppCatalog } from '~/helpers/video-metadata/candidates.js'
 import { createVideoAppSelector, selectVideoApps } from '~/helpers/video-metadata/classify.js'
-import { lineFeatures, pairFeatures, prepareLines } from '~/helpers/video-metadata/features.js'
+import ambiguousNames from '~/helpers/video-metadata/ambiguous-names.json'
+import { contextRuleNames } from '~/helpers/video-metadata/title-rules.js'
+import { lineFeatures, pairFeatures, prepareLines, videoEvidence } from '~/helpers/video-metadata/features.js'
 import parity from './prebuild/fixtures/video-features.json'
 import qaCatalogRows from './prebuild/fixtures/video-qa-catalog.json'
 
@@ -150,7 +153,7 @@ it( 'uses the old matcher on missing or corrupt artifacts and still applies over
         expect( messages ).toContain( 'Model checksum mismatch' )
 
         const fallback = await buildVideoListingFromFetchedVideo( autocad, 'unreviewed', apps, selector )
-        expect( fallback.appLinks.map( app => app.endpoint ) ).toEqual( ['/app/autocad', '/app/instagram'] )
+        expect( fallback.appLinks.map( app => app.endpoint ) ).toEqual( ['/app/autocad'] )
         const reviewed = await buildVideoListingFromFetchedVideo( autocad, 'KoFPoW86XoQ', apps, selector )
         expect( reviewed.appLinks.map( app => app.endpoint ) ).toEqual( ['/app/autocad'] )
     } finally {
@@ -248,7 +251,44 @@ const qaCatalog = qaCatalogRows.map( ([endpoint, name, slug, status]) => ({
     endpoint, name, category: { slug }, status
 }) )
 
+it( 'guards each name that has a product or chapter context rule', () => {
+    for ( const name of contextRuleNames ) expect( ambiguousNames, name ).toContain( name )
+} )
+
+it( 'sends contextual description matches for classification', () => {
+    const input = video( 'My Mac window management setup', 'Install Amethyst on Mac.\nThe team made a Heroic effort.' )
+    const candidates = buildCandidates( videoEvidence( input ), input.description, prepareVideoAppCatalog( qaCatalog ) )
+
+    expect( candidates ).toMatchObject( [{
+        endpoint: '/app/amethyst',
+        direct: false,
+        fields: { title: false, chapters: [], lines: [{ text: 'Install Amethyst on Mac.' }] }
+    }] )
+} )
+
 it.each([
+    ['Install Instagram app on M1 MacBook Air', [], ['/app/instagram'], []],
+    ['Should Netflix and Instagram change?', [], [], ['/app/netflix', '/app/instagram']],
+    ['WWE Coming to Netflix', [], [], ['/app/netflix']],
+    ['Install Netflix on Mac', [], ['/app/netflix'], []],
+    ['1080P FaceTime Camera', [], [], ['/app/facetime']],
+    ['MacBook Air M1 review', ['06:32 iMessage & FaceTime'], ['/app/facetime'], []],
+    ['Siri Confirms Apple Event', [], [], ['/app/siri']],
+    ['Why Touch ID when Apple Watch unlocks your iPhone?', [], [], ['/app/touch-id']],
+    ['iCloud Time Machine rumor', [], [], ['/app/time-machine']],
+    ['Upgrade to macOS Sequoia', ['2:19 Step 3 Time Machine Backup'], ['/app/time-machine'], []],
+    ['Windows on the M1 Mac', ['01:15 Dual Boot - ft. Boot Camp Assistant'], ['/app/boot-camp-assistant'], []],
+    ['Spotify Announced HiFi, what’s your move Apple?', [], [], ['/app/spotify']],
+    ['Spotify for M1 MacBook Air', [], ['/app/spotify'], []],
+    ['AnkerWork S600 microphone', [], [], ['/app/ankerwork']],
+    ['Apple demos Universal Control between Mac and iPad', [], [], ['/app/universal-control']],
+    ['PreSonus Universal Control for Mac', [], ['/app/universal-control'], []],
+    ['Rocket League Online Multiplayer - CrossOver 21 + Heroic', [], ['/app/heroic'], []],
+    ['A Heroic effort by the team', [], [], ['/app/heroic']],
+    ['Download Amethyst on a Mac', [], ['/app/amethyst'], []],
+    ['This Mac’s biggest limitations', ['03:15 Amethyst app'], ['/app/amethyst'], []],
+    ['My favorite drink is a Cocktail', [], [], ['/app/cocktail']],
+    ['SOMA gameplay on Mac', [], ['/game/soma'], []],
     ['Lightroom Classic on an M1 Mac', ['0:15 Adobe Lightroom Classic'],
         ['/app/lightroom-classic'], ['/app/lightroom']],
     ['Lightroom Classic and Lightroom on an M1 Mac', [],

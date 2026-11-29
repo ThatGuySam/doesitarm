@@ -38,6 +38,7 @@ export function prepareVideoAppCatalog ( apps ) {
             category: app.category.slug,
             short: /^\S{1,6}$/u.test( app.name.trim() ),
             ambiguous,
+            game,
             names: [{ name: app.name }, ...aliases].map( ( entry, index ) => ( {
                 ...entry,
                 needle: entry.name.toLowerCase(),
@@ -84,10 +85,11 @@ export function buildCandidates ( row, description, catalog ) {
     function collect ( text, field, line ) {
         const inDescription = field === 'lines'
         const lower = text.toLowerCase()
-        for ( const { app, name, spelling } of uncoveredMatches( possible, text, lower, inDescription ) ) {
+        for ( const match of uncoveredMatches( possible, text, lower, inDescription ) ) {
+            const { app, name, spelling } = match
             const contextual = name.context
                 ? name.context.test( text )
-                : app.ambiguous && ( hasContextualAppEvidence( name, text, spelling )
+                : app.ambiguous && ( hasContextualAppEvidence( name, text, match, app.game )
                     || ( field === 'chapters' && hasChapterContext( name, text, row.title ) ) )
             if ( (name.context || (app.ambiguous && !name.alias)) && !contextual ) continue
             if ( name.needle.length <= 3 && !contextual && spelling !== name.name ) continue
