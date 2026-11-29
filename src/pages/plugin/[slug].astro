@@ -6,6 +6,7 @@ import Layout from '~/src/layouts/default.astro'
 import BuildTable from '~/src/components/plugins/build-table.astro'
 import ProductHosts from '~/src/components/plugins/product-hosts.astro'
 import ServiceCard from '~/src/components/service-card.astro'
+import { submissionHref } from '~/helpers/submission-form.js'
 import {
     directoryPath, formats, productBySlug, productPath, productReleases, productSummary, redirectForProductSlug, releaseName, vendorFor, vendorPath
 } from '~/helpers/plugins/catalog.mjs'
@@ -117,6 +118,7 @@ reportUrl.searchParams.set('body', 'Plug-in version and format:\nPublisher or ev
         <p class="text-sm text-gray-400">
             Have a newer build or a host test? Include the exact plug-in version, format and setup.
             <a class="plugin-link" href={ reportUrl.href }>Report an update</a>
+            <a class="plugin-link" href={ submissionHref( { kind: 'correction', name: plugin.name, slug } ) }>Submit a correction on Does It ARM</a>
         </p>
     </main>
 </Layout>

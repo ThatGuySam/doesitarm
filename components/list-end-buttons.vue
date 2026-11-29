@@ -1,11 +1,17 @@
 <template>
-    <div class="flex flex-col md:flex-row space-x-0 space-y-4 md:space-y-0 md:space-x-4">
+    <div
+        class="grid gap-3 sm:flex sm:flex-wrap justify-center"
+        data-list-end-buttons
+    >
         <LinkButton
-            v-for="(link, i) in links"
-            :key="i"
+            v-for="link in links"
+            :key="link.control"
             :href="link.href"
-            class="text-xs"
+            :data-list-control="link.control"
+            class="text-xs min-h-11 justify-center text-center"
             :label="link.label"
+            @click="track(link.control)"
+            @auxclick.middle="track(link.control)"
         />
     </div>
 </template>
@@ -13,6 +19,8 @@
 <script>
 
 import LinkButton from './link-button.vue'
+import { sendEvent } from '~/helpers/service-cards-browser.js'
+import { submissionHref } from '~/helpers/submission-form.js'
 
 export default {
     components: {
@@ -30,6 +38,11 @@ export default {
     },
     computed: {
         links () {
+            const submit = {
+                label: 'Submit on Does It ARM',
+                href: submissionHref( { kind: this.kind, q: this.query } ),
+                control: 'list-submit'
+            }
             if ( this.kind === 'plugin' ) {
                 const params = new URLSearchParams({
                     template: 'plugin-request.yml',
@@ -41,25 +54,36 @@ export default {
                 return [
                     {
                         label: '🧪 Scan Plug-ins',
-                        href: '/plugin-scanner'
+                        href: '/plugin-scanner',
+                        control: 'list-scan'
                     },
                     {
                         label: '🙋 Request a Plug-in on GitHub',
-                        href: `https://github.com/ThatGuySam/doesitarm/issues/new?${ params.toString() }`
-                    }
+                        href: `https://github.com/ThatGuySam/doesitarm/issues/new?${ params.toString() }`,
+                        control: 'list-github'
+                    },
+                    submit
                 ]
             }
 
             return [
                 {
                     label: '🧪 Scan Apps',
-                    href: '/apple-silicon-app-test/'
+                    href: '/apple-silicon-app-test/',
+                    control: 'list-scan'
                 },
                 {
                     label: '🙋 Request an App with Github',
-                    href: `https://github.com/ThatGuySam/doesitarm/issues?q=is%3Aissue+${ this.query }`
-                }
+                    href: `https://github.com/ThatGuySam/doesitarm/issues?${ new URLSearchParams( { q: `is:issue ${ this.query }` } ) }`,
+                    control: 'list-github'
+                },
+                submit
             ]
+        }
+    },
+    methods: {
+        track ( control ) {
+            sendEvent( 'click', 'list-end', this.kind, control )
         }
     }
 }
