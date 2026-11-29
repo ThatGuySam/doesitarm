@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest'
 
 import { isMacVideo, selectBenchmarkVideos } from '~/helpers/benchmark-videos.js'
 
-const video = ( name, tags = [] ) => ({ name, tags })
+const video = ( name, tags = [], chapters = [] ) => ({
+    name, tags, timestamps: chapters.map( fullText => ({ fullText }) )
+})
 
 describe( 'benchmark videos', () => {
     it( 'keeps Mac and Apple Silicon titles and drops general tech ones', () => {
@@ -16,18 +18,21 @@ describe( 'benchmark videos', () => {
         expect( isMacVideo( video( '8 RTX Pro 6000’s Wasn’t What I Expected' ) ) ).toBe( false )
     } )
 
-    it( 'uses the newest Mac benchmark as the hero', () => {
+    it( 'puts stated tests ahead of reviews and how-tos even when their tags say benchmark', () => {
         const videos = [
             video( 'iPhone Duo. I got hands on. Erm...', [ 'benchmark' ] ),
-            video( 'M6 MacBook Pro after a week… a developer’s machine' ),
-            video( 'Cyberpunk 2077 — MacBook Pro M5 FPS Performance Test', [ 'benchmark', 'games' ] ),
-            video( 'Stray on MacBook Air M4', [ 'benchmark', 'games' ] )
+            video( 'Tiny Mac, HUGE Upgrade! | M6 Mac Mini', [ 'benchmark' ] ),
+            video( 'How to render in Logic Pro on a Mac', [ 'benchmark' ] ),
+            video( 'Cyberpunk 2077 — MacBook Pro M5 FPS Performance Test' ),
+            video( 'Audio plugins on Mac', [], [ '02:00 Buffer setup', '08:50 Track count test' ] ),
+            video( 'M5 vs M4 in Logic Pro' ),
+            video( 'Watch this before buying a Mac', [], [ '08:54 M4 vs M6 Mac mini' ] )
         ]
 
         const { macVideos, heroVideo } = selectBenchmarkVideos( videos )
 
-        expect( heroVideo ).toBe( videos[2] )
-        expect( macVideos ).toEqual( videos.slice( 1 ) )
+        expect( heroVideo ).toBe( videos[3] )
+        expect( macVideos ).toEqual( [...videos.slice( 3, 6 ), videos[1], videos[2], videos[6]] )
     } )
 
     it( 'falls back to the newest Mac video, then the newest video', () => {

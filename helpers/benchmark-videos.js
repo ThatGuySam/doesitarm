@@ -6,17 +6,24 @@ export function isMacVideo ( video ) {
     return macTitlePattern.test( video?.name ?? '' )
 }
 
-// Expects videos newest first. Returns the Mac videos and the hero:
-// the newest Mac benchmark, else the newest Mac video, else the newest video.
+const testEvidence = /\b(?:benchmark(?:s|ing)?|test(?:s|ed|ing)?|fps|render(?:s|ing|ed)?)\b/i
+const instructionTitle = /\b(?:how to|tutorial|(?:setup|installation) guide|troubleshoot(?:ing)?)\b/i
+
+function testRank ( video ) {
+    const instructional = instructionTitle.test( video.name )
+    if ( !instructional && testEvidence.test( video.name ) ) return 2
+    if ( video.timestamps?.some( chapter =>
+        testEvidence.test( chapter.fullText ) && !instructionTitle.test( chapter.fullText )
+    ) ) return 1
+    return !instructional && /\bvs\b/i.test( video.name ) ? 1 : 0
+}
+
+// Keep the newest-first order within each group.
 export function selectBenchmarkVideos ( videos ) {
     const macVideos = videos.filter( isMacVideo )
+        .map( video => ({ video, rank: testRank( video ) }) )
+        .sort( ( a, b ) => b.rank - a.rank )
+        .map( ({ video }) => video )
 
-    const heroVideo = macVideos.find( video => video.tags.includes( 'benchmark' ) )
-        ?? macVideos[0]
-        ?? videos[0]
-
-    return {
-        macVideos,
-        heroVideo
-    }
+    return { macVideos, heroVideo: macVideos[0] ?? videos[0] }
 }
