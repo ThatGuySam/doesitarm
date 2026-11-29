@@ -23,6 +23,9 @@ export async function verifyVideoLinkStatuses ( apiHost ) {
     }
 
     const { page, count, hasDate } = await getPage( 1 )
+    if ( page.summary.listingDatesEnabled !== true ) {
+        throw new Error( 'Listing dates are disabled in the production TV API' )
+    }
     const pageCount = Math.ceil( page.summary.total / page.items.length )
     if ( !Number.isSafeInteger( pageCount ) || pageCount < 1 ) {
         throw new Error( 'TV API has invalid pagination' )
@@ -38,7 +41,7 @@ export async function verifyVideoLinkStatuses ( apiHost ) {
         hasListingDate ||= results.some( result => result.hasDate )
     }
     if ( linkCount === 0 ) throw new Error( 'TV API is missing verified video link statuses' )
-    if ( page.summary.listingDatesEnabled && !hasListingDate ) {
+    if ( !hasListingDate ) {
         throw new Error( 'Listing dates are enabled but the TV API has no dated listings' )
     }
 }
