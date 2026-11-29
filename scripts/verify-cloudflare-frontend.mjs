@@ -2,6 +2,8 @@
 
 import fs from 'node:fs'
 
+import { compatibilityWatchPath, hasVideoCompatibilityPanel } from './video-health.mjs'
+
 import { replaceDeviceUrlsInSitemap } from '../helpers/api/sitemap/devices.js'
 import { legacyListingRedirects } from '../src/middleware-rules.js'
 
@@ -176,6 +178,10 @@ async function main () {
     await verifyRedirects( host )
     await verifyMissingListings( host )
     await verifyFreshHomepage( host )
+    const watch = await fetchOk( new URL( compatibilityWatchPath, host ) )
+    if ( !hasVideoCompatibilityPanel( await watch.text() ) ) {
+        throw new Error( `${watch.url} is missing the video compatibility panel` )
+    }
     await verifySitemapParity( host )
     await verifyStaticAssets( host )
 

@@ -1,0 +1,23 @@
+import { afterEach, expect, it, vi } from 'vitest'
+
+import { hasVideoCompatibilityPanel, verifyVideoLinkStatuses } from '../../scripts/video-health.mjs'
+
+afterEach( () => vi.unstubAllGlobals() )
+
+it( 'requires the watch page to render a compatibility section', () => {
+    expect( hasVideoCompatibilityPanel( '<section class="panel" data-video-compatibility><a href="/app/autocad">AutoCAD</a></section>' ) ).toBe( true )
+    expect( hasVideoCompatibilityPanel( '<section><p>data-video-compatibility</p></section>' ) ).toBe( false )
+} )
+
+it.each([
+    [[{ endpoint: '/app/autocad', status: 'native' }], true],
+    [[{ endpoint: '/app/autocad', status: 'native' }, { endpoint: '/app/parallels-desktop' }], false],
+    [[], false]
+])( 'requires statuses even after a page with no links: %j', async ( appLinks, healthy ) => {
+    vi.stubGlobal( 'fetch', vi.fn()
+        .mockResolvedValueOnce( Response.json( { items: [{ appLinks: [] }], summary: { total: 2 } } ) )
+        .mockResolvedValueOnce( Response.json( { items: [{ appLinks }] } ) ) )
+    const check = verifyVideoLinkStatuses( 'https://api.doesitarm.com' )
+    if ( healthy ) await expect( check ).resolves.toBeUndefined()
+    else await expect( check ).rejects.toThrow( 'missing verified video link statuses' )
+} )

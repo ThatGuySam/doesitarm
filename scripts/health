@@ -1,5 +1,7 @@
 #!/usr/bin/env bun
 
+import { compatibilityWatchPath, hasVideoCompatibilityPanel, verifyVideoLinkStatuses } from './video-health.mjs'
+
 const routeGroups = {
   topLevel: [
     '/',
@@ -18,6 +20,7 @@ const routeGroups = {
     '/app/logic-pro/benchmarks'
   ],
   video: [
+    compatibilityWatchPath,
     '/tv/m2-macbook-air-vs-m1-vs-m1-pro-i-nxcumau5khs',
     '/tv/install-instagram-app-on-m1-macbook-air-apple-silicon-tutorial-i-vfbmworal6i',
     '/tv/xamarin-and-visual-studio-on-apple-macbook-pro-13-m1-in-4k-i-rwpspmmlos',
@@ -73,7 +76,9 @@ async function runCheck(host, path) {
     host: new URL(host).host,
     path,
     status: response.status,
-    ok: shouldBeMissing ? response.status === 404 && html.includes('Page not found') : response.ok,
+    ok: shouldBeMissing
+      ? response.status === 404 && html.includes('Page not found')
+      : response.ok && (path !== compatibilityWatchPath || hasVideoCompatibilityPanel(html)),
     finalPath: new URL(finalUrl).pathname,
     title: extractTitle(html)
   }
@@ -85,6 +90,13 @@ const paths = getPaths()
 console.log(`Checking ${paths.length} routes across ${hosts.length} host(s)`)
 
 let hasFailures = false
+
+try {
+  await verifyVideoLinkStatuses('https://api.doesitarm.com')
+} catch (error) {
+  console.error(error.message)
+  hasFailures = true
+}
 
 for (const host of hosts) {
   console.log(`\nHost: ${new URL(host).host}`)
