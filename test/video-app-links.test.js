@@ -5,12 +5,13 @@ import { tmpdir } from 'node:os'
 import { pathToFileURL } from 'node:url'
 
 import { InferenceSession } from 'onnxruntime-node'
-import { expect, it, vi } from 'vitest'
+import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 
 import { buildVideoListingFromFetchedVideo } from '~/helpers/build-video-list.js'
 import { createVideoAppSelector, selectVideoApps } from '~/helpers/video-metadata/classify.js'
 import { lineFeatures, pairFeatures, prepareLines } from '~/helpers/video-metadata/features.js'
 import parity from './prebuild/fixtures/video-features.json'
+import qaCatalogRows from './prebuild/fixtures/video-qa-catalog.json'
 
 function expectVector ( actual, expected ) {
     expect( actual.length ).toBe( expected.flags.length + 1024 )
@@ -105,7 +106,7 @@ it( 'recognizes both featured DAWs with no overrides and reuses only exact cache
         const hash = bytes => createHash( 'sha256' ).update( bytes ).digest( 'hex' )
         const manifest = await readFile( new URL( 'manifest.json', dir ) )
         const sources = await Promise.all( [
-            'features.js', 'case-fold.json', 'title-rules.js', 'ambiguous-names.json', '../matching.js', 'classify.js'
+            'features.js', 'case-fold.json', 'candidates.js', 'title-rules.js', 'ambiguous-names.json', '../matching.js', 'classify.js'
         ].map( file => readFile( new URL( file, dir ) ) ) )
         const digest = createHash( 'sha256' ).update( manifest ).update( sources.map( hash ).join( '' ) ).digest( 'hex' )
         expect( initial ).toMatchObject( { version: 1, digest } )
@@ -240,4 +241,83 @@ it( 'reports native runtime initialization errors as a build warning', async () 
         create.mockRestore()
         warning.mockRestore()
     }
+} )
+
+const qaCatalog = qaCatalogRows.map( ([endpoint, name, slug, status]) => ({
+    endpoint, name, category: { slug }, status
+}) )
+
+it.each([
+    ['Lightroom Classic on an M1 Mac', ['0:15 Adobe Lightroom Classic'],
+        ['/app/lightroom-classic'], ['/app/lightroom']],
+    ['Lightroom Classic and Lightroom on an M1 Mac', [],
+        ['/app/lightroom-classic', '/app/lightroom'], []],
+    ['Lightroom Classic on an M1 Mac', ['0:15 Lightroom export'],
+        ['/app/lightroom-classic', '/app/lightroom'], []],
+    ['World of Tanks Blitz', [], ['/game/world-of-tanks-blitz'], ['/app/blitz']],
+    ['Unreal Tournament 2004 on an M1 Mac', [], ['/game/unreal-tournament-2004'], ['/app/unreal-tournament']],
+    ['Should you Keep It Plugged In?', [], [], ['/app/keep-it']],
+    ['Install Keep It for Mac', [], ['/app/keep-it'], []],
+    ['Best Rum Cocktail on the island', [], [], ['/app/cocktail']],
+    ['An update from forum user Amethyst', [], [], ['/app/amethyst']],
+    ['Intel CEO Bob Swan steps down', [], [], ['/app/bob']],
+    ['Logic Pro Alchemy videos', [], ['/app/logic-pro'], ['/app/alchemy']],
+    ['Testing 30 iPhone & iPad games on Apple M1', ['2:14 Hyper Light Drifter'], [], ['/app/hyper']],
+    ['Games on a MacBook', ['2:14 Astro Aqua Kitty', '3:25 House Flipper'], [], ['/app/kitty', '/app/flipper']],
+    ['There is reasonable slack between the display and body', [], [], ['/app/slack']],
+    ['Install Slack on Mac', [], ['/app/slack'], []],
+    ['Subnautica: Below Zero on an M2 Mac', [], [], ['/game/subnautica']],
+    ['Game testing', ['1:20 SUPERHOT: MCD'], [], ['/game/superhot']],
+    ['Monument Valley 2', [], [], ['/game/monument-valley']],
+    ['Star Wars: Knights of the Old Republic II (KOTOR 2)', [], [], ['/game/star-wars-knights-of-the-old-republic']],
+    ['SimCity 4 Deluxe Edition', [], ['/game/simcity-4-deluxe-edition'], ['/game/simcity']],
+    ['Command & Conquer: Red Alert 3', [], [], ['/app/red-alert']],
+    ['Subnautica: Below Zero vs Subnautica on Mac', [], ['/game/subnautica'], []],
+    ['CrossOver 26 and Geekbench 6 on Mac', [], ['/app/crossover', '/app/geekbench'], []],
+    ['Parallels 16 on Apple Silicon', [], ['/app/parallels-desktop'], ['/app/parallels-toolbox']],
+    ['Parallels Toolbox on Apple Silicon', [], ['/app/parallels-toolbox'], ['/app/parallels-desktop']],
+    ['Parallels Toolbox and Parallels 16 on Apple Silicon', [],
+        ['/app/parallels-desktop', '/app/parallels-toolbox'], []],
+    ['Visual Studio Code on the Mac', ['0:30 Node JS'], ['/app/vs-code', '/app/nodejs'], []],
+    ['VSCode and FCPX on Mac', ['3:24 Node.js'], ['/app/vs-code', '/app/final-cut-pro', '/app/nodejs'], []],
+    ['Logic vs Ableton for music production', [], ['/app/logic-pro'], []],
+    ['Apple Logic board repair on a MacBook', [], [], ['/app/logic-pro']],
+    ['Resolve for color grading vs Adobe Premiere', [], ['/app/davinci-resolve', '/app/premiere-pro'], []],
+    ['Adobe Premiere Rush tutorial', [], [], ['/app/premiere-pro']],
+    ['The logic we use to resolve the problem', [], [], ['/app/logic-pro', '/app/davinci-resolve']],
+    ['M1 benchmark', ['0:30 This video is supported by NordPass', '2:00 Brought to you by CleanMyMac'],
+        [], ['/app/nordpass', '/app/cleanmymac']]
+])( 'selects the right catalog listings for %s', async ( title, chapters, included, excluded ) => {
+    const input = video( title, chapters.join( '\n' ), chapters )
+    const selected = await selectorForQA.select( input, title )
+    for ( const endpoint of included ) expect( selected.has( endpoint ), endpoint ).toBe( true )
+    for ( const endpoint of excluded ) expect( selected.has( endpoint ), endpoint ).toBe( false )
+} )
+
+let selectorForQA
+beforeAll( async () => {
+    selectorForQA = await createVideoAppSelector( qaCatalog, { cachePath: null } )
+    expect( selectorForQA ).not.toBeNull()
+} )
+afterAll( async () => { await selectorForQA?.finish() } )
+
+it.each([
+    ['UMdGvhUpDlQ', '/game/subnautica'],
+    ['BT93YkhEuOM', '/game/subnautica'],
+    ['2sb4WPQgf3U', '/game/subnautica'],
+    ['xRPPLrlUeSA', '/game/subnautica'],
+    ['erGZNjimTfg', '/game/subnautica'],
+    ['r4uIQjp-cHQ', '/game/superhot'],
+    ['NLdaLGr_cUo', '/game/superhot'],
+    ['TIyi_xaPjHE', '/game/monument-valley'],
+    ['O0uSekj1A2M', '/game/star-wars-knights-of-the-old-republic'],
+    ['oy-RymBSrws', '/game/simcity'],
+    ['Tw7IyUkKsR0', '/app/red-alert'],
+    ['I9toiQfxpJQ', '/app/unreal-tournament']
+])( 'honors the reviewed sequel exclusion for %s', ( id, endpoint ) => {
+    const app = qaCatalog.find( app => app.endpoint === endpoint )
+    expect( app ).toBeDefined()
+    const input = video( app.name, '' )
+    const listing = buildVideoListingFromFetchedVideo( input, id, qaCatalog, new Set( [endpoint] ) )
+    expect( listing.appLinks ).toEqual( [] )
 } )

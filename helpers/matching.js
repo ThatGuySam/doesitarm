@@ -10,13 +10,15 @@ const wordCharacter = /[\p{L}\p{N}_]/u
 // does not match inside `Battle.net`. A needle ending in a letter or digit must
 // not be glued to one after it either. Trailing punctuation such as `++` stays
 // free, so `Xournal++` still matches in `Xournal++Portable`.
-export function matchesWholeWord (needle, haystack, { strictEnd = false } = {}) {
-    if ( needle.length === 0 ) return false
-
+export function wholeWordPattern ( needle, { strictEnd = false, flags = 'u' } = {} ) {
     const endsInWordCharacter = wordCharacter.test( needle.at( -1 ) )
     const pattern = '(?<![\\p{L}\\p{N}_])' + escapeRegex( needle ) + ( strictEnd || endsInWordCharacter ? '(?![\\p{L}\\p{N}_])' : '' )
 
-    return new RegExp( pattern, 'u' ).test( haystack )
+    return new RegExp( pattern, flags )
+}
+
+export function matchesWholeWord ( needle, haystack, options ) {
+    return needle.length > 0 && wholeWordPattern( needle, options ).test( haystack )
 }
 
 export function fuzzyMatchesWholeWord (needle, haystack) {

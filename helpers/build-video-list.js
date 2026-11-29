@@ -1,46 +1,15 @@
 import fs from 'fs-extra'
 
-import { fuzzyMatchesWholeWord } from './matching.js'
 import { byTimeThenNull } from './sort-list.js'
 import { getVideoEndpoint } from './app-derived.js'
 import parseDate from './parse-date'
 import { makeSlug } from './slug.js'
 import { youtubeVideoPath } from '~/helpers/api/youtube/build.js'
 import { selectVideoApps } from './video-metadata/classify.js'
-import { hasDirectAppEvidence, isAmbiguousName, isContentChapter } from './video-metadata/title-rules.js'
+import { buildCandidates, prepareVideoAppCatalog } from './video-metadata/candidates.js'
+import { videoEvidence } from './video-metadata/features.js'
 import overrides from './video-metadata/overrides.json' with { type: 'json' }
 
-
-const inTimestamps = ( name, video ) => {
-    // If this is empty
-    // then reutrn false
-    if ( video.timestamps.length === 0 ) return false
-
-    for ( const timestamp of video.timestamps ) {
-        if ( fuzzyMatchesWholeWord(name, timestamp.fullText ) ) return true
-    }
-
-    return false
-}
-
-const videoFeaturesApp = function (app, video) {
-    const appFuzzyName = app.name.toLowerCase()
-    if ( isAmbiguousName( appFuzzyName ) ) {
-        return hasDirectAppEvidence(
-            { name: app.name, needle: appFuzzyName },
-            video.title,
-            video.timestamps.map( chapter => chapter.fullText ).filter( isContentChapter )
-        )
-    }
-
-    if ( fuzzyMatchesWholeWord(appFuzzyName, video.title ) ) return true
-
-    if ( inTimestamps(appFuzzyName, video) ) return true
-
-    if ( fuzzyMatchesWholeWord(appFuzzyName, video.description ) ) return true
-
-    return false
-}
 
 export function makeVideoSlug ( title, videoId ) {
     return makeSlug( `${ title }-i-${ videoId }` )
@@ -144,12 +113,18 @@ const makeThumbnailData = function ( thumbnails, widthLimit = null ) {
 
 const isPublicVideo = video => video.title !== 'Private video' && video.title !== 'Deleted video'
 
-export function buildVideoListingFromFetchedVideo ( fetchedVideo, videoId, applist, selected = null ) {
+export function buildVideoListingFromFetchedVideo ( fetchedVideo, videoId, applist, selected = null, fallbackCatalog ) {
     if ( !isPublicVideo( fetchedVideo ) ) return
 
     // Build video slug
     const slug = makeVideoSlug( fetchedVideo.title, videoId )
 
+    const fallback = selected === null ? new Set(
+        buildCandidates( videoEvidence( fetchedVideo ), fetchedVideo.description ?? '',
+            fallbackCatalog ?? prepareVideoAppCatalog( applist ) )
+            .filter( candidate => candidate.direct || (!candidate.ambiguous && candidate.fields.lines.length > 0) )
+            .map( candidate => candidate.endpoint )
+    ) : null
     const appLinks = []
     // Generate new tag set based on api data
     const tags = generateVideoTags(fetchedVideo)
@@ -159,7 +134,7 @@ export function buildVideoListingFromFetchedVideo ( fetchedVideo, videoId, appli
     for ( const app of applist ) {
         if ( deny.includes( app.endpoint ) ) continue
         const verified = allow.includes( app.endpoint ) || selected?.has( app.endpoint )
-        if ( !verified && ( selected !== null || !videoFeaturesApp( app, fetchedVideo ) ) ) continue
+        if ( !verified && !fallback?.has( app.endpoint ) ) continue
 
         appLinks.push({
             name: app.name,
@@ -203,6 +178,8 @@ export default async function buildVideoList ( applist ) {
     const fetchedVideos = await fs.readJson( youtubeVideoPath )
     const entries = Object.entries( fetchedVideos ).filter( ( [, video] ) => isPublicVideo( video ) )
     const selections = await selectVideoApps( entries, applist )
-    return entries.map( ( [id, video] ) => buildVideoListingFromFetchedVideo( video, id, applist, selections?.get( id ) ) )
+    const fallbackCatalog = selections ? undefined : prepareVideoAppCatalog( applist )
+    return entries.map( ( [id, video] ) =>
+        buildVideoListingFromFetchedVideo( video, id, applist, selections?.get( id ), fallbackCatalog ) )
         .sort( byTimeThenNull )
 }

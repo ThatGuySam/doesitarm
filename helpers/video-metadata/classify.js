@@ -2,74 +2,18 @@ import { createHash, randomUUID } from 'node:crypto'
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 
-import { matchesWholeWord } from '../matching.js'
+import { buildCandidates, prepareVideoAppCatalog } from './candidates.js'
 import { lineFeatures, pairFeatures, prepareLines, videoEvidence } from './features.js'
-import { directAliases, hasContextualAppEvidence, hasDirectAppEvidence, isAmbiguousName, isContentChapter } from './title-rules.js'
 
 const MODEL_DIR = new URL( './', import.meta.url )
 const CACHE_VERSION = 1
 // These files determine which evidence reaches the models or bypasses them.
 const CACHE_INPUTS = [
-    'features.js', 'case-fold.json', 'title-rules.js', 'ambiguous-names.json', '../matching.js', 'classify.js'
+    'features.js', 'case-fold.json', 'candidates.js', 'title-rules.js', 'ambiguous-names.json', '../matching.js', 'classify.js'
 ]
 const BATCH_SIZE = 16
 const CACHE_PATH = 'node_modules/.cache/doesitarm/video-app-links-v1.json'
 const sha256 = value => createHash( 'sha256' ).update( value ).digest( 'hex' )
-
-export function prepareVideoAppCatalog ( apps ) {
-    return Array.from( apps, app => ( {
-        name: app.name,
-        endpoint: app.endpoint,
-        directAlias: directAliases.get( app.endpoint ),
-        category: app.category.slug,
-        needle: app.name.toLowerCase(),
-        short: /^\S{1,6}$/u.test( app.name.trim() )
-    } ) )
-}
-
-export function buildCandidates ( row, description, catalog ) {
-    const lowerTitle = row.title.toLowerCase()
-    const lowerDescription = description.toLowerCase()
-    const chapterTexts = row.chapters.filter( isContentChapter )
-    const chapters = chapterTexts.map( text => [text, text.toLowerCase()] )
-    const lines = row.lines.map( line => [line, line.text.toLowerCase()] )
-    const matches = ( needle, text ) => text.includes( needle ) && matchesWholeWord( needle, text, { strictEnd: true } )
-
-    const searchable = [lowerTitle, lowerDescription, ...chapters.map( ( [, text] ) => text )].join( '\n' )
-    return catalog.flatMap( ( app ) => {
-        const { needle, directAlias } = app
-        const aliasNeedle = directAlias?.toLowerCase()
-        const aliasMatch = aliasNeedle && searchable.includes( aliasNeedle )
-            && hasDirectAppEvidence( { name: directAlias, needle: aliasNeedle }, row.title, chapterTexts )
-        if ( !needle || ( !aliasMatch && !searchable.includes( needle ) ) ) return []
-        const title = matches( needle, lowerTitle )
-        const chapterHits = chapters.filter( ( [, text] ) => matches( needle, text ) )
-        const matchingChapters = chapterHits.map( ( [text] ) => text )
-        const direct = aliasMatch || ( ( title || matchingChapters.length > 0 )
-            && hasDirectAppEvidence( app, row.title, matchingChapters ) )
-        const ambiguous = isAmbiguousName( needle )
-        const lineHits = lowerDescription.includes( needle )
-            ? lines.filter( ( [line, text] ) => matches( needle, text )
-                && ( !ambiguous || hasContextualAppEvidence( app, line.text ) ) )
-            : []
-        const modelTitle = !ambiguous && title
-        const modelChapters = ambiguous ? [] : matchingChapters
-        if ( !direct && !modelTitle && modelChapters.length === 0 && lineHits.length === 0 ) return []
-        return [{
-            name: app.name,
-            endpoint: app.endpoint,
-            category: app.category,
-            short: app.short,
-            baseline: true,
-            direct,
-            fields: {
-                title: modelTitle,
-                chapters: modelChapters,
-                lines: lineHits.map( ( [line] ) => line )
-            }
-        }]
-    } )
-}
 
 async function readModels ( directory ) {
     const data = await readFile( new URL( 'manifest.json', directory ) )

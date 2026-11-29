@@ -12,5 +12,41 @@
   },
   "OZRbyInhbkg": {
     "deny": ["/app/cleanmymac"]
+  },
+  "UMdGvhUpDlQ": {
+    "deny": ["/game/subnautica"]
+  },
+  "BT93YkhEuOM": {
+    "deny": ["/game/subnautica"]
+  },
+  "2sb4WPQgf3U": {
+    "deny": ["/game/subnautica"]
+  },
+  "xRPPLrlUeSA": {
+    "deny": ["/game/subnautica"]
+  },
+  "erGZNjimTfg": {
+    "deny": ["/game/subnautica"]
+  },
+  "r4uIQjp-cHQ": {
+    "deny": ["/game/superhot"]
+  },
+  "NLdaLGr_cUo": {
+    "deny": ["/game/superhot"]
+  },
+  "TIyi_xaPjHE": {
+    "deny": ["/game/monument-valley"]
+  },
+  "O0uSekj1A2M": {
+    "deny": ["/game/star-wars-knights-of-the-old-republic"]
+  },
+  "oy-RymBSrws": {
+    "deny": ["/game/simcity"]
+  },
+  "Tw7IyUkKsR0": {
+    "deny": ["/app/red-alert"]
+  },
+  "I9toiQfxpJQ": {
+    "deny": ["/app/unreal-tournament"]
   }
 }
