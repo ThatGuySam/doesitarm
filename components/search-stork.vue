@@ -274,10 +274,10 @@
 
         <div class="list-end-area flex justify-center py-6">
             <ListEndButtons
+                :kind="submissionKind"
                 :query="userTextQuery"
             />
         </div>
-
     </div>
 </template>
 
@@ -323,6 +323,10 @@ export default {
         ListEndButtons
     },
     props: {
+        submissionKind: {
+            type: String,
+            default: 'app'
+        },
         kindPage: {
             type: Object,
             required: true

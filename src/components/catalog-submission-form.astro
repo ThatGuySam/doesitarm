@@ -1,0 +1,125 @@
+---
+import { turnstileSiteKey } from '~/helpers/service-offers.js'
+import {
+    submissionsPath, submissionKinds, submissionLimits as limits, submissionSlugPattern, submissionTurnstileAction
+} from '~/helpers/submission-form.js'
+
+const params = Astro.url.searchParams
+const requestedKind = params.get( 'kind' )
+const kind = requestedKind && Object.hasOwn( submissionKinds, requestedKind ) ? requestedKind : 'app'
+const name = ( params.get( 'name' ) || params.get( 'q' ) || '' ).trim().slice( 0, limits.name )
+const rawSlug = params.get( 'slug' ) || ''
+const slug = kind === 'correction' && rawSlug.length <= limits.slug && submissionSlugPattern.test( rawSlug ) ? rawSlug : ''
+---
+
+<main class="w-full max-w-xl mx-auto px-5 pt-24 pb-12">
+    <h1 id="submission-title" class="text-3xl font-semibold text-white">Submit on Does It ARM</h1>
+    <p class="mt-3 text-gray-300">Request a listing or tell us what needs fixing. Your report may appear in a public GitHub issue.</p>
+
+    <form
+        class="mt-6 grid gap-5"
+        aria-labelledby="submission-title"
+        method="post"
+        action={ `https://doesitarm.com${ submissionsPath }` }
+    >
+        <fieldset>
+            <legend class="font-medium text-white">What are you submitting?</legend>
+            <div class="flex flex-wrap gap-x-4">
+                { Object.entries( submissionKinds ).map( ( [value, label] ) => (
+                    <label class="flex items-center gap-2 min-h-[48px] cursor-pointer">
+                        <input type="radio" name="kind" value={ value } checked={ kind === value } required />
+                        { label }
+                    </label>
+                ) ) }
+            </div>
+        </fieldset>
+
+        { slug && <input type="hidden" name="slug" value={ slug } /> }
+
+        <div class="field">
+            <label for="product-name">Name</label>
+            <input id="product-name" name="name" value={ name } maxlength={ limits.name } required />
+        </div>
+
+        <div class="field">
+            <label for="product-url">Product URL</label>
+            <input
+                id="product-url"
+                type="url"
+                name="url"
+                maxlength={ limits.url }
+                pattern="https?://.+"
+                autocapitalize="none"
+                autocorrect="off"
+                spellcheck="false"
+                required
+            />
+        </div>
+
+        <div class="field">
+            <label for="product-version">Version <span>(optional)</span></label>
+            <input id="product-version" name="version" maxlength={ limits.version } />
+        </div>
+
+        <div class="field">
+            <label for="product-compatibility">Apple Silicon or Rosetta support <span>(optional)</span></label>
+            <textarea id="product-compatibility" name="compatibility" maxlength={ limits.compatibility } rows="2"></textarea>
+        </div>
+
+        <div class="field">
+            <label for="product-evidence">What did you try or where did you see it?</label>
+            <p id="evidence-help" class="text-sm text-gray-300">Share public details, like a scan result or the publisher’s notes.</p>
+            <textarea id="product-evidence" name="evidence" maxlength={ limits.evidence } rows="3" aria-describedby="evidence-help" required></textarea>
+        </div>
+
+        <div class="field">
+            <label for="reply-email">Email <span>(optional)</span></label>
+            <p id="email-help" class="text-sm text-gray-300">Only the maintainers use your email to reply. It stays out of the public issue.</p>
+            <input id="reply-email" type="email" name="email" autocomplete="email" maxlength={ limits.email } aria-describedby="email-help" />
+        </div>
+
+        <div hidden>
+            <label for="website">Leave this blank</label>
+            <input id="website" name="website" autocomplete="off" tabindex="-1" />
+        </div>
+
+        <div class="cf-turnstile" data-sitekey={ turnstileSiteKey } data-action={ submissionTurnstileAction } data-size="flexible" data-appearance="interaction-only"></div>
+        <noscript><p>Turn on JavaScript to complete the spam check and send this form.</p></noscript>
+
+        <button type="submit" class="justify-self-start min-h-[48px] px-5 rounded-md bg-indigo-600 hover:bg-indigo-700 font-semibold text-white">
+            Send submission
+        </button>
+    </form>
+</main>
+
+<style>
+    .field {
+        display: grid;
+        gap: .25rem;
+    }
+    .field label {
+        color: white;
+        font-weight: 500;
+    }
+    .field label span {
+        color: #d1d5db;
+        font-weight: 400;
+    }
+    .field input, .field textarea {
+        min-height: 3rem;
+        width: 100%;
+        font: inherit;
+        padding: .625rem .75rem;
+        background: #181a28;
+        border: 1px solid #82869f;
+        border-radius: .375rem;
+        color: white;
+    }
+    .field textarea {
+        resize: vertical;
+    }
+    :is(input, textarea, button):focus-visible {
+        outline: 2px solid #a5b4fc;
+        outline-offset: 3px;
+    }
+</style>

@@ -2,8 +2,10 @@
 // Events carry the card type, headline variant, experiment, control, page path and
 // a random anonymous browser id (no IP, user agent or email).
 
+import { serviceEventsEndpoint } from './service-offers.js'
+
 let started = false
-let eventsUrl = ''
+let eventsUrl = serviceEventsEndpoint
 let siteKey = ''
 const seen = new WeakSet()
 // Vue hydration can swap a card for a copy, so count one impression per card type per page view
@@ -54,7 +56,13 @@ export function sendEvent ( event, card, variant, control = '', experiment = '' 
     } catch {}
 
     if ( typeof window.gtag === 'function' ) {
-        window.gtag( 'event', `service_${ event }`, { service_card: card, service_variant: variant, service_control: control } )
+        const listLocation = card === 'list-end' ? {
+            page_location: window.location.origin + window.location.pathname,
+            page_referrer: document.referrer.split( /[?#]/ )[0]
+        } : {}
+        window.gtag( 'event', `service_${ event }`, {
+            service_card: card, service_variant: variant, service_control: control, ...listLocation
+        } )
     }
 }
 

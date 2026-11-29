@@ -162,7 +162,9 @@
                 </div>
 
                 <div class="w-full flex flex-col items-center gap-4 pb-6 px-6">
-                    <p class="text-center">Not listed? Scan your copy or request it on GitHub.</p>
+                    <p class="text-center">
+                        Not listed? Scan your copy or request it below.
+                    </p>
                     <ListEndButtons
                         kind="plugin"
                         :query="text"

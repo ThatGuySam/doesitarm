@@ -1,5 +1,7 @@
 ---
 import { ensureListingDetails } from '~/helpers/listing-page.js'
+import { getPartPartsFromUrl } from '~/helpers/url.js'
+import { submissionHref } from '~/helpers/submission-form.js'
 
 const {
     listing
@@ -11,9 +13,11 @@ const gameReportUrl = 'https://forms.gle/29GWt85i1G1L7Ttj8'
 const defaultReportUrl = `https://github.com/ThatGuySam/doesitarm/issues?q=is%3Aissue+${ listing.name }`
 
 const reportUrl = details.isGame ? gameReportUrl : defaultReportUrl
+const slug = listing.endpoint ? getPartPartsFromUrl( listing.endpoint )[1] : ''
+const correctionUrl = submissionHref( { kind: 'correction', name: listing.name, slug } )
 
 ---
-<div class="report-update text-xs text-center w-full shadow-none py-12">
+<div class="report-update flex flex-wrap justify-center gap-4 text-xs text-center w-full shadow-none py-12">
     <!-- https://eric.blog/2016/01/08/prefilling-github-issues/ -->
     <a
         href={ reportUrl }
@@ -21,5 +25,6 @@ const reportUrl = details.isGame ? gameReportUrl : defaultReportUrl
         class="underline"
         rel="noopener"
     >Report Update</a>
+    <a href={ correctionUrl } class="underline">Submit a correction on Does It ARM</a>
 </div>
 
