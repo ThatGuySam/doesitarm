@@ -25,6 +25,7 @@
   },
   "scripts": {
     "test-prebuild": "pnpm test:status-copy && pnpm test:astro && pnpm run with-env vitest ./test/prebuild",
+    "test:video-links": "vitest run test/video-app-links.test.js",
     "test:astro": "vitest run --config vitest.astro.config.mjs",
     "test:status-copy": "node --test test/status-copy.node.mjs",
     "test:status-headlines": "vitest run --config vitest.playwright.config.mjs test/playwright/status-headline.playwright.ts",

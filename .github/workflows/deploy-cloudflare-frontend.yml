@@ -51,6 +51,8 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - run: pnpm test:video-links
+
       - name: Install scanner toolchain
         run: |
           rustup toolchain install 1.99.1 --profile minimal --target wasm32-unknown-unknown

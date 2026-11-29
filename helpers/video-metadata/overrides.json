@@ -48,5 +48,35 @@
   },
   "I9toiQfxpJQ": {
     "deny": ["/app/unreal-tournament"]
+  },
+  "ZpaRyXWBsxE": {
+    "deny": ["/game/tomb-raider"]
+  },
+  "I6SFzFbto3g": {
+    "deny": ["/game/tomb-raider"]
+  },
+  "1FYv-hoxTqU": {
+    "deny": ["/game/tomb-raider"]
+  },
+  "-gW9lESmkA8": {
+    "deny": ["/game/tomb-raider"]
+  },
+  "aTfK4unVz-I": {
+    "deny": ["/game/tomb-raider"]
+  },
+  "WX-4e51Sx_I": {
+    "deny": ["/app/lockdown"]
+  },
+  "mNa6yj3tHsA": {
+    "deny": ["/app/invisible"]
+  },
+  "QJfYUmGurEI": {
+    "deny": ["/app/battery-health"]
+  },
+  "8bx-w4N9G6U": {
+    "deny": ["/app/battery-health"]
+  },
+  "d34p7ULZbzU": {
+    "deny": ["/app/battery-health"]
   }
 }

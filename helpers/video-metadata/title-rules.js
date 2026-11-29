@@ -1,39 +1,50 @@
 import ambiguousNames from './ambiguous-names.json' with { type: 'json' }
 
 const ambiguous = new Set( ambiguousNames )
-export const contextRequired = new Set( [
-    'battery', 'comments', 'flow', 'graphic', 'install', 'keep it', 'massive', 'preview', 'studio', 'vanilla'
-] )
-const chapterPromotion = /\b(?:sponsor(?:ed|ship)?|exclusive offer|affiliate link|coupon code|supported by|brought to you by)\b/iu
+const chapterPromotion = /\b(?:sponsor(?:ed|ship)?|exclusive offer|affiliate link|coupon code|use (?:a |the )?coupon|supported by|brought to you by)\b/iu
 const chapterPrefix = /^\s*(?:\d+:)?\d+:\d+\s*[-–—:]?\s*/u
 
 const productContext = new Map( [
+    ['alfred', /\b(?:spotlight|alfred (?:app|workflows?))\b/iu],
+    ['anaconda', /\b(?:conda|pycharm|python|jupyter)\b/iu],
+    ['bastion', /\bbastion\s+(?:[-–—]\s*)?(?:m[1-9]\b|gameplay\b|benchmark\b|on (?:mac|apple silicon))/iu],
+    ['battery health', /\b(?:fiplab|battery health [23])\b/iu],
     ['blender', /\b(?:3d|blend files?|cycles|render\w*|unreal engine|twinmotion|animat\w*|autocad|using blender|blender (?:on|join forces|\d))\b/iu],
     ['chrome', /\b(?:google chrome|browser|browsing|tabs|productivity|chrome (?:on|for)|firefox|stress test)\b/iu],
     ['dolphin', /\b(?:emulat\w*|gamecube|wii|pcsx2|rpcs3)\b/iu],
-    ['crossover', /\bcrossover\s+(?:v?\d|on\b|for\b|preview\b|bottle\b)|\b(?:using|under|with|in|via|by|install)\s+crossover\b|\bcrossover\s*\/\s*wine\b/iu],
+    ['flutter', /\b(?:dart|developer\w*|react native|nativescript|xamarin|flutter (?:development|install\w*|build|android)|install(?:ing)? flutter)\b/iu],
+    ['houdini', /\b(?:sidefx|houdini\s+\d+(?:\.\d+)?|vellum|sparse pyro)\b/iu],
     ['instagram', /\b(?:install|run|running|using|use|download)\s+(?:the\s+)?instagram\b|\binstagram\s+(?:app|on (?:an? )?(?:m[1-9]|mac|apple silicon))\b/iu],
     ['illustrator', /\b(?:adobe|autocad|native illustrator)\b/iu],
     ['keep it', /\b(?:keep it (?:app|for mac|on mac)|(?:install|download|review of) keep it|reinvented software)\b/iu],
+    ['postman', /\b(?:api|http|rest)\b/iu],
     ['python', /\b(?:python (?:test|race|environment|for m1|on|with|\d)|install python|run python|in python|faster|data science)\b/iu],
     ['reaper', /\b(?:ableton|bitwig|daw|mixing|music|digital audio|install reaper|reaper test)\b/iu],
+    ['red alert', /\b(?:openra|command\s*(?:&|and)\s*conquer)\b/iu],
     ['redshift', /\b(?:gpu|render\w*|intel|cinema 4d|apple silicon native)\b/iu],
     ['slack', /\b(?:slack (?:app|client|workspace|on mac)|(?:using|install|installing|open) slack)\b/iu],
-    ['tomb raider', /(?<!rise of the |shadow of the )\btomb raider\s*\((?:2013|rosetta(?: 2)?)\)/iu],
+    ['steam', /\(steam\)|\b(?:on|with|via|install(?:ing)?) steam\b|\bsteam\s+(?:games?\b|client\b|arm\w*\b|gets\b|on\b|for\b|[-–—]\s*crossover\b)/iu],
+    ['tomb raider', /(?<!\b(?:rise|shadow)\s+of\s+the\s+)\btomb raider\s*\((?:2013|rosetta(?: 2)?)\)/iu],
     ['unity', /\b(?:game engine|unity (?:build|test|v?\d|on)|\bfor unity|gamedev|xcode)\b/iu],
 ] )
 
 const chapterContext = new Map( [
+    ['alfred', /\b(?:spotlight|mac apps)\b/iu],
     ['blender', /\b(?:macbook|benchmark|render\w*|3d)\b/iu],
+    ['celeste', /\b(?:games?|gaming)\b/iu],
     ['chrome', /\b(?:browser|developer|productivity)\b/iu],
     ['dolphin', /\b(?:emulat\w*|gamecube|wii)\b/iu],
-    ['nightowl', /\bapps\b.*\b(?:on|for) (?:your )?mac\b/iu],
+    ['flutter', /\b(?:developers?|development|programming)\b/iu],
     ['python', /\b(?:develop\w*|cod\w*|programming|data science)\b/iu],
     ['reaper', /\b(?:ableton|bitwig|daw|mixing|music|digital audio)\b/iu],
+    ['soma', /\b(?:games?|gaming)\b/iu],
     ['vanilla', /\bapps\b.*\b(?:on|for) (?:your )?mac\b/iu],
 ] )
 
 export const directAliases = new Map( [
+    ['/app/crossover', [{ name: 'Crossover' }]],
+    ['/app/runescape', [{ name: 'RuneScape 3' }]],
+    ['/game/world-of-warcraft', [{ name: 'World of Warcraft: Shadowlands' }]],
     ['/app/parallels-desktop', [{ name: 'Parallels' }]],
     ['/app/vs-code', [{ name: 'Visual Studio Code' }, { name: 'VSCode' }]],
     ['/app/nodejs', [{ name: 'Node.js' }, { name: 'Node JS' }]],
@@ -59,8 +70,8 @@ export function isContentChapter ( text ) {
     return !chapterPromotion.test( text )
 }
 
-export function isAmbiguousName ( needle, category ) {
-    return needle.length <= 2 || ambiguous.has( needle ) || category === 'uncategorized'
+export function isAmbiguousName ( needle ) {
+    return needle.length <= 2 || ambiguous.has( needle )
 }
 
 export function hasChapterContext ( { name, needle }, chapter, title ) {

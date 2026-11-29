@@ -5,6 +5,7 @@ import { execSync } from 'child_process' // The exec import
     const steps = [
         // 'scan-new-apps',
         'test-prebuild',
+        'test:video-links',
         'build-lists-and-api',
         'test-postbuild-api'
     ]

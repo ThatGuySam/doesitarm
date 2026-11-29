@@ -1,10 +1,17 @@
 import { wholeWordPattern } from '../matching.js'
 import {
-    contextRequired, directAliases, hasChapterContext, hasContextualAppEvidence, isAmbiguousName, isContentChapter
+    directAliases, hasChapterContext, hasContextualAppEvidence, isAmbiguousName, isContentChapter
 } from './title-rules.js'
 
-const sequelSuffix = /^(?:\s+(?:\p{Nd}+|ii|iii|iv|v|vi|vii|viii|ix|x)(?![\p{L}\p{N}_])|\s*:\s*[\p{L}\p{N}])/iu
-const aliasSuffixes = new Map( [
+const sequelSuffix = /^(?!\s*(?::\s*)?\p{Nd}+\.\p{Nd})(?:\s+(?:\p{Nd}+|ii|iii|iv|v|vi|vii|viii|ix|x)(?![\p{L}\p{N}_])|\s*:\s*[\p{L}\p{N}])/iu
+const gamesListedAsApps = new Set( ['/app/red-alert', '/app/runescape', '/app/unreal-tournament'] )
+const namePrefixes = new Map( [
+    ['tomb raider', /\b(?:rise|shadow)\s+of\s+the\s+$/iu],
+    ['runescape', /\bold\s+school\s+$/iu]
+] )
+const nameSuffixes = new Map( [
+    ['Battle.net', /^\s+edition\b/iu],
+    ['Steam', /^\s+deck\b/iu],
     ['Parallels', /^\s+toolbox\b/iu],
     ['Logic', /^\s+boards?\b/iu],
     ['Premiere', /^\s+rush\b/iu]
@@ -17,8 +24,8 @@ export function prepareVideoAppCatalog ( apps ) {
     return listings.flatMap( app => {
         const needle = app.name.toLowerCase()
         if ( !needle ) return []
-        const ambiguous = isAmbiguousName( needle, app.category.slug )
-        const game = gameNames.has( needle ) || app.endpoint === '/app/red-alert'
+        const ambiguous = isAmbiguousName( needle )
+        const game = gameNames.has( needle ) || gamesListedAsApps.has( app.endpoint )
         const aliases = directAliases.get( app.endpoint ) ?? []
         return [{
             name: app.name,
@@ -31,7 +38,8 @@ export function prepareVideoAppCatalog ( apps ) {
                 needle: entry.name.toLowerCase(),
                 pattern: wholeWordPattern( entry.name, { strictEnd: true, flags: 'giu' } ),
                 alias: index > 0,
-                suffix: game ? sequelSuffix : aliasSuffixes.get( entry.name )
+                prefix: namePrefixes.get( needle ),
+                suffix: game ? sequelSuffix : nameSuffixes.get( entry.name )
             } ) )
         }]
     } )
@@ -44,7 +52,7 @@ function uncoveredMatches ( catalog, text, lower, onlyCanonical ) {
             if ( (onlyCanonical && name.alias) || !lower.includes( name.needle ) ) continue
             for ( const match of text.matchAll( name.pattern ) ) {
                 const end = match.index + match[0].length
-                if ( name.suffix?.test( text.slice( end ) ) ) continue
+                if ( name.prefix?.test( text.slice( 0, match.index ) ) || name.suffix?.test( text.slice( end ) ) ) continue
                 matches.push( { app, name, spelling: match[0], start: match.index, end } )
             }
         }
@@ -76,10 +84,9 @@ export function buildCandidates ( row, description, catalog ) {
                 ? name.context.test( text )
                 : app.ambiguous && ( hasContextualAppEvidence( name, text, spelling )
                     || ( field === 'chapters' && hasChapterContext( name, text, row.title ) ) )
-            if ( (name.context || contextRequired.has( name.needle )) && !contextual ) continue
-            if ( (app.ambiguous || name.needle.length <= 3) && !contextual && spelling !== name.name ) continue
+            if ( (name.context || (app.ambiguous && !name.alias)) && !contextual ) continue
+            if ( name.needle.length <= 3 && !contextual && spelling !== name.name ) continue
 
-            const direct = !inDescription && (name.alias || !app.ambiguous || contextual)
             if ( !found.has( app.endpoint ) ) {
                 found.set( app.endpoint, {
                     name: app.name,
@@ -93,7 +100,7 @@ export function buildCandidates ( row, description, catalog ) {
                 } )
             }
             const candidate = found.get( app.endpoint )
-            candidate.direct ||= direct
+            candidate.direct ||= !inDescription
             if ( field === 'title' ) candidate.fields.title = true
             else {
                 const value = inDescription ? line : text
