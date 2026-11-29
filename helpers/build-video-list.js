@@ -140,7 +140,11 @@ export function buildVideoListingFromFetchedVideo ( fetchedVideo, videoId, appli
         appLinks.push({
             name: app.name,
             endpoint: app.endpoint,
-            ...(verified ? { status: app.status || 'unknown', lastUpdated: app.lastUpdated?.raw ?? null } : {})
+            ...(verified ? {
+                status: app.status || 'unknown',
+                lastUpdated: app.listingUpdated ?? null,
+                ...(app.listingUpdated && { listingUpdated: app.listingUpdated })
+            } : {})
         })
         tags.add( app.category.slug )
     }

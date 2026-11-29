@@ -14,8 +14,18 @@ const dateFormatter = new Intl.DateTimeFormat( 'en-US', {
 } )
 
 export function videoCompatibility ( video ) {
-    return ( video.appLinks ?? [] ).filter( app => app.status ).map( app => {
-        const updated = Date.parse( app.lastUpdated )
+    const listings = new Map()
+    for ( const app of video.appLinks ?? [] ) {
+        if ( !app.status ) continue
+        const name = app.name.trim().toLowerCase()
+        const current = listings.get( name )
+        if ( !current || (app.endpoint.startsWith( '/game/' ) && !current.endpoint.startsWith( '/game/' )) ) {
+            listings.set( name, app )
+        }
+    }
+
+    return Array.from( listings.values(), app => {
+        const updated = Date.parse( app.listingUpdated )
         const date = Number.isFinite( updated ) ? new Date( updated ) : null
         return {
             name: app.name,

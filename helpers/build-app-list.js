@@ -15,6 +15,7 @@ import {
     cliOptions
 } from '~/helpers/cli-options.js'
 import { getJson } from './http.js'
+import { listingUpdatedAt, loadListingLineDates } from './listing-line-dates.js'
 import { toPublicScanReport } from './scan-allowlist.js'
 
 const md = new MarkdownIt()
@@ -80,7 +81,7 @@ const getTokenLinks = function ( childTokens ) {
 }
 
 
-export function buildReadmeAppList ({ readmeContent, scanListMap, commits }) {
+export function buildReadmeAppList ({ readmeContent, scanListMap, commits, lineDates = new Map() }) {
 
     // Parse markdown
     const result = md.parse(readmeContent)
@@ -229,6 +230,7 @@ export function buildReadmeAppList ({ readmeContent, scanListMap, commits }) {
                 status,
                 bundleIds,
                 lastUpdated,
+                listingUpdated: listingUpdatedAt( lineDates, token.map ),
                 // url,
                 text,
                 slug: appSlug,
@@ -485,7 +487,8 @@ export default async function () {
         })
 
 
-    const appList = buildReadmeAppList({ readmeContent, scanListMap, commits })
+    const lineDates = await loadListingLineDates( 'README.md', readmeContent )
+    const appList = buildReadmeAppList({ readmeContent, scanListMap, commits, lineDates })
 
     // console.log('appList', appList)
 

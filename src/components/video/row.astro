@@ -19,6 +19,10 @@ const rowSelector = `#${ rowId }`
 ---
 <div class="video-row relative w-full ${ classes }">
 
+    { showCompatibility && videos.some( video => video.appLinks?.some( app => app.status ) ) && (
+        <h3 class="font-bold text-left">What’s true today</h3>
+    ) }
+
     <div
         id={ rowId }
         class="video-row-contents flex overflow-x-auto whitespace-no-wrap py-2 space-x-6"

@@ -3,15 +3,15 @@ import { videoCompatibility } from '~/helpers/video-compatibility.js'
 
 const { video, compact = false } = Astro.props
 const apps = videoCompatibility( video )
-const Title = compact ? 'h3' : 'h2'
+const Panel = compact ? 'div' : 'section'
 ---
 { apps.length > 0 && (
-    <section
+    <Panel
         class:list={['rounded-xl bg-darker w-full whitespace-normal text-left', compact ? 'p-3 mt-2 text-xs' : 'p-5']}
-        aria-label="What’s true today"
-        data-video-compatibility
+        aria-label={compact ? undefined : 'What’s true today'}
+        data-video-compatibility=""
     >
-        <Title class:list={['font-bold', compact ? 'text-sm' : 'text-xl']}>What’s true today</Title>
+        { !compact && <h2 class="font-bold text-xl">What’s true today</h2> }
         <ul class="mt-2">
             { apps.map( app => (
                 <li class="border-t border-white/10 py-2">
@@ -25,5 +25,5 @@ const Title = compact ? 'h3' : 'h2'
                 </li>
             )) }
         </ul>
-    </section>
+    </Panel>
 ) }

@@ -5,10 +5,12 @@ import fs from 'fs-extra'
 
 import { getAppEndpoint } from './app-derived'
 import { makeSlug } from './slug.js'
+import { listingUpdatedAt, loadListingLineDates } from './listing-line-dates.js'
 
 
 // console.log('process.env.GAMES_SOURCE', process.env.GAMES_SOURCE)
-export const gamesSnapshotCsvPath = fileURLToPath( new URL( '../docs/tosh-games-6-6-26.csv', import.meta.url ) )
+const gamesSnapshotPath = 'docs/tosh-games-6-6-26.csv'
+export const gamesSnapshotCsvPath = fileURLToPath( new URL( '../' + gamesSnapshotPath, import.meta.url ) )
 
 // export const statuses = {
 //     '✅': 'native',
@@ -73,10 +75,13 @@ function parseCsvRows ( csv ) {
     let row = []
     let cell = ''
     let isQuoted = false
+    let lineIndex = 0
+    let rowStart = 0
 
     for ( let index = 0; index < csv.length; index += 1 ) {
         const character = csv[ index ]
         const nextCharacter = csv[ index + 1 ]
+        if ( character === '\n' || (character === '\r' && (!isQuoted || nextCharacter !== '\n')) ) lineIndex++
 
         if ( character === '"' ) {
             if ( isQuoted && nextCharacter === '"' ) {
@@ -101,7 +106,8 @@ function parseCsvRows ( csv ) {
             }
 
             row.push( cell )
-            rows.push( row )
+            rows.push( { cells: row, lines: [rowStart, lineIndex] } )
+            rowStart = lineIndex
             row = []
             cell = ''
             continue
@@ -112,7 +118,7 @@ function parseCsvRows ( csv ) {
 
     if ( cell.length > 0 || row.length > 0 ) {
         row.push( cell )
-        rows.push( row )
+        rows.push( { cells: row, lines: [rowStart, lineIndex + 1] } )
     }
 
     return rows
@@ -123,7 +129,7 @@ function isBlankRow ( row ) {
 }
 
 function findGamesHeaderRowIndex ( rows ) {
-    return rows.findIndex( row => row[ 0 ] === 'Games' && row[ 1 ] === 'Playable' )
+    return rows.findIndex( ({ cells }) => cells[ 0 ] === 'Games' && cells[ 1 ] === 'Playable' )
 }
 
 function mapCsvRowToRecord ( headers, row ) {
@@ -138,8 +144,7 @@ function mapCsvRowToRecord ( headers, row ) {
     }, {} )
 }
 
-export async function loadGamesSnapshot () {
-    const csv = await fs.readFile( gamesSnapshotCsvPath, 'utf8' )
+function parseGamesSnapshot ( csv ) {
     const rows = parseCsvRows( csv )
     const headerRowIndex = findGamesHeaderRowIndex( rows )
 
@@ -147,24 +152,30 @@ export async function loadGamesSnapshot () {
         throw new Error( `Could not find Games header row in ${ gamesSnapshotCsvPath }` )
     }
 
-    const headers = rows[ headerRowIndex ]
+    const headers = rows[ headerRowIndex ].cells
 
     return rows
         .slice( headerRowIndex + 1 )
-        .filter( row => !isBlankRow( row ) )
-        .filter( row => row[ 0 ]?.trim().length > 0 )
-        .map( row => mapCsvRowToRecord( headers, row ) )
+        .filter( ({ cells }) => !isBlankRow( cells ) && cells[ 0 ]?.trim().length > 0 )
+        .map( ({ cells, lines }) => ({ game: mapCsvRowToRecord( headers, cells ), lines }) )
+}
+
+export async function loadGamesSnapshot () {
+    const csv = await fs.readFile( gamesSnapshotCsvPath, 'utf8' )
+    return parseGamesSnapshot( csv ).map( ({ game }) => game )
 }
 
 export default async function () {
 
-    const gamesSheet = await loadGamesSnapshot()
+    const csv = await fs.readFile( gamesSnapshotCsvPath, 'utf8' )
+    const gamesSheet = parseGamesSnapshot( csv )
+    const lineDates = await loadListingLineDates( gamesSnapshotPath, csv )
 
     const gameList = []
 
     // console.log('gamesSheet', gamesSheet)
 
-    for (const game of gamesSheet) {
+    for (const { game, lines } of gamesSheet) {
 
         // If there's no title
         // then skip this report
@@ -187,12 +198,18 @@ export default async function () {
             return game.slug === slug
         })
 
+        const listingUpdated = listingUpdatedAt( lineDates, lines )
+
         // Game already has entry
         if (gameIndex !== -1) {
 
             // console.log('Existing Game', game)
 
-            gameList[gameIndex].reports.push(game)
+            const listing = gameList[gameIndex]
+            listing.reports.push(game)
+            if ( listingUpdated && (!listing.listingUpdated || listingUpdated > listing.listingUpdated) ) {
+                listing.listingUpdated = listingUpdated
+            }
 
             continue
         }
@@ -212,6 +229,7 @@ export default async function () {
 
         gameList.push({
             name: game.Games,
+            listingUpdated,
             status,
             // url: `https://rawg.io/search?query=${encodeURIComponent(game.Games)}`,
             text: getStatusText(game),

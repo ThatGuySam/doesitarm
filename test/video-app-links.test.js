@@ -34,7 +34,7 @@ const catalog = entries => entries.map( ([name, slug]) => ({
     name,
     endpoint: '/app/' + slug,
     status: 'native',
-    lastUpdated: { raw: '2026-11-20T17:00:00Z' },
+    listingUpdated: '2026-11-20T17:00:00Z',
     category: { slug: ['logic-pro', 'ableton'].includes( slug ) ? 'music-and-audio-tools' : 'photo-and-graphic-tools' }
 }) )
 
@@ -85,7 +85,8 @@ it( 'publishes the reviewed AutoCAD link and drops collisions', async () => {
             name: 'AutoCAD',
             endpoint: '/app/autocad',
             status: 'native',
-            lastUpdated: '2026-11-20T17:00:00Z'
+            lastUpdated: '2026-11-20T17:00:00Z',
+            listingUpdated: '2026-11-20T17:00:00Z'
         }])
     } finally {
         await selector.finish()
