@@ -7,21 +7,119 @@ interface Props {
 }
 const { endpoint } = Astro.props
 const rules = hostFormatsForEndpoint(endpoint)
+
+const formatLabels: Record<string, string> = formats
+const hasAuv3 = rules.some(rule => rule.format === 'auv3')
+const formatLabel = (format: string) => formatLabels[format] ?? format.toUpperCase()
+const formatChipLabel = (format: string) => {
+    if (format === 'auv2') return hasAuv3 ? 'AUv2' : 'AU'
+    return formatLabel(format)
+}
+
+const formatChips = [...new Set(rules.map(rule => formatChipLabel(rule.format)))]
+
+const conditionGroups = new Map<string, string[]>()
+for (const rule of rules) {
+    if (!rule.conditions) continue
+    const list = conditionGroups.get(rule.conditions) ?? []
+    list.push(formatLabel(rule.format))
+    conditionGroups.set(rule.conditions, list)
+}
+
+const sharedConditions = [...conditionGroups.entries()]
+    .filter(([, labels]) => labels.length > 1)
+    .map(([text, labels]) => ({
+        text,
+        labels,
+        allFormats: labels.length === rules.length
+    }))
+const sharedConditionSet = new Set(sharedConditions.map(item => item.text))
 ---
 { rules.length > 0 && (
-    <section class="w-full space-y-3 text-left" aria-labelledby="host-plugin-formats">
-        <h2 id="host-plugin-formats" class="text-xl font-semibold">Plug-in formats</h2>
-        <p class="text-sm text-gray-300">
-            Formats this host documents for plug-ins. Check the host version, settings and CPU requirements for your build, then look up the exact plug-in in the <a class="underline" href={ directoryPath }>audio plug-in directory</a>.
-        </p>
-        <ul class="divide-y divide-white/10 text-sm">
-            { rules.map(rule => (
-                <li class="space-y-1 py-3">
-                    <p><span class="font-semibold">{ formats[rule.format] ?? rule.format.toUpperCase() }</span> · { rule.versions }</p>
-                    <p class="text-gray-300">{ rule.conditions }</p>
-                    <p class="text-xs"><a class="underline" href={ rule.sourceUrl }>Host documentation</a></p>
-                </li>
-            )) }
-        </ul>
+    <section class="relative w-full text-left" aria-labelledby="host-plugin-formats">
+        <h2 id="host-plugin-formats" class="sr-only">Plug-in formats</h2>
+        <details class="host-formats-disclosure rounded-xl border border-white/10 bg-black/20">
+            <summary class="host-formats-summary flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm text-gray-200 hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400">
+                <span class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1.5">
+                    <span class="font-medium text-white">Plug-in formats<span class="sr-only">: </span></span>
+                    <span class="flex flex-wrap items-center gap-1">
+                        { formatChips.map((chip, index) => (
+                            <span class="rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-xs font-medium leading-none text-gray-200">
+                                { chip }{ index < formatChips.length - 1 && <span class="sr-only">, </span> }
+                            </span>
+                        )) }
+                    </span>
+                </span>
+                <svg class="host-formats-chevron h-4 w-4 shrink-0 text-gray-400 transition-transform duration-150" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" focusable="false">
+                    <path d="M6 8l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </summary>
+
+            <div class="space-y-3 border-t border-white/10 px-4 py-3 text-xs text-gray-300">
+                <p class="leading-relaxed text-gray-300">
+                    Formats this host documents for plug-ins. Check the host version, settings and CPU requirements for your build, then look up the exact plug-in in the <a class="underline hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400" href={ directoryPath }>audio plug-in directory</a>.
+                </p>
+
+                <ul class="divide-y divide-white/10">
+                    { rules.map(rule => {
+                        const label = formatLabel(rule.format)
+                        const rowNote = rule.conditions && !sharedConditionSet.has(rule.conditions) ? rule.conditions : null
+                        return (
+                            <li class="py-2 first:pt-0 last:pb-0">
+                                <div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-x-3">
+                                    <div class="min-w-0 flex-1 [overflow-wrap:anywhere]">
+                                        <span class="font-semibold text-white">{ label }</span>
+                                        <span class="text-gray-400" aria-hidden="true"> · </span>
+                                        <span class="text-gray-300">{ rule.versions }</span>
+                                    </div>
+                                    <a
+                                        class="w-fit shrink-0 underline text-gray-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
+                                        href={ rule.sourceUrl }
+                                        aria-label={ `${label} host documentation` }
+                                    >Host documentation</a>
+                                </div>
+                                { rowNote && (
+                                    <p class="mt-1 leading-relaxed text-gray-400 [overflow-wrap:anywhere]">{ rowNote }</p>
+                                ) }
+                            </li>
+                        )
+                    }) }
+                </ul>
+
+                { sharedConditions.length > 0 && (
+                    <div class="space-y-1.5 border-t border-white/10 pt-2.5 leading-relaxed text-gray-400">
+                        { sharedConditions.map(note => (
+                            <p class="[overflow-wrap:anywhere]">
+                                { !note.allFormats && (
+                                    <span class="font-medium text-gray-300">{ note.labels.join(', ') }: </span>
+                                ) }
+                                { note.text }
+                            </p>
+                        )) }
+                    </div>
+                ) }
+            </div>
+        </details>
     </section>
 ) }
+
+<style>
+    .host-formats-summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .host-formats-disclosure[open] > .host-formats-summary {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+
+    .host-formats-disclosure[open] .host-formats-chevron {
+        transform: rotate(180deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .host-formats-chevron {
+            transition: none;
+        }
+    }
+</style>
