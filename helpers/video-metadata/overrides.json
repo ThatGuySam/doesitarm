@@ -102,5 +102,56 @@
   },
   "d34p7ULZbzU": {
     "deny": ["/app/battery-health"]
+  },
+  "4udDnMKr6TU": {
+    "deny": ["/app/siri"]
+  },
+  "Rc6Hxg5cj3w": {
+    "deny": ["/app/siri"]
+  },
+  "KmhL-zkk2CI": {
+    "deny": ["/app/siri"]
+  },
+  "OIfxbS4S-gE": {
+    "deny": ["/app/siri"]
+  },
+  "TNUpzTmu1oQ": {
+    "deny": ["/app/facetime"]
+  },
+  "RShO2Ov-yMg": {
+    "deny": ["/app/facetime"]
+  },
+  "xSxXq4uZSJs": {
+    "deny": ["/app/facetime"]
+  },
+  "s1xp47B6HEY": {
+    "deny": ["/app/facetime"]
+  },
+  "6mIT8YY5vCE": {
+    "deny": ["/app/touch-id"]
+  },
+  "VDKGn6BHfaQ": {
+    "deny": ["/app/touch-id"]
+  },
+  "oRdMntIGYmg": {
+    "deny": ["/app/touch-id"]
+  },
+  "UHjHj7jbh-k": {
+    "deny": ["/app/touch-id"]
+  },
+  "V_Tb6mvHB6M": {
+    "deny": ["/app/touch-id"]
+  },
+  "l5OZTt2-px4": {
+    "deny": ["/app/netflix"]
+  },
+  "M_Hh6-d6-7M": {
+    "deny": ["/app/netflix", "/app/instagram"]
+  },
+  "YnOZuNl46zY": {
+    "deny": ["/app/ankerwork"]
+  },
+  "CuMEYAlcicQ": {
+    "deny": ["/app/time-machine"]
   }
 }

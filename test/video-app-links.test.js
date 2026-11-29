@@ -359,7 +359,25 @@ it.each([
     ['mNa6yj3tHsA', '/app/invisible'],
     ['QJfYUmGurEI', '/app/battery-health'],
     ['8bx-w4N9G6U', '/app/battery-health'],
-    ['d34p7ULZbzU', '/app/battery-health']
+    ['d34p7ULZbzU', '/app/battery-health'],
+    ['4udDnMKr6TU', '/app/siri'],
+    ['Rc6Hxg5cj3w', '/app/siri'],
+    ['KmhL-zkk2CI', '/app/siri'],
+    ['OIfxbS4S-gE', '/app/siri'],
+    ['TNUpzTmu1oQ', '/app/facetime'],
+    ['RShO2Ov-yMg', '/app/facetime'],
+    ['xSxXq4uZSJs', '/app/facetime'],
+    ['s1xp47B6HEY', '/app/facetime'],
+    ['6mIT8YY5vCE', '/app/touch-id'],
+    ['VDKGn6BHfaQ', '/app/touch-id'],
+    ['oRdMntIGYmg', '/app/touch-id'],
+    ['UHjHj7jbh-k', '/app/touch-id'],
+    ['V_Tb6mvHB6M', '/app/touch-id'],
+    ['l5OZTt2-px4', '/app/netflix'],
+    ['M_Hh6-d6-7M', '/app/netflix'],
+    ['M_Hh6-d6-7M', '/app/instagram'],
+    ['YnOZuNl46zY', '/app/ankerwork'],
+    ['CuMEYAlcicQ', '/app/time-machine']
 ])( 'honors the reviewed link exclusion for %s', ( id, endpoint ) => {
     const app = qaCatalog.find( app => app.endpoint === endpoint )
     expect( app ).toBeDefined()
