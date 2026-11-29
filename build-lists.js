@@ -13,6 +13,7 @@ import buildGamesList from '~/helpers/build-game-list.js'
 import buildHomebrewList from '~/helpers/build-homebrew-list.js'
 import buildVideoList from '~/helpers/build-video-list.js'
 import buildDeviceList from '~/helpers/build-device-list.js'
+import { prepareListingHistory } from '~/helpers/listing-line-dates.js'
 import {
     saveSitemap,
     getUrlsForAstroDefinedPages
@@ -129,13 +130,13 @@ class BuildLists {
             name: 'app',
             endpointPrefix: 'app',
             path: '/static/app-list.json',
-            buildMethod: buildAppList,
+            buildMethod: () => buildAppList( { listingDatesEnabled: this.listingDatesEnabled } ),
         },
         {
             name: 'game',
             endpointPrefix: 'game',
             path: '/static/game-list.json',
-            buildMethod: buildGamesList,
+            buildMethod: () => buildGamesList( { listingDatesEnabled: this.listingDatesEnabled } ),
         },
         {
             name: 'homebrew',
@@ -432,8 +433,9 @@ class BuildLists {
             await fs.ensureDir( kindList.basePath )
 
             for ( const file of kindList.apiFiles ) {
-                // console.log('kindPage.items', kindPage)
-
+                if ( kindSlug === 'tv' ) {
+                    file.content.summary = { ...file.content.summary, listingDatesEnabled: this.listingDatesEnabled }
+                }
                 await this.saveToJson( file.content, file.path )
             }
 
@@ -630,8 +632,17 @@ class BuildLists {
 
         await saveYouTubeVideos()
 
+        // Vercel may omit origin from its checkout.
+        const gitRemote = process.env.VERCEL === '1' ? 'https://github.com/ThatGuySam/doesitarm.git' : 'origin'
+        this.listingDatesEnabled = await prepareListingHistory( undefined, gitRemote )
+
         // Pull in and layer data from all sources
         await this.buildLists()
+        if ( this.listingDatesEnabled && !this.getListArrayMemoized( 'video' ).some( video =>
+            video.appLinks.some( link => Number.isFinite( Date.parse( link.listingUpdated ) ) )
+        ) ) {
+            throw new Error( 'Listing dates are enabled but the TV API has no dated listings' )
+        }
 
         // Save the data to respective files as lists
         await this.saveAppLists()

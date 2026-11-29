@@ -1,8 +1,12 @@
-import { readFileSync } from 'node:fs'
-import { expect, it } from 'vitest'
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { expect, it, vi } from 'vitest'
 
 import { buildReadmeAppList } from '~/helpers/build-app-list.js'
-import { parseListingLineDates } from '~/helpers/listing-line-dates.js'
+import { parseListingLineDates, prepareListingHistory } from '~/helpers/listing-line-dates.js'
 
 const source = readFileSync( new URL( '../../README.md', import.meta.url ), 'utf8' )
 const lines = source.split( '\n' )
@@ -30,4 +34,49 @@ it( 'uses listing lines and omits history inherited across a shallow boundary', 
     expect( byName.get( 'VS Code' ).listingUpdated ).toBe( '2021-03-05T19:29:37.000Z' )
     expect( byName.get( 'Logic Pro' ).listingUpdated ).toBeUndefined()
     expect( byName.get( 'Firefox' ).listingUpdated ).toBeUndefined()
+} )
+
+
+it( 'restores the history that owns a line in a shallow Git checkout', async () => {
+    const dir = mkdtempSync( join( tmpdir(), 'listing-history-' ) )
+    const upstream = join( dir, 'upstream' )
+    const shallow = join( dir, 'shallow' )
+    const git = ( cwd, ...args ) => execFileSync( 'git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] } )
+    const blame = () => git( shallow, 'blame', '--line-porcelain', 'README.md' )
+    const text = 'Listing entry\nHeading\n'
+
+    try {
+        git( dir, 'init', upstream )
+        git( upstream, 'config', 'user.name', 'Test' )
+        git( upstream, 'config', 'user.email', 'test@example.com' )
+        git( upstream, 'config', 'commit.gpgsign', 'false' )
+        git( upstream, 'commit', '--allow-empty', '-m', 'Start repository' )
+        writeFileSync( join( upstream, 'README.md' ), 'Listing entry\n' )
+        git( upstream, 'add', 'README.md' )
+        git( upstream, 'commit', '-m', 'Add listing' )
+        writeFileSync( join( upstream, 'README.md' ), text )
+        git( upstream, 'commit', '-am', 'Add heading' )
+        git( dir, 'clone', '--depth=1', pathToFileURL( upstream ).href, shallow )
+
+        git( shallow, 'remote', 'remove', 'origin' )
+        expect( parseListingLineDates( blame(), text ).has( 0 ) ).toBe( false )
+        await expect( prepareListingHistory( shallow, pathToFileURL( upstream ).href ) ).resolves.toBe( true )
+        expect( git( shallow, 'rev-parse', '--is-shallow-repository' ).trim() ).toBe( 'false' )
+        expect( parseListingLineDates( blame(), text ).has( 0 ) ).toBe( true )
+    } finally {
+        rmSync( dir, { recursive: true, force: true } )
+    }
+} )
+
+it( 'disables dates with a configuration hint when build history is unavailable', async () => {
+    const dir = mkdtempSync( join( tmpdir(), 'listing-history-unavailable-' ) )
+    const warn = vi.spyOn( console, 'warn' ).mockImplementation( () => {} )
+
+    try {
+        await expect( prepareListingHistory( dir ) ).resolves.toBe( false )
+        expect( warn ).toHaveBeenCalledWith( expect.stringContaining( 'VERCEL_DEEP_CLONE=true' ) )
+    } finally {
+        warn.mockRestore()
+        rmSync( dir, { recursive: true, force: true } )
+    }
 } )

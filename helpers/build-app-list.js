@@ -438,7 +438,7 @@ export function buildScanListMap ( appList, bundleGenres = new Map() ) {
     return scanListMap
 }
 
-export default async function () {
+export default async function ( { listingDatesEnabled = true } = {} ) {
 
     const readmeContent = await fs.readFile('./README-temp.md', 'utf8')
     // console.log('readmeContent', readmeContent)
@@ -487,7 +487,7 @@ export default async function () {
         })
 
 
-    const lineDates = await loadListingLineDates( 'README.md', readmeContent )
+    const lineDates = listingDatesEnabled ? await loadListingLineDates( 'README.md', readmeContent ) : undefined
     const appList = buildReadmeAppList({ readmeContent, scanListMap, commits, lineDates })
 
     // console.log('appList', appList)

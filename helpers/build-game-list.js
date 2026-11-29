@@ -165,11 +165,11 @@ export async function loadGamesSnapshot () {
     return parseGamesSnapshot( csv ).map( ({ game }) => game )
 }
 
-export default async function () {
+export default async function ( { listingDatesEnabled = true } = {} ) {
 
     const csv = await fs.readFile( gamesSnapshotCsvPath, 'utf8' )
     const gamesSheet = parseGamesSnapshot( csv )
-    const lineDates = await loadListingLineDates( gamesSnapshotPath, csv )
+    const lineDates = listingDatesEnabled ? await loadListingLineDates( gamesSnapshotPath, csv ) : undefined
 
     const gameList = []
 
@@ -198,7 +198,7 @@ export default async function () {
             return game.slug === slug
         })
 
-        const listingUpdated = listingUpdatedAt( lineDates, lines )
+        const listingUpdated = lineDates && listingUpdatedAt( lineDates, lines )
 
         // Game already has entry
         if (gameIndex !== -1) {

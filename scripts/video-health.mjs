@@ -15,21 +15,30 @@ export async function verifyVideoLinkStatuses ( apiHost ) {
         if ( links.some( link => !link.status ) ) {
             throw new Error( `${url} is missing verified video link statuses` )
         }
-        return { page, count: links.length }
+        return {
+            page,
+            count: links.length,
+            hasDate: links.some( link => Number.isFinite( Date.parse( link.listingUpdated ) ) )
+        }
     }
 
-    const { page, count } = await getPage( 1 )
+    const { page, count, hasDate } = await getPage( 1 )
     const pageCount = Math.ceil( page.summary.total / page.items.length )
     if ( !Number.isSafeInteger( pageCount ) || pageCount < 1 ) {
         throw new Error( 'TV API has invalid pagination' )
     }
 
     let linkCount = count
+    let hasListingDate = hasDate
     for ( let start = 2; start <= pageCount; start += 8 ) {
         const results = await Promise.all( Array.from(
             { length: Math.min( 8, pageCount - start + 1 ) }, ( _, index ) => getPage( start + index )
         ) )
         linkCount += results.reduce( ( sum, result ) => sum + result.count, 0 )
+        hasListingDate ||= results.some( result => result.hasDate )
     }
     if ( linkCount === 0 ) throw new Error( 'TV API is missing verified video link statuses' )
+    if ( page.summary.listingDatesEnabled && !hasListingDate ) {
+        throw new Error( 'Listing dates are enabled but the TV API has no dated listings' )
+    }
 }

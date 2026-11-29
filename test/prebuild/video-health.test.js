@@ -21,3 +21,20 @@ it.each([
     if ( healthy ) await expect( check ).resolves.toBeUndefined()
     else await expect( check ).rejects.toThrow( 'missing verified video link statuses' )
 } )
+
+it.each([
+    [true, '2026-11-20T17:00:00Z', true],
+    [true, 'invalid date', false],
+    [true, undefined, false],
+    [false, undefined, true]
+])( 'requires a verified date when enabled=%s and the link date is %s', async ( listingDatesEnabled, listingUpdated, healthy ) => {
+    vi.stubGlobal( 'fetch', vi.fn()
+        .mockResolvedValueOnce( Response.json( { items: [{ appLinks: [] }], summary: { total: 2, listingDatesEnabled } } ) )
+        .mockResolvedValueOnce( Response.json( {
+            items: [{ appLinks: [{ endpoint: '/app/autocad', status: 'native', listingUpdated }] }]
+        } ) ) )
+
+    const check = verifyVideoLinkStatuses( 'https://api.doesitarm.com' )
+    if ( healthy ) await expect( check ).resolves.toBeUndefined()
+    else await expect( check ).rejects.toThrow( 'Listing dates are enabled but the TV API has no dated listings' )
+} )

@@ -4,6 +4,27 @@ import { promisify } from 'node:util'
 const runGit = promisify( execFile )
 const root = new URL( '../', import.meta.url )
 
+export async function prepareListingHistory ( cwd = root, remote = 'origin' ) {
+    const probe = { cwd, timeout: 2_000 }
+    try {
+        const shallow = async () => ( await runGit( 'git', ['rev-parse', '--is-shallow-repository'], probe ) ).stdout.trim()
+        if ( await shallow() === 'false' ) return true
+        const { stdout } = await runGit( 'git', ['rev-parse', 'HEAD'], probe )
+        await runGit( 'git', ['fetch', '--unshallow', '--no-tags', remote, stdout.trim()], {
+            cwd,
+            timeout: 45_000,
+            killSignal: 'SIGKILL',
+            env: { ...process.env, GIT_TERMINAL_PROMPT: '0' }
+        } )
+        if ( await shallow() === 'false' ) return true
+    } catch {
+        // The host may strip Git metadata or deny access to the clone remote.
+    }
+
+    console.warn( '[Listing dates] History unavailable. Dates are hidden. On Vercel, set VERCEL_DEEP_CLONE=true for doesitarm-api in Production and redeploy.' )
+    return false
+}
+
 export async function loadListingLineDates ( path, source ) {
     try {
         const { stdout } = await runGit( 'git', [
