@@ -3,6 +3,15 @@ import { handleUnsubscribe, saveInterest, subscriptionPage, tokenPattern } from 
 import { subscribeToKit } from './kit.js'
 import { acceptRosettaReview, previewRosettaReview, runRosettaCheck } from './notifications.js'
 import { rosettaLaunchEnabled, rosettaSignupsClosedMessage } from '../../../helpers/rosetta-launch.js'
+import { submissionsPath, submissionTurnstileAction } from '../../../helpers/submission-form.js'
+import {
+    createSubmissionIssue,
+    hashSubmissionIp,
+    issueUrlPattern,
+    notifySubmission,
+    parseCatalogSubmission,
+    saveSubmission
+} from './submissions.js'
 import {
     notifyServiceRequest,
     parseServiceEvent,
@@ -72,7 +81,7 @@ function isFormRequest ( request ) {
         .startsWith( 'application/x-www-form-urlencoded' ) || false
 }
 
-async function readSubscriptionBody ( request ) {
+async function readSubscriptionBody ( request, maximumBytes = maximumBodyBytes ) {
     if ( !request.body ) return ''
 
     const reader = request.body.getReader()
@@ -85,7 +94,7 @@ async function readSubscriptionBody ( request ) {
             const { done, value } = await reader.read()
             if ( done ) return text + decoder.decode()
             bytes += value.byteLength
-            if ( bytes > maximumBodyBytes ) {
+            if ( bytes > maximumBytes ) {
                 await reader.cancel()
                 return null
             }
@@ -96,7 +105,7 @@ async function readSubscriptionBody ( request ) {
     }
 }
 
-async function parseSubscription ( request, allowForm = false ) {
+async function parseRequestBody ( request, allowForm, maximumBytes = maximumBodyBytes ) {
     const contentType = request.headers.get( 'Content-Type' )?.toLowerCase() || ''
     const isForm = allowForm && isFormRequest( request )
 
@@ -109,14 +118,14 @@ async function parseSubscription ( request, allowForm = false ) {
 
     const contentLength = Number( request.headers.get( 'Content-Length' ) )
 
-    if ( Number.isFinite( contentLength ) && contentLength > maximumBodyBytes ) {
+    if ( Number.isFinite( contentLength ) && contentLength > maximumBytes ) {
         return {
             error: 'Request body is too large.',
             status: 413
         }
     }
 
-    const bodyText = await readSubscriptionBody( request )
+    const bodyText = await readSubscriptionBody( request, maximumBytes )
     if ( bodyText === null ) {
         return {
             error: 'Request body is too large.',
@@ -153,6 +162,14 @@ async function parseSubscription ( request, allowForm = false ) {
             honeypot: true
         }
     }
+
+    return { body }
+}
+
+async function parseSubscription ( request, allowForm = false ) {
+    const parsed = await parseRequestBody( request, allowForm )
+    if ( !parsed.body ) return parsed
+    const { body } = parsed
 
     if ( typeof body.email !== 'string' ) {
         return {
@@ -356,6 +373,71 @@ async function handleServiceRequest ( request, env, context ) {
     return makeJsonResponse( request, { ok: true } )
 }
 
+function submissionResponse ( request, { error, status, issueUrl } = {} ) {
+    const link = issueUrlPattern.test( issueUrl || '' ) ? issueUrl : null
+    const headers = status === 429 ? { 'Retry-After': '60' } : {}
+
+    if ( isFormRequest( request ) && request.headers.get( 'Accept' ) !== 'application/json' ) {
+        if ( error ) {
+            return subscriptionPage( 'Couldn’t send your submission', `<p>${ error }</p>
+                <p>Go back in your browser to try again, or <a href="/submit">start a new submission</a>.</p>`, status, headers )
+        }
+        return subscriptionPage( 'Thanks, we got it', link
+            ? `<p><a href="${ link }">View your submission on GitHub</a>.</p>`
+            : '<p>The Does It ARM maintainers will review your submission.</p>' )
+    }
+    return error
+        ? makeJsonResponse( request, { ok: false, error }, status, headers )
+        : makeJsonResponse( request, { ok: true, message: 'Thanks, we got it', ...( link ? { issueUrl: link } : {} ) } )
+}
+
+async function handleCatalogSubmission ( request, env, context ) {
+    const tooManyRequests = () => submissionResponse( request, {
+        error: 'Too many attempts. Try again in a minute.', status: 429
+    } )
+    const remoteIp = request.headers.get( 'CF-Connecting-IP' )
+    const connection = remoteIp || 'unavailable'
+    const ipLimit = await env.INTEREST_IP_RATE_LIMIT.limit( { key: await rateLimitKey( connection ) } )
+    if ( !ipLimit.success ) return tooManyRequests()
+
+    // URL-encoding can take nine bytes per UTF-16 unit in the browser form.
+    const parsed = await parseRequestBody( request, true, 48 * 1024 )
+    if ( !parsed.body ) return submissionResponse( request, parsed )
+
+    const submission = parseCatalogSubmission( parsed.body )
+    if ( !submission ) return submissionResponse( request, {
+        error: 'Enter a name, an HTTP or HTTPS product URL, and what you tried or where you saw it. Check the field lengths.', status: 422
+    } )
+    if ( submission.email ) {
+        if ( !isValidEmail( submission.email ) ) return submissionResponse( request, {
+            error: 'Enter a valid email address or leave the email field blank.', status: 422
+        } )
+        const emailLimit = await env.INTEREST_EMAIL_RATE_LIMIT.limit( { key: await rateLimitKey( submission.email.toLowerCase() ) } )
+        if ( !emailLimit.success ) return tooManyRequests()
+    }
+
+    if ( !env.TURNSTILE_SECRET?.trim() ) {
+        console.error( 'Catalog submission Turnstile secret is missing.' )
+        return submissionResponse( request, { error: 'Submissions are temporarily unavailable. Try again later.', status: 503 } )
+    }
+
+    if ( !await verifyTurnstile( env, parsed.body['cf-turnstile-response'], remoteIp, submissionTurnstileAction ) ) {
+        return submissionResponse( request, {
+            error: 'Could not check that you’re human. Please try again.', status: 403
+        } )
+    }
+
+    const saved = await saveSubmission( env.SUBSCRIPTIONS_DB, submission, await hashSubmissionIp( connection, env.TURNSTILE_SECRET ) )
+    if ( !saved.id ) return submissionResponse( request, saved )
+
+    const notification = notifySubmission( env, saved.id, submission )
+    if ( context?.waitUntil ) context.waitUntil( notification )
+    const issueUrl = await createSubmissionIssue( env, saved.id, submission, remoteIp )
+    if ( !context?.waitUntil ) await notification
+
+    return submissionResponse( request, { issueUrl } )
+}
+
 async function hasCheckAuthorization ( request, secret ) {
     const authorization = request.headers.get( 'Authorization' ) || ''
     if ( !secret || !authorization.startsWith( 'Bearer ' ) || authorization.length > 512 ) {
@@ -491,17 +573,21 @@ export async function handleRequest ( request, env, context ) {
     }
 
     if ( pathname !== subscriptionPath && pathname !== healthPath && pathname !== interestPath &&
-        pathname !== serviceEventsPath && pathname !== serviceRequestsPath ) {
+        pathname !== serviceEventsPath && pathname !== serviceRequestsPath && pathname !== submissionsPath ) {
         return makeJsonResponse( request, {
             error: 'Not found.',
             ok: false
         }, 404 )
     }
 
-    const originRequired = pathname === interestPath || pathname === serviceEventsPath || pathname === serviceRequestsPath
+    const originRequired = pathname === interestPath || pathname === serviceEventsPath ||
+        pathname === serviceRequestsPath || pathname === submissionsPath
     if ( !isAllowedOrigin( request, originRequired ) ) {
         if ( pathname === interestPath && request.method === 'POST' ) {
             return interestResponse( request, 'Origin is not allowed.', 403 )
+        }
+        if ( pathname === submissionsPath && request.method === 'POST' ) {
+            return submissionResponse( request, { error: 'Origin is not allowed.', status: 403 } )
         }
         return makeJsonResponse( request, {
             error: 'Origin is not allowed.',
@@ -542,6 +628,7 @@ export async function handleRequest ( request, env, context ) {
 
     if ( pathname === serviceEventsPath ) return await handleServiceEvent( request, env )
     if ( pathname === serviceRequestsPath ) return await handleServiceRequest( request, env, context )
+    if ( pathname === submissionsPath ) return await handleCatalogSubmission( request, env, context )
 
     return await handleSubscriptionRequest( request, env )
 }
@@ -555,6 +642,9 @@ export default {
 
             if ( new URL( request.url ).pathname === interestPath ) {
                 return interestResponse( request, 'Subscription service is temporarily unavailable.', 503 )
+            }
+            if ( new URL( request.url ).pathname === submissionsPath ) {
+                return submissionResponse( request, { error: 'Submissions are temporarily unavailable. Try again later.', status: 503 } )
             }
             return makeJsonResponse( request, {
                 error: 'Subscription service is temporarily unavailable.',

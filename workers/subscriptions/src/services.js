@@ -151,7 +151,7 @@ export async function saveServiceRequest ( database, request ) {
 const turnstileHosts = new Set( [ 'doesitarm.com', 'cf.doesitarm.com' ] )
 
 // Checks a Turnstile token with Cloudflare. Skipped while TURNSTILE_SECRET is unset.
-export async function verifyTurnstile ( env, token, remoteIp ) {
+export async function verifyTurnstile ( env, token, remoteIp, expectedAction = '' ) {
     const secret = env.TURNSTILE_SECRET?.trim()
     if ( !secret ) return true
     if ( typeof token !== 'string' || !token || token.length > 2048 ) return false
@@ -170,7 +170,8 @@ export async function verifyTurnstile ( env, token, remoteIp ) {
         const result = await response.json()
         const extraHosts = ( env.TURNSTILE_EXTRA_HOSTS || '' ).split( ',' ).map( host => host.trim() ).filter( Boolean )
 
-        return result.success === true &&
+        return response.ok && result.success === true &&
+            ( !expectedAction || result.action === expectedAction ) &&
             ( turnstileHosts.has( result.hostname ) || extraHosts.includes( result.hostname ) )
     } catch {
         console.error( 'Turnstile verification failed to run.' )
