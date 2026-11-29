@@ -4,7 +4,10 @@ import {
 } from './title-rules.js'
 
 const sequelSuffix = /^(?!\s*(?::\s*)?\p{Nd}+\.\p{Nd})(?:\s+(?:\p{Nd}+|ii|iii|iv|v|vi|vii|viii|ix|x)(?![\p{L}\p{N}_])|\s*:\s*[\p{L}\p{N}])/iu
-const gamesListedAsApps = new Set( ['/app/red-alert', '/app/runescape', '/app/unreal-tournament'] )
+const gamesListedAsApps = new Set( [
+    '/app/baba-is-you', '/app/dicey-dungeons', '/app/genshin-impact', '/app/geometry-dash',
+    '/app/red-alert', '/app/runescape', '/app/the-witness', '/app/unreal-tournament'
+] )
 const namePrefixes = new Map( [
     ['tomb raider', /\b(?:rise|shadow)\s+of\s+the\s+$/iu],
     ['runescape', /\bold\s+school\s+$/iu]

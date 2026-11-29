@@ -1,1 +1,61 @@
-[]
+[
+  {
+    "slug": "the-sims-freeplay-ios",
+    "name": "The Sims FreePlay",
+    "macEndpoint": "/game/the-sims-4",
+    "relatedTitle": true,
+    "status": "ios-not-available",
+    "appStoreUrl": "https://apps.apple.com/us/app/the-sims-freeplay/id466965151",
+    "checkedAt": "2026-11-29",
+    "note": "The Sims FreePlay is a separate Sims game. Its U.S. App Store page lists iPhone and iPad."
+  },
+  {
+    "slug": "genshin-impact-ios",
+    "name": "Genshin Impact",
+    "macEndpoint": "/app/genshin-impact",
+    "status": "ios-not-available",
+    "appStoreUrl": "https://apps.apple.com/us/app/genshin-impact/id1517783697",
+    "checkedAt": "2026-11-29",
+    "note": "The U.S. App Store lists iPhone and iPad. The benchmark videos may show older builds using unofficial methods such as PlayCover."
+  },
+  {
+    "slug": "baba-is-you-ios",
+    "name": "Baba Is You",
+    "macEndpoint": "/app/baba-is-you",
+    "status": "ios-runs",
+    "appStoreUrl": "https://apps.apple.com/us/app/baba-is-you/id1517281887?platform=mac",
+    "storeLabel": "Designed for iPad",
+    "checkedAt": "2026-11-29",
+    "note": "Apple lists macOS 11.0 or later and M1 or later. The App Store marks this build as not verified for macOS."
+  },
+  {
+    "slug": "dicey-dungeons-ios",
+    "name": "Dicey Dungeons",
+    "macEndpoint": "/app/dicey-dungeons",
+    "status": "ios-runs",
+    "appStoreUrl": "https://apps.apple.com/us/app/dicey-dungeons/id1368013995?platform=mac",
+    "storeLabel": "Designed for iPad",
+    "checkedAt": "2026-11-29",
+    "note": "Apple lists macOS 11.0 or later and M1 or later. The App Store marks this build as not verified for macOS."
+  },
+  {
+    "slug": "geometry-dash-ios",
+    "name": "Geometry Dash",
+    "macEndpoint": "/app/geometry-dash",
+    "status": "ios-runs",
+    "appStoreUrl": "https://apps.apple.com/us/app/geometry-dash/id625334537?platform=mac",
+    "storeLabel": "Designed for iPad",
+    "checkedAt": "2026-11-29",
+    "note": "Apple lists macOS 11.0 or later and M1 or later. The App Store marks this build as not verified for macOS."
+  },
+  {
+    "slug": "the-witness-ios",
+    "name": "The Witness",
+    "macEndpoint": "/app/the-witness",
+    "status": "ios-runs",
+    "appStoreUrl": "https://apps.apple.com/us/app/the-witness/id1230231705?platform=mac",
+    "storeLabel": "Designed for iPad",
+    "checkedAt": "2026-11-29",
+    "note": "Apple lists macOS 11.0 or later and M1 or later. The App Store marks this build as not verified for macOS."
+  }
+]

@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import postcss from 'postcss'
 import tailwind from 'tailwindcss'
+import { iosCompatibilityLabels } from '../../helpers/ios-compatibility.js'
 
 const require = createRequire(import.meta.url)
 const config = require('../../tailwind.config.js')
@@ -18,6 +19,7 @@ export async function statusHeadlineFixture () {
     const statuses = readme.split('end-of-list')[0].split('\n')
         .filter(line => /^\* \[.+\]\(.+\) - /.test(line))
         .map(line => ({ name: line.slice(3, line.indexOf('](')), text: line.split(' - ')[1].trim() }))
+    statuses.push( ...Object.entries( iosCompatibilityLabels ).map( ([name, text]) => ({ name, text }) ) )
     const opening = component.match(/<h2\b[^>]*>/)[0]
     const html = `<section class="container"><div class="intro-content flex flex-col items-center text-center gap-8">${statuses.map(({ name, text }) =>
         `<article style="width:100%" data-app="${escape(name)}">${opening}${escape(text)}</h2></article>`).join('')}</div></section>`

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { iosCompatibilityLabels } from '../helpers/ios-compatibility.js'
 
 const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8')
 const entries = readme.split('end-of-list')[0].split('\n')
@@ -25,5 +26,11 @@ test('status detail links resolve to preserved context with sources', () => {
         assert.ok(headings.has(anchor), `${entry.name}: broken details anchor`)
         const section = notes.split(`## ${entry.name}\n`)[1]?.split('\n## ')[0]
         assert.match(section || '', /\]\(https:\/\//, `${entry.name}: missing source links`)
+    }
+})
+
+test('iPhone and iPad listing statuses fit the 80-character copy budget', () => {
+    for (const [status, text] of Object.entries(iosCompatibilityLabels)) {
+        assert.ok([...text].length <= 80, status)
     }
 })

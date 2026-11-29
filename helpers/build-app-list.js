@@ -362,6 +362,11 @@ export function buildScanListMap ( appList, bundleGenres = new Map() ) {
 
         const appSlug = makeSlug( appName )
 
+        // Sims 4 is maintained in the game catalog. A Windows VM shortcut
+        // cannot establish native Mac support for Genshin Impact.
+        if ( appSlug === 'the-sims-4' || (appSlug === 'genshin-impact' &&
+            appScan.bundleIdentifier?.startsWith( 'com.parallels.winapp.' )) ) return
+
         // Skip empty slugs
         if (appSlug.trim().length === 0) {
             console.log('Empty slug', appScan)

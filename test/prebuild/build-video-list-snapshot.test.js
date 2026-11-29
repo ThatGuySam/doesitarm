@@ -77,3 +77,22 @@ it( 'uses the mobile status for a video explicitly linked to a same-name iPhone/
     const inferred = buildVideoListingFromFetchedVideo( video, 'abcdefghijk', [desktop, mobile] )
     expect( inferred.appLinks.map( link => link.endpoint ) ).toEqual( [desktop.endpoint] )
 } )
+
+it( 'links a PlayCover benchmark to the iPhone/iPad build and keeps it on both benchmark pages', async () => {
+    const { addIosListings } = await import( '~/helpers/build-ios-listings.js' )
+    const { videosRelatedToApp } = await import( '~/helpers/related.js' )
+    const genshin = { name: 'Genshin Impact', endpoint: '/app/genshin-impact', status: 'no', category: { slug: 'uncategorized' } }
+    const { apps: [mac, ios] } = addIosListings( [genshin], [], [{
+        name: genshin.name, slug: 'genshin-impact-ios', macEndpoint: genshin.endpoint,
+        status: 'ios-not-available', checkedAt: '2026-11-29'
+    }] )
+    const id = '4PZ7dkLWqb0'
+    const data = snapshotVideo( { id, title: 'Genshin Impact – Native ARM (PlayCover)', publishedAt: '2022-04-01T00:00:00Z' } )
+    const video = buildVideoListingFromFetchedVideo( data, id, [mac, ios], new Set( [mac.endpoint] ) )
+
+    expect( video.appLinks ).toEqual( [expect.objectContaining( {
+        endpoint: ios.endpoint, platform: 'ios', status: 'ios-not-available'
+    } )] )
+    expect( videosRelatedToApp( mac, [video] ) ).toEqual( [video] )
+    expect( videosRelatedToApp( ios, [video] ) ).toEqual( [video] )
+} )

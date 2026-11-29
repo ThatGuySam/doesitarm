@@ -1,4 +1,28 @@
 {
+  "4PZ7dkLWqb0": {
+    "allow": ["/app/genshin-impact-ios"],
+    "deny": ["/app/genshin-impact"]
+  },
+  "-FNEoOheVLY": {
+    "allow": ["/app/genshin-impact-ios"],
+    "deny": ["/app/genshin-impact"]
+  },
+  "grY63FBJ6N4": {
+    "allow": ["/app/genshin-impact-ios"],
+    "deny": ["/app/genshin-impact"]
+  },
+  "gFVMudHhz10": {
+    "allow": ["/app/genshin-impact-ios"],
+    "deny": ["/app/genshin-impact"]
+  },
+  "DJ33t7BSuSA": {
+    "allow": ["/app/genshin-impact-ios"],
+    "deny": ["/app/genshin-impact"]
+  },
+  "W8RpTANddIQ": {
+    "allow": ["/app/genshin-impact-ios"],
+    "deny": ["/app/genshin-impact"]
+  },
   "KoFPoW86XoQ": {
     "allow": ["/app/autocad"],
     "deny": ["/app/instagram", "/app/lens", "/app/m1"]

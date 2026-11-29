@@ -1,5 +1,7 @@
 import { dirname, basename, extname, join } from 'path'
 
+import catalogListingAliases from '~/data/catalog-listing-aliases.json' with { type: 'json' }
+
 import os from 'os'
 import fs from 'fs-extra'
 import dotenv from 'dotenv'
@@ -655,6 +657,12 @@ class BuildLists {
 
         // Save the data to respective files as lists
         await this.saveAppLists()
+
+        if ( cliOptions.withApi ) {
+            for ( const [alias, endpoint] of Object.entries( catalogListingAliases ) ) {
+                await fs.copyFile( `${ apiDirectory }${ endpoint }.json`, `${ apiDirectory }${ alias }.json` )
+            }
+        }
 
         await this.saveAllAppsSummary()
 

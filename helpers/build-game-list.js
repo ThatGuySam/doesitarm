@@ -193,6 +193,10 @@ export default async function ( { listingDatesEnabled = true } = {} ) {
         // Generate slug
         const slug = makeSlug( game.Games )
 
+        // The historic Genshin test was an iOS sideload. Its public listing is
+        // maintained separately from official macOS compatibility.
+        if ( slug === 'genshin-impact' ) continue
+
         // Find index of game is list so far
         const gameIndex = gameList.findIndex(game => {
             return game.slug === slug
@@ -240,7 +244,10 @@ export default async function ( { listingDatesEnabled = true } = {} ) {
             }),//`/game/${slug}`,
             category,
             content: '',
-            // relatedLinks: [],
+            ...(slug === 'the-sims-4' && { relatedLinks: [
+                { label: 'EA app for Mac', href: 'https://www.ea.com/games/the-sims/the-sims-4/buy' },
+                { label: 'Mac requirements', href: 'https://help.ea.com/en/articles/the-sims/the-sims-4/system-requirements/' }
+            ] }),
             reports: [
                 game
             ]

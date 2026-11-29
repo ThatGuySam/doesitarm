@@ -59,11 +59,15 @@ export function videosRelatedToApp ( app, videoListSet ) {
     // console.log('videoListSet', videoListSet)
 
     const relatedVideos = []
+    // A benchmark can feature a different distribution of the same title.
+    // Keep the video's links specific to the build it actually covers.
+    const endpoints = [app.endpoint, ...(app.iosVersions ?? [])
+        .filter( version => !version.relatedTitle ).map( version => version.endpoint )]
 
     // Find other videos that also feature this video's app
     for (const video of videoListSet) {
 
-        if (!videoHasAppEndpoint( video, app.endpoint )) continue
+        if ( !endpoints.some( endpoint => videoHasAppEndpoint( video, endpoint ) ) ) continue
 
         relatedVideos.push( video )
 

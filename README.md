@@ -718,16 +718,20 @@ Builds - [Java on M1 Benchmarks](https://docs.google.com/spreadsheets/d/1g4U7LAI
 * [2048 Game](https://apps.apple.com/us/app/2048-game/id871033113?mt=12) - ✅ Yes, Full Native Apple Silicon Support - [🧪 Apple Silicon App Tested](https://doesitarm.com/apple-silicon-app-test/)
 * [Amazon Music](https://music.amazon.com/NA/help/apps) - ✳️ Yes, works via Rosetta 2 translation - [Verification](https://github.com/ThatGuySam/doesitarm/issues/634#issue-870540625)
 * [Asphalt 9](https://apps.apple.com/us/app/asphalt-9-legends/id1491129197?mt=12) - ✅ Yes, Native Apple Silicon Support
+* [Baba Is You](https://store.steampowered.com/app/736260/Baba_Is_You/) - 🔶 Apple Silicon support for the macOS build is unverified
 * [BlueStacks](https://www.bluestacks.com/) - 🚫 No, not yet supported only works on Intel-based Macs - [Report #1](https://www.reddit.com/r/BlueStacks/comments/n9f9wn/apple_silicon/gxowg9g?utm_source=share&utm_medium=web2x&context=3) [Report #2](https://www.reddit.com/r/BlueStacks/comments/kea3uw/macos_bigsur_111_with_m1_issue/gg3xi2r?utm_source=share&utm_medium=web2x&context=3)
 * [Celeste](https://mattmakesgames.itch.io/celeste?ac=QWRPsg4sVvG) - ✳️ Yes, works via Rosetta 2 translation as v1.4.0.0 - [Verification](https://github.com/ThatGuySam/doesitarm/issues/1021#issue-1847811849) [View on Itch.io](https://mattmakesgames.itch.io/celeste?ac=QWRPsg4sVvG)
 * [Citra Emulator](https://citra-emu.org/download/) - ✳️ Yes, works via Rosetta 2 translation - [Discussion](https://community.citra-emu.org/t/citra-on-apple-m1/327198/2) [Github Issue](https://github.com/citra-emu/citra/issues/5005)
 * [Cog Player](https://cog.losno.co/download) - ✅ Yes, Full Native Apple Silicon Support - [🧪 Apple Silicon App Tested](https://doesitarm.com/apple-silicon-app-test/)
 * [DeSmuME](https://desmume.org/download/) - ✅ Yes, Native Apple Silicon Support as of v0.9.13 - [Verification](https://github.com/TASEmulators/desmume/issues/418#issuecomment-1086974738)
+* [Dicey Dungeons](https://diceydungeons.com/) - 🔶 Apple Silicon support for the macOS build is unverified - [Mac requirements](https://store.steampowered.com/app/861540/Dicey_Dungeons/)
 * [Dolphin](https://dolphin-emu.org/download/) - ✅ Yes, Native Apple Silicon Support as of v5.0-14295 - [Pull Request](https://github.com/dolphin-emu/dolphin/pull/9441)
 * [DOSBox](https://sourceforge.net/projects/dosbox/) - ✳️ Yes, it works via Rosetta 2 - [Project Ticket 149](https://sourceforge.net/p/dosbox/feature-requests/149/)
 * [DOSBox-X](https://dosbox-x.com) - ✅ Yes, Full Native Apple Silicon Support as of 0.83.8 - [Github Release](https://github.com/joncampbell123/dosbox-x/releases/tag/dosbox-x-v0.83.8)
 * [Elmedia Player](https://www.elmedia-video-player.com/) - ✅ Yes, full native support as of 8.0 - [Release Notes](https://www.eltima.com/blog/2021/06/elmedia-8-0-is-out.html)
 * [FS-UAE](https://fs-uae.net/) - ✅ Yes, Native Apple Silicon Support as of v3.1.17 - [Verification](https://github.com/ThatGuySam/doesitarm/issues/706#issuecomment-865237294) [Apple Silicon Download](https://fs-uae.net/2021/06/09/builds-for-macos-arm64-m1-apple-silicon-have-arrived/comment-page-1?unapproved=1015254&moderation-hash=7ab3b3425385d84f331ec6d4faa54ff7)
+* [Genshin Impact](https://genshin.hoyoverse.com/) - 🚫 No official macOS version - [Supported platforms](https://support.hoyoverse.com/hc/en-us/articles/52089402685593-What-are-the-system-requirements-to-play-Genshin-Impact)
+* [Geometry Dash](https://store.steampowered.com/app/322170/Geometry_Dash/) - 🔶 Apple Silicon support for the macOS build is unverified
 * [Hatsune Miku: Project DIVA Mega Mix+](https://store.steampowered.com/app/1761390/Hatsune_Miku_Project_DIVA_Mega_Mix/) - ✳️ Yes, works via Parallels virtualization - [Verification](https://github.com/ThatGuySam/doesitarm/issues/959)
 * [Hue Sync](https://www.philips-hue.com/en-us/explore-hue/propositions/entertainment/sync-with-pc#get_the_app) - ✳️ Yes, works via Rosetta 2 Translation - [Verification](https://github.com/ThatGuySam/doesitarm/issues/709#issue-930809920)
 * [IINA](https://iina.io/download/) - ✅ Yes, Full Native Apple Silicon Support as of 1.2.0 - [Github Release](https://github.com/iina/iina/releases/tag/v1.2.0)
@@ -755,6 +759,7 @@ Builds - [Java on M1 Benchmarks](https://docs.google.com/spreadsheets/d/1g4U7LAI
 * [Snap Camera](https://snapcamera.snapchat.com/download/) - ✅ Yes, Full Native Apple Silicon Support - [Verification](https://github.com/ThatGuySam/doesitarm/issues/627#issue-860435755) [Supported Hardware](https://snapcamera.snapchat.com/download/)
 * [Spotify](https://www.spotify.com/download/mac/) - ✅ Yes, Full Native Apple Silicon Support - [Verification](https://github.com/ThatGuySam/doesitarm/issues/768)
 * [Steam](https://store.steampowered.com/about/) - ✳️ Yes, reported working via Rosetta 2 - [Verification](https://github.com/ThatGuySam/doesitarm/issues/153)
+* [The Witness](https://apps.apple.com/us/app/the-witness/id1167726849?mt=12) - 🔶 Apple Silicon support for the macOS build is unverified
 * [Tidal](https://tidal.com/download) - ✅ Yes, Full Native Apple Silicon Support as of v2.30.0.465 - [Verification](https://github.com/ThatGuySam/doesitarm/issues/915)
 * [True-Fi](https://forum.headphones.com/t/sonarworks-reference-true-fi/2278/50) - 🚫 Reported not working on Apple Silicon; discontinued - [Compatibility report](https://github.com/ThatGuySam/doesitarm/issues/374#issuecomment-787469133) [Discontinuation discussion](https://forum.headphones.com/t/sonarworks-reference-true-fi/2278/50)
 * [Twitch Studio](https://www.twitch.tv/downloads/) - ✅ Yes, works natively - [Verification](https://github.com/ThatGuySam/doesitarm/issues/387#issuecomment-1257204749)
@@ -1022,6 +1027,10 @@ Unless otherwise noted, this list available under the [Creative Commons Attribut
 <a href="https://github.com/ThatGuySam/doesitarm/graphs/contributors">
   <img class="dark-light" src="https://contrib.rocks/image?repo=ThatGuySam/doesitarm&anon=0&columns=21&max=100&r=true" />
 </a>
+
+## iPhone and iPad versions
+
+See the [iPhone and iPad listing guide](docs/ios-listings.md) for Apple’s availability rules and how to add a pair.
 
 ## Build-time video app links
 

@@ -1,3 +1,5 @@
+import catalogListingAliases from '../data/catalog-listing-aliases.json' with { type: 'json' }
+
 const REDIRECTS = new Map([
     [ '/categories',                { to: '/categories/',                         status: 301 } ],
     [ '/games',                     { to: '/games/',                              status: 301 } ],
@@ -21,6 +23,10 @@ const PLUGIN_SLASH_PATTERN = /^(\/audio-plugins(?:\/page\/\d+)?|\/plugin\/[^/]+)
 
 // Old listing URLs with a current compatibility page for the same product or game.
 export const legacyListingRedirects = new Map([
+    ...Object.entries( catalogListingAliases ).flatMap( ([from, to]) => [
+        [from, to],
+        [`${ from }/benchmarks`, `${ to }/benchmarks`]
+    ] ),
     [ '/app/applepibaker', '/app/applepi-baker' ],
     [ '/app/ausweisapp2', '/app/ausweisapp' ],
     [ '/app/bitwig-studio/benchmarks', '/app/bitwig-studio' ],
