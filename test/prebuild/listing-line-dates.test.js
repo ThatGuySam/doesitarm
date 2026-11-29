@@ -80,3 +80,15 @@ it( 'disables dates with a configuration hint when build history is unavailable'
         rmSync( dir, { recursive: true, force: true } )
     }
 } )
+
+it( 'skips imported game lines while keeping later edits', () => {
+    const imported = '8e628a0e3e74720f56ac898acf1d803865fce796'
+    const edited = '69f2a8d1'
+    const blame = [
+        `${imported} 1 1 1\ncommitter-time 1780770856\n\tImported report`,
+        `${edited} 2 2 1\ncommitter-time 1795846643\n\tEdited report`
+    ].join( '\n' )
+    const dates = parseListingLineDates( blame, 'Imported report\nEdited report', new Set( [imported] ) )
+
+    expect( [...dates.keys()] ).toEqual( [1] )
+} )

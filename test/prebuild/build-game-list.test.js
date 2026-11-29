@@ -23,6 +23,7 @@ describe( 'game list builder', () => {
         const amongUs = games.find( game => game.slug === 'among-us' )
 
         expect( games.length ).toBeGreaterThan( 20 )
+        expect( amongUs.listingUpdated ).toBeUndefined()
         expect( amongUs ).toMatchObject({
             category: {
                 slug: 'games'

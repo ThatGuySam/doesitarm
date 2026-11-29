@@ -10,6 +10,7 @@ import { listingUpdatedAt, loadListingLineDates } from './listing-line-dates.js'
 
 // console.log('process.env.GAMES_SOURCE', process.env.GAMES_SOURCE)
 const gamesSnapshotPath = 'docs/tosh-games-6-6-26.csv'
+const snapshotImports = new Set( ['8e628a0e3e74720f56ac898acf1d803865fce796'] )
 export const gamesSnapshotCsvPath = fileURLToPath( new URL( '../' + gamesSnapshotPath, import.meta.url ) )
 
 // export const statuses = {
@@ -169,7 +170,7 @@ export default async function ( { listingDatesEnabled = true } = {} ) {
 
     const csv = await fs.readFile( gamesSnapshotCsvPath, 'utf8' )
     const gamesSheet = parseGamesSnapshot( csv )
-    const lineDates = listingDatesEnabled ? await loadListingLineDates( gamesSnapshotPath, csv ) : undefined
+    const lineDates = listingDatesEnabled ? await loadListingLineDates( gamesSnapshotPath, csv, snapshotImports ) : undefined
 
     const gameList = []
 

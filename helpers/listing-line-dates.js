@@ -25,34 +25,34 @@ export async function prepareListingHistory ( cwd = root, remote = 'origin' ) {
     return false
 }
 
-export async function loadListingLineDates ( path, source ) {
+export async function loadListingLineDates ( path, source, ignoredCommits ) {
     try {
         const { stdout } = await runGit( 'git', [
             'blame', '--line-porcelain', '-w', '-M', 'HEAD', '--', path
         ], { cwd: root, maxBuffer: 4 * 1024 * 1024 } )
-        return parseListingLineDates( stdout, source )
+        return parseListingLineDates( stdout, source, ignoredCommits )
     } catch {
         // Some build environments omit Git history.
         return new Map()
     }
 }
 
-export function parseListingLineDates ( blame, source ) {
+export function parseListingLineDates ( blame, source, ignoredCommits = new Set() ) {
     const dates = new Map()
     const lines = source.split( /\r?\n/u )
-    let index, timestamp, boundary
+    let index, timestamp, ignored
     for ( const line of blame.split( '\n' ) ) {
-        const header = /^[0-9a-f]+ \d+ (\d+)(?: \d+)?$/u.exec( line )
+        const header = /^([0-9a-f]+) \d+ (\d+)(?: \d+)?$/u.exec( line )
         if ( header ) {
-            index = Number( header[1] ) - 1
+            index = Number( header[2] ) - 1
             timestamp = undefined
-            boundary = false
+            ignored = ignoredCommits.has( header[1] )
         } else if ( line.startsWith( 'committer-time ' ) ) {
             timestamp = Number( line.slice( 'committer-time '.length ) )
         } else if ( line === 'boundary' ) {
             // The earliest available commit in a shallow clone can inherit older lines.
-            boundary = true
-        } else if ( line.startsWith( '\t' ) && !boundary && timestamp !== undefined && line.slice( 1 ) === lines[index] ) {
+            ignored = true
+        } else if ( line.startsWith( '\t' ) && !ignored && timestamp !== undefined && line.slice( 1 ) === lines[index] ) {
             dates.set( index, new Date( timestamp * 1000 ).toISOString() )
         }
     }
