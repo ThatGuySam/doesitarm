@@ -111,6 +111,22 @@ describe('Slug claims when two scans share a display name', () => {
         expect(laterScanTakesSlug(scan('com.netacad.PacketTracer8.1.1', 'Cisco Packet Tracer', '8.1.1'), scan('com.netacad.PacketTracer8.2.2', 'Cisco Packet Tracer', ''))).toBe(true)
     })
 
+    it('excludes Parallels Windows shortcuts and keeps actual Mac app scans', () => {
+        const scan = (bundleIdentifier, ...aliases) => ({
+            bundleIdentifier, aliases, downloadUrl: null, Date: '2026-01-01T00:00:00.000Z', 'App Version': '1', Result: '✅'
+        })
+        const listings = buildScanListMap([
+            scan('org.wireshark.Wireshark', 'Wireshark'),
+            scan('com.parallels.winapp.vm.app', 'Wireshark'),
+            scan('com.example.shortcut', 'Aspen Plus V11', 'WinAppHelper'),
+            scan('com.example.other', 'Windows app', 'Parallels Winapp VM App'),
+            scan('com.parallels.desktop.console', 'Parallels Desktop')
+        ])
+
+        expect([...listings.keys()]).toEqual(['wireshark', 'parallels-desktop'])
+        expect(listings.get('wireshark').bundleIds).toEqual(['org.wireshark.Wireshark'])
+    })
+
     it('keeps the stronger claim regardless of feed order, and the later scan on a tie', () => {
         const feedScan = (id, name) => ({ bundleIdentifier: id, aliases: [name], downloadUrl: null, Date: '2026-01-01T00:00:00.000Z', 'App Version': '1', Result: '✅' })
         for (const order of [[0, 1], [1, 0]]) {

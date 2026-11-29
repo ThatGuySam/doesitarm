@@ -352,6 +352,9 @@ export function buildScanListMap ( appList, bundleGenres = new Map() ) {
     const slugHolders = new Map()
 
     appList.forEach( appScan => {
+        // The compatibility scan of a Parallels shortcut describes its Mac launcher.
+        if ( /^com\.parallels\.winapp(?:\.|$)/iu.test( appScan.bundleIdentifier ?? '' )
+            || appScan.aliases.some( alias => /^(?:winapphelper$|parallels winapp\b)/iu.test( alias.trim() ) ) ) return
 
         const appName = appScan.aliases[0]
 
@@ -362,10 +365,8 @@ export function buildScanListMap ( appList, bundleGenres = new Map() ) {
 
         const appSlug = makeSlug( appName )
 
-        // Sims 4 is maintained in the game catalog. A Windows VM shortcut
-        // cannot establish native Mac support for Genshin Impact.
-        if ( appSlug === 'the-sims-4' || (appSlug === 'genshin-impact' &&
-            appScan.bundleIdentifier?.startsWith( 'com.parallels.winapp.' )) ) return
+        // Sims 4 is maintained in the game catalog.
+        if ( appSlug === 'the-sims-4' ) return
 
         // Skip empty slugs
         if (appSlug.trim().length === 0) {
