@@ -6,7 +6,7 @@ export const dataRecipients = [
     {
         name: 'Cloudflare',
         purpose: 'Host the site, scanner and MCP server, serve images (including vumbnail.com), handle logs and rate limits, store signups and requests in D1, and send confirmations, alerts and service emails through Email Sending.',
-        data: 'IP address, browser and request metadata, scanner URL requests, MCP requests in transit, rate-limit keys, email addresses, signup and service request details, and transactional email contents.',
+        data: 'IP address, browser and request metadata, scanner URL requests, MCP requests in transit, rate-limit keys, email addresses, signup and request details, listing submissions with a keyed IP hash, and transactional email contents.',
         surfaces: [ 'Website', 'Scanner', 'Email', 'MCP' ],
         cookies: 'May set security cookies.',
         euConsent: 'Essential hosting and abuse prevention. Email is sent in response to a signup or request.',
@@ -15,7 +15,7 @@ export const dataRecipients = [
     },
     {
         name: 'Cloudflare (offer analytics)',
-        purpose: 'Count views, clicks and submissions for different service offer headlines.',
+        purpose: 'Count views, clicks and submissions for different service offer headlines and clicks on listing buttons.',
         data: 'Offer, headline variant, experiment, interaction and control, page path and random browser ID.',
         surfaces: [ 'Website' ],
         cookies: 'The site uses local storage for the variant and browser ID.',
@@ -25,7 +25,7 @@ export const dataRecipients = [
     },
     {
         name: 'Cloudflare Turnstile',
-        purpose: 'Check for abuse on service request forms.',
+        purpose: 'Check for abuse on service request and listing submission forms.',
         data: 'Browser and device signals, IP address and challenge verification token.',
         surfaces: [ 'Website' ],
         cookies: 'Uses a challenge token. A security cookie is possible if pre-clearance is enabled.',
@@ -55,7 +55,7 @@ export const dataRecipients = [
     },
     {
         name: 'Google Analytics 4',
-        purpose: 'Measure traffic and interactions with service offers.',
+        purpose: 'Measure traffic and interactions with service offers and listing buttons.',
         data: 'Page visits, referrer, device and browser details, approximate location, analytics identifiers and service offer events.',
         surfaces: [ 'Website', 'Scanner' ],
         cookies: 'Sets first-party analytics cookies.',
@@ -145,8 +145,8 @@ export const dataRecipients = [
     },
     {
         name: 'GitHub',
-        purpose: 'Host the public repo, contributions, issue forms and MCP documentation.',
-        data: 'Request metadata if you follow a GitHub link, and any profile details or content you post there.',
+        purpose: 'Host the public repo, contributions, issue forms, listing submission issues and MCP documentation.',
+        data: 'Request metadata if you follow a GitHub link, content you post there, and public report details from the listing submission form.',
         surfaces: [ 'Website', 'MCP' ],
         cookies: 'GitHub may use cookies on its own site.',
         euConsent: 'GitHub handles any consent when you visit its site.',
