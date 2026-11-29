@@ -87,9 +87,7 @@ const adName = (() => {
 
                 <RelatedLinks listing={ listing } />
 
-                <RelatedVersions listing={ listing } />
-
-                <slot />
+                <AdInline name={ adName } />
 
                 { !isIos && ( serviceCardType || listing.status !== 'native' ) && <div class="service-slot w-full flex flex-col items-center gap-3">
                     { serviceCardType && (
@@ -103,7 +101,9 @@ const adName = (() => {
                     <Virtualization listing={ listing } />
                 </div> }
 
-                <AdInline name={ adName } />
+                <RelatedVersions listing={ listing } />
+
+                <slot />
             </div>
         </div>
 
