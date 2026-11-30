@@ -26,7 +26,9 @@
 
   <main id="main">
     <section id="scan" class="hero" aria-labelledby="scan-title">
-      <div class="title-wrap"><h1 id="scan-title"><span data-app-only>Apple Silicon App Test</span><span data-plugin-only>Audio Plug-in Scanner</span></h1><span class="beta-pill" data-pill>Beta</span></div>
+      <div class="title-wrap"><h1 id="scan-title"><span data-app-only>Apple Silicon App Test</span><span data-plugin-only>Audio plug-in scanner</span></h1><span class="beta-pill" data-pill data-app-only>Beta</span></div>
+      <p class="subtitle" data-plugin-only>Check AU, VST2, VST3, CLAP and AAX plug-ins in your browser. Your plug-in files stay on your Mac.</p>
+      <p class="hint" data-plugin-only>A scan reads the plug-in binary’s architectures. It does not prove the plug-in loads or works in your DAW.</p>
 
       <div id="drop-zone" class="drop-zone">
         <p class="drop-prompt" id="drop-prompt"><span class="drag-copy" data-app-only>Drag an app, a folder, or a folder of apps here.<br></span><span data-plugin-only>Drag a plug-in bundle or folder here.<br></span><span class="privacy">Files stay in this browser.</span></p>
@@ -41,14 +43,14 @@
         <details id="plugin-folders" class="inline-details">
           <summary><span data-app-only>Scan audio plug-ins</span><span data-plugin-only>Find plug-in folders</span></summary>
           <div class="panel">
-            <p><strong data-plugin-only>Safari.</strong> In Finder, press <kbd>⇧⌘G</kbd> (Go to Folder). Open one of these paths and drag the folder here.</p>
+            <p>In Finder, press <kbd>⇧⌘G</kbd> (Go to Folder). Open one of these paths and drag the folder here.</p>
             <ul>
               <li>Audio Units (AU) <code>/Library/Audio/Plug-Ins/Components</code> or <code>~/Library/Audio/Plug-Ins/Components</code></li>
               <li>VST2, VST3 or CLAP. Open <code>/Library/Audio/Plug-Ins</code> or <code>~/Library/Audio/Plug-Ins</code>, then drag <code>VST</code>, <code>VST3</code> or <code>CLAP</code>.</li>
               <li>AAX <code>/Library/Application Support/Avid/Audio/Plug-Ins</code></li>
             </ul>
-            <p id="plugin-picker-hint" hidden><strong data-plugin-only>Chrome.</strong> You can also use <strong>Choose folder</strong>. If it blocks <code>~/Library</code>, drag the format folder from Finder.</p>
-            <p>Custom plug-in folders work by drag and drop too. The scan checks the declared executable’s architecture. Host loading and activation need a separate check.</p>
+            <p id="plugin-picker-hint" hidden><strong data-plugin-only>Chrome or Edge.</strong> You can also use <strong>Choose folder</strong>. If it blocks <code>~/Library</code>, drag the format folder from Finder.</p>
+            <p>Custom plug-in folders work by drag and drop too.<span data-app-only> The scan checks the declared executable’s architecture. Host loading and activation need a separate check.</span></p>
           </div>
         </details>
         <div id="scan-options" class="more-actions">
@@ -96,6 +98,7 @@
         <input id="files" type="file" multiple hidden>
         <p class="drop-hint" aria-hidden="true">Drop to scan</p>
       </div>
+      <p class="hint" data-plugin-only>Choose a folder in Chrome or Edge, or drag bundles or folders from Finder. In Safari, drag from Finder. If a bundle won’t open, drag the folder containing it. To scan your Mac’s plug-in folders in one pass, <a class="underline" href="#desktop-waitlist">join the desktop waitlist</a>.</p>
       <noscript><p data-app-only>Enable JavaScript to scan files and download links. If a folder picker is unavailable, drag a folder or individual .app bundles here after enabling JavaScript.</p><p data-plugin-only>Enable JavaScript to scan a plug-in folder.</p></noscript>
       <div id="folder-loader" class="folder-loader">
         <span aria-hidden="true" hidden></span><span aria-hidden="true"></span>

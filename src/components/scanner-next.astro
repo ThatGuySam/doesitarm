@@ -3,11 +3,12 @@ import scannerFragment from 'virtual:scanner-fragment'
 
 const { pluginsOnly = false } = Astro.props
 const switcher = pluginsOnly
-    ? '<a href="/apple-silicon-app-test?scanner=next">App test</a>'
-    : '<a href="/plugin-scanner/?scanner=next">Audio plug-in scanner</a>'
-const fragment = scannerFragment
+    ? '<a href="/audio-plugins">Browse audio plug-ins</a> · <a href="/apple-silicon-app-test">App test</a>'
+    : '<a href="/plugin-scanner">Audio plug-in scanner</a> · <a href="?scanner=stable">Exit scanner preview</a>'
+const html = pluginsOnly ? scannerFragment.replace( '<span data-app-only>Apple Silicon App Test</span>', '' ) : scannerFragment
+const fragment = html
     .replace( '<div class="dia-scanner"', `<div class="dia-scanner" data-embedded${ pluginsOnly ? ' data-plugin-page' : '' }` )
-    .replace( '<!--scanner-switch-->', `<p class="scanner-switch">${ switcher } · <a href="?scanner=stable">Exit scanner preview</a></p>` )
+    .replace( '<!--scanner-switch-->', `<p class="scanner-switch">${ switcher }</p>` )
     .replace( 'id="plugin-folders"', pluginsOnly ? 'id="plugin-folders" open' : 'id="plugin-folders"' )
 ---
 

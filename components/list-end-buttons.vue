@@ -41,7 +41,7 @@ export default {
                 return [
                     {
                         label: '🧪 Scan Plug-ins',
-                        href: '/plugin-scanner/'
+                        href: '/plugin-scanner'
                     },
                     {
                         label: '🙋 Request a Plug-in on GitHub',

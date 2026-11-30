@@ -28,7 +28,7 @@ To show a Logic screenshot or video on the audit page, set `auditPage.media.src`
 
 ## Where cards show
 
-At most one card per page, chosen by `getServiceCardType()`:
+Listing pages choose their card with `getServiceCardType()`. Other pages place the card directly.
 
 | Page | Card | Experiment |
 | --- | --- | --- |
@@ -38,7 +38,12 @@ At most one card per page, chosen by `getServiceCardType()`:
 | `/app/*` on `revivalAllowlist` (e.g. True-Fi) | `revival` | `revival-v1` |
 | `/kind/music-and-audio-tools/` | `audio`, above the ad in the search slot | `audio-headlines-v2` |
 | `/` | `audio`, only while the search box text matches `audioSearchTerms` | `audio-headlines-v2` |
+| `/plugin-scanner` | `desktop-plugin-scanner`, beneath the browser scanner | `desktop-plugin-scanner-v1` (one baseline headline) |
 | Games, formulas, other apps | none | |
+
+The desktop scanner card collects early-access interest. It submits
+`desktop-plugin-scanner` as a `waitlist` request, with a required email and
+optional DAW names in `details.daw`. The card shows no price.
 
 An `/app/*` listing counts as audio when it is in Music and Audio Tools, its
 slug is in `audioAppSlugs`, or its name or an alias contains one of

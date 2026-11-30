@@ -11,6 +11,7 @@ const serviceEvents = new Set( [ 'impression', 'click', 'submit' ] )
 const browserPattern = /^[a-f0-9-]{16,40}$/
 export const serviceOffers = new Set( [
     'studio-upgrade-audit',
+    'desktop-plugin-scanner',
     'app-revival',
     'mac-fleet-readiness',
     'audio-session-rescue',
@@ -98,6 +99,7 @@ export function parseServiceRequest ( body, email ) {
     }
 
     if ( ( kind === 'revival' ) !== ( offer === 'app-revival' ) ) return null
+    if ( offer === 'desktop-plugin-scanner' && kind !== 'waitlist' ) return null
 
     const details = {}
     for ( const [ field, maximum ] of Object.entries( detailFields ) ) {
