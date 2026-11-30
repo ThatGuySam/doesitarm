@@ -20,6 +20,12 @@ describe( 'astro page sitemap URLs', () => {
         expect( urls ).not.toContain( '/audio-plugins/' )
     })
 
+    it( 'lists the public plug-in scanner', async () => {
+        const urls = await getUrlsForAstroDefinedPages()
+
+        expect( urls ).toContain( '/plugin-scanner' )
+    })
+
     it( 'leaves other index routes unchanged', async () => {
         const urls = await getUrlsForAstroDefinedPages()
 

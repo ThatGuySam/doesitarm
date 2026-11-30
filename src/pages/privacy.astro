@@ -54,8 +54,8 @@ applyResponseDefaults( Astro )
         <h3>Email signups</h3>
         <ul>
             <li><strong>App updates newsletter.</strong> When you sign up in the site footer, we store your email address, when you signed up and where on the site, in a Cloudflare database. We send the newsletter through Kit (kit.com). We pass your address to Kit, which sends you a confirmation email first and handles unsubscribes and bounces.</li>
-            <li><strong>App alerts and waitlists (where offered).</strong> If you sign up for alerts about an app or for a waitlist, we store your email address, what you signed up for and the page you used. You must confirm by clicking a link in an email before we send you anything else. Unconfirmed signups are deleted after about 72 hours. These emails are sent through Cloudflare Email Sending.</li>
-            <li><strong>Service requests.</strong> If you use a form on our services pages, we store your email address, the offer, any app and details you enter, and the page you used, so we can reply.</li>
+            <li><strong>App alerts and email-confirmed waitlists.</strong> If you sign up for alerts about an app or for a waitlist, we store your email address, what you signed up for and the page you used. You must confirm by clicking a link in an email before we send you anything else. Unconfirmed signups are deleted after about 72 hours. These emails are sent through Cloudflare Email Sending.</li>
+            <li><strong>Service requests.</strong> If you use a service form, we store your email address, the offer, any app and details you enter, and the page you used, so we can reply. The desktop plug-in scanner waitlist uses a service form. We use your email to contact you about early access and store the DAWs you choose to share.</li>
         </ul>
         <p>To slow down spam, signups are rate limited using your IP address and email address. These limits are checked with hashed values and are not saved with your signup. Every email we send has an unsubscribe link, or you can email us to unsubscribe.</p>
 
@@ -86,6 +86,9 @@ applyResponseDefaults( Astro )
         </ul>
         <p><strong>Why we collect app details.</strong> App details help us keep the public compatibility list accurate and find newer versions of an app that run natively. We have a legitimate interest in this, and it benefits everyone who uses the list. You can object at any time: use the newer scanner with the setting turned off, scan offline, or email us to ask us to remove a report.</p>
         <p><strong>Public apps only.</strong> We want details about publicly available apps, not internal or confidential ones. Please do not scan apps that contain confidential information, such as in-house company apps, while sharing is on. We may delete scan data that looks like it comes from a non-public app.</p>
+
+        <h3>The audio plug-in scanner</h3>
+        <p>The <a href="/plugin-scanner">audio plug-in scanner</a> reads the files and folders you select in your browser. It keeps those files and their scan results on your device.</p>
 
         <h3>The MCP server and inventory API</h3>
         <p>The Does It ARM MCP server lets AI assistants look up compatibility data. The REST inventory endpoint at <code>mcp.doesitarm.com/v1/inventory</code> provides the same inventory check over HTTP. Both are read-only and require no account.</p>

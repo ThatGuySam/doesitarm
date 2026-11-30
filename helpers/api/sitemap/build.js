@@ -9,7 +9,7 @@ import { getSiteUrl } from '~/helpers/url.js'
 import { normalizeAstroPageUrlPath } from '~/helpers/api/sitemap/slashless.js'
 
 const astroPageTemplatePath = './src/pages'
-const unlistedPages = new Set([ '/plugin-scanner', '/submit' ])
+const unlistedPages = new Set([ '/submit' ])
 
 export async function getUrlsForAstroDefinedPages () {
     const siteUrl = getSiteUrl()
@@ -24,7 +24,7 @@ export async function getUrlsForAstroDefinedPages () {
             .replace( '/index', '/' )
 
         // Skip any paths for templates that include '['
-        if ( urlPath.includes( '[' ) || unlistedPages.has( urlPath ) ) continue
+        if ( urlPath.includes( '[' ) ) continue
 
         console.log( 'urlPath', urlPath )
 

@@ -180,6 +180,7 @@ describe( 'service requests', () => {
     it( 'rejects unknown offers, mismatched kinds and long fields', async () => {
         const bad = [
             { ...scopeRequest, offer: 'free-money' },
+            { ...scopeRequest, offer: 'desktop-plugin-scanner' },
             { ...scopeRequest, kind: 'revival' },
             { ...scopeRequest, offer: 'app-revival', kind: 'revival' },
             { ...scopeRequest, offer: 'app-revival', kind: 'revival', appName: '   ' },
@@ -221,6 +222,31 @@ describe( 'service request offers', () => {
             expect( response.status, offer ).toBe( 200 )
             expect( env.SUBSCRIPTIONS_DB.calls[0].bindings[1] ).toBe( offer )
         }
+    } )
+
+    it.each( [ true, false ] )( 'stores and emails a desktop scanner waitlist request (DAW entered: %s)', async withDaw => {
+        const send = vi.fn()
+        const env = makeEnv( {
+            SERVICE_EMAIL: { send },
+            SERVICE_NOTIFY_TO: 'owner@example.net',
+            SERVICE_NOTIFY_FROM: 'services@doesitarm.com'
+        } )
+        const response = await handleRequest( post( '/api/subscriptions/service-requests', {
+            email: 'producer@example.com', offer: 'desktop-plugin-scanner', kind: 'waitlist',
+            daw: withDaw ? ' Logic Pro, REAPER ' : undefined,
+            card: 'desktop-plugin-scanner', variant: 'all-folders', source: '/plugin-scanner'
+        } ), env )
+
+        expect( response.status ).toBe( 200 )
+        expect( env.SUBSCRIPTIONS_DB.calls[0].bindings ).toEqual( [
+            'producer@example.com', 'desktop-plugin-scanner', 'waitlist', '',
+            JSON.stringify( withDaw ? { daw: 'Logic Pro, REAPER' } : {} ),
+            'desktop-plugin-scanner', 'all-folders', '/plugin-scanner'
+        ] )
+        expect( send ).toHaveBeenCalledWith( expect.objectContaining( {
+            replyTo: 'producer@example.com',
+            subject: 'New service request: desktop-plugin-scanner (waitlist)'
+        } ) )
     } )
 
     it( 'accepts a revival request that names the app instead of a listing', async () => {
