@@ -26,6 +26,12 @@ describe( 'astro page sitemap URLs', () => {
         expect( urls ).toContain( '/plugin-scanner' )
     })
 
+    it( 'omits the noindex submission form', async () => {
+        const urls = await getUrlsForAstroDefinedPages()
+
+        expect( urls ).not.toContain( '/submit' )
+    })
+
     it( 'leaves other index routes unchanged', async () => {
         const urls = await getUrlsForAstroDefinedPages()
 
