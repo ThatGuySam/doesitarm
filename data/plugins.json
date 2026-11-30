@@ -28,6 +28,7 @@
           "sourceUrl": "https://github.com/DISTRHO/DPF-Plugins/releases/tag/v1.7",
           "releaseLabel": "v1.7",
           "publisherVersion": null,
+          "releasedOn": "2023-04-15",
           "formats": [
             {
               "format": "clap",
@@ -197,6 +198,7 @@
           "sourceUrl": "https://github.com/DISTRHO/DPF-Plugins/releases/tag/v1.7",
           "releaseLabel": "v1.7",
           "publisherVersion": null,
+          "releasedOn": "2023-04-15",
           "formats": [
             {
               "format": "clap",
@@ -364,6 +366,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -431,6 +434,7 @@
           "sourceUrl": "https://github.com/DISTRHO/DPF-Plugins/releases/tag/v1.7",
           "releaseLabel": "v1.7",
           "publisherVersion": null,
+          "releasedOn": "2023-04-15",
           "formats": [
             {
               "format": "clap",
@@ -598,6 +602,7 @@
           "sourceUrl": "https://github.com/amsynth/amsynth/releases/tag/release-2.0.1",
           "releaseLabel": "release-2.0.1",
           "publisherVersion": null,
+          "releasedOn": "2026-11-21",
           "formats": [
             {
               "format": "auv2",
@@ -755,6 +760,7 @@
           "sourceUrl": "https://www.auburnsounds.com/products/Couture.html",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2026-02-11",
           "formats": [
             {
               "format": "aax",
@@ -962,6 +968,7 @@
           "sourceUrl": "https://www.auburnsounds.com/products/Graillon.html",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2026-02-11",
           "formats": [
             {
               "format": "aax",
@@ -1169,6 +1176,7 @@
           "sourceUrl": "https://www.auburnsounds.com/products/InnerPitch.html",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2026-02-11",
           "formats": [
             {
               "format": "aax",
@@ -1376,6 +1384,7 @@
           "sourceUrl": "https://www.auburnsounds.com/products/Lens.html",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2026-02-11",
           "formats": [
             {
               "format": "aax",
@@ -1583,6 +1592,7 @@
           "sourceUrl": "https://www.auburnsounds.com/products/Panagement.html",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2026-02-11",
           "formats": [
             {
               "format": "aax",
@@ -1790,6 +1800,7 @@
           "sourceUrl": "https://www.auburnsounds.com/products/Renegate.html",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2026-02-11",
           "formats": [
             {
               "format": "aax",
@@ -1999,6 +2010,7 @@
           "sourceUrl": "https://github.com/surge-synthesizer/b-step/releases/tag/Nightly",
           "releaseLabel": "Nightly",
           "publisherVersion": null,
+          "releasedOn": "2022-03-18",
           "formats": [
             {
               "format": "auv2",
@@ -2166,6 +2178,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -2231,6 +2244,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -2294,6 +2308,7 @@
           "sourceUrl": "https://www.fullbucket.de/music/blooo.html",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2025-03-15",
           "formats": [
             {
               "format": "auv2",
@@ -2429,6 +2444,7 @@
           "sourceUrl": "https://www.voxengo.com/product/boogex/",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2025-10-06",
           "formats": [
             {
               "format": "aax",
@@ -2600,6 +2616,7 @@
           "sourceUrl": "https://www.fullbucket.de/music/brokenmini.html",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2024-11-01",
           "formats": [
             {
               "format": "auv2",
@@ -2735,6 +2752,7 @@
           "sourceUrl": "https://www.fullbucket.de/music/bucketone.html",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2025-02-05",
           "formats": [
             {
               "format": "auv2",
@@ -2870,6 +2888,7 @@
           "sourceUrl": "https://www.fullbucket.de/music/bucketpops.html",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2025-02-12",
           "formats": [
             {
               "format": "auv2",
@@ -3007,6 +3026,7 @@
           "sourceUrl": "https://github.com/robbert-vdh/nih-plug/releases/tag/latest-builds",
           "releaseLabel": "latest-builds",
           "publisherVersion": null,
+          "releasedOn": "2026-09-03",
           "formats": [
             {
               "format": "clap",
@@ -3108,6 +3128,7 @@
           "sourceUrl": "https://github.com/Chowdhury-DSP/BYOD/releases/tag/v1.3.0",
           "releaseLabel": "v1.3.0",
           "publisherVersion": null,
+          "releasedOn": "2024-03-16",
           "formats": [
             {
               "format": "aax",
@@ -3376,6 +3397,7 @@
           "sourceUrl": "https://github.com/AnClark/CetoneSynthLight/releases/tag/v1.1.0",
           "releaseLabel": "v1.1.0",
           "publisherVersion": null,
+          "releasedOn": "2026-11-11",
           "formats": [
             {
               "format": "clap",
@@ -3501,6 +3523,7 @@
           "sourceUrl": "https://github.com/GuitarML/Chameleon/releases/tag/v1.2.0",
           "releaseLabel": "v1.2.0",
           "publisherVersion": null,
+          "releasedOn": "2022-08-30",
           "formats": [
             {
               "format": "aax",
@@ -3634,6 +3657,7 @@
           "sourceUrl": "https://github.com/anaremore/chipper/releases/tag/v0.1.0",
           "releaseLabel": "v0.1.0",
           "publisherVersion": null,
+          "releasedOn": "2026-06-26",
           "formats": [
             {
               "format": "vst3",
@@ -3695,6 +3719,7 @@
           "sourceUrl": "https://github.com/jatinchowdhury18/KlonCentaur/releases/tag/v1.4.0",
           "releaseLabel": "v1.4.0",
           "publisherVersion": null,
+          "releasedOn": "2021-05-26",
           "formats": [
             {
               "format": "auv2",
@@ -3862,6 +3887,7 @@
           "sourceUrl": "https://github.com/Chowdhury-DSP/ChowKick/releases/tag/v1.2.0",
           "releaseLabel": "v1.2.0",
           "publisherVersion": null,
+          "releasedOn": "2023-01-16",
           "formats": [
             {
               "format": "auv2",
@@ -4065,6 +4091,7 @@
           "sourceUrl": "https://github.com/Chowdhury-DSP/ChowMatrix/releases/tag/v1.3.0",
           "releaseLabel": "v1.3.0",
           "publisherVersion": null,
+          "releasedOn": "2021-12-21",
           "formats": [
             {
               "format": "aax",
@@ -4264,6 +4291,7 @@
           "sourceUrl": "https://github.com/Chowdhury-DSP/ChowMultiTool/releases/tag/v1.1.0",
           "releaseLabel": "v1.1.0",
           "publisherVersion": null,
+          "releasedOn": "2024-02-13",
           "formats": [
             {
               "format": "aax",
@@ -4437,6 +4465,7 @@
           "sourceUrl": "https://github.com/jatinchowdhury18/ChowPhaser/releases/tag/v1.1.1",
           "releaseLabel": "v1.1.1",
           "publisherVersion": null,
+          "releasedOn": "2021-04-23",
           "formats": [
             {
               "format": "auv2",
@@ -4604,6 +4633,7 @@
           "sourceUrl": "https://github.com/jatinchowdhury18/ChowPhaser/releases/tag/v1.1.1",
           "releaseLabel": "v1.1.1",
           "publisherVersion": null,
+          "releasedOn": "2021-04-23",
           "formats": [
             {
               "format": "auv2",
@@ -4771,6 +4801,7 @@
           "sourceUrl": "https://github.com/jatinchowdhury18/AnalogTapeModel/releases/tag/v2.11.4",
           "releaseLabel": "v2.11.4",
           "publisherVersion": null,
+          "releasedOn": "2023-11-05",
           "formats": [
             {
               "format": "aax",
@@ -5010,6 +5041,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -5075,6 +5107,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -5140,6 +5173,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -5205,6 +5239,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -5268,6 +5303,7 @@
           "sourceUrl": "https://www.voxengo.com/product/correlometer/",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2025-06-03",
           "formats": [
             {
               "format": "aax",
@@ -5441,6 +5477,7 @@
           "sourceUrl": "https://github.com/robbert-vdh/nih-plug/releases/tag/latest-builds",
           "releaseLabel": "latest-builds",
           "publisherVersion": null,
+          "releasedOn": "2026-09-03",
           "formats": [
             {
               "format": "clap",
@@ -5542,6 +5579,7 @@
           "sourceUrl": "https://github.com/robbert-vdh/nih-plug/releases/tag/latest-builds",
           "releaseLabel": "latest-builds",
           "publisherVersion": null,
+          "releasedOn": "2026-09-03",
           "formats": [
             {
               "format": "clap",
@@ -5643,6 +5681,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -5710,6 +5749,7 @@
           "sourceUrl": "https://github.com/DISTRHO/DPF-Plugins/releases/tag/v1.7",
           "releaseLabel": "v1.7",
           "publisherVersion": null,
+          "releasedOn": "2023-04-15",
           "formats": [
             {
               "format": "clap",
@@ -5875,6 +5915,7 @@
           "sourceUrl": "https://klanghelm.com/contents/products/DC1A",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": null,
           "formats": [
             {
               "format": "aax",
@@ -6048,6 +6089,7 @@
           "sourceUrl": "https://store.decentsamples.com/downloads/decent-sampler/versions",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2026-11-23",
           "formats": [
             {
               "format": "aax",
@@ -6255,6 +6297,7 @@
           "sourceUrl": "https://xferrecords.com/freeware",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": null,
           "formats": [
             {
               "format": "auv2",
@@ -6346,6 +6389,7 @@
           "sourceUrl": "https://www.fullbucket.de/music/deputy.html",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2026-02-17",
           "formats": [
             {
               "format": "auv2",
@@ -6483,6 +6527,7 @@
           "sourceUrl": "https://github.com/asb2m10/dexed/releases/tag/v1.1.1",
           "releaseLabel": "v1.1.1",
           "publisherVersion": null,
+          "releasedOn": "2026-11-27",
           "formats": [
             {
               "format": "auv2",
@@ -6654,6 +6699,7 @@
           "sourceUrl": "https://xferrecords.com/freeware",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": null,
           "formats": [
             {
               "format": "auv2",
@@ -6755,6 +6801,7 @@
           "sourceUrl": "https://github.com/robbert-vdh/nih-plug/releases/tag/latest-builds",
           "releaseLabel": "latest-builds",
           "publisherVersion": null,
+          "releasedOn": "2026-09-03",
           "formats": [
             {
               "format": "clap",
@@ -6854,6 +6901,7 @@
           "sourceUrl": "https://xferrecords.com/freeware",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": null,
           "formats": [
             {
               "format": "vst3",
@@ -6900,6 +6948,7 @@
           "sourceUrl": "https://xferrecords.com/freeware",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": null,
           "formats": [
             {
               "format": "auv2",
@@ -7001,6 +7050,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -7068,6 +7118,7 @@
           "sourceUrl": "https://github.com/michaelwillis/dragonfly-reverb/releases/tag/3.2.10",
           "releaseLabel": "3.2.10",
           "publisherVersion": null,
+          "releasedOn": "2023-04-23",
           "formats": [
             {
               "format": "clap",
@@ -7237,6 +7288,7 @@
           "sourceUrl": "https://github.com/michaelwillis/dragonfly-reverb/releases/tag/3.2.10",
           "releaseLabel": "3.2.10",
           "publisherVersion": null,
+          "releasedOn": "2023-04-23",
           "formats": [
             {
               "format": "clap",
@@ -7406,6 +7458,7 @@
           "sourceUrl": "https://github.com/michaelwillis/dragonfly-reverb/releases/tag/3.2.10",
           "releaseLabel": "3.2.10",
           "publisherVersion": null,
+          "releasedOn": "2023-04-23",
           "formats": [
             {
               "format": "clap",
@@ -7575,6 +7628,7 @@
           "sourceUrl": "https://github.com/michaelwillis/dragonfly-reverb/releases/tag/3.2.10",
           "releaseLabel": "3.2.10",
           "publisherVersion": null,
+          "releasedOn": "2023-04-23",
           "formats": [
             {
               "format": "clap",
@@ -7740,6 +7794,7 @@
           "sourceUrl": "https://www.fullbucket.de/music/drumtraqs.html",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2024-09-13",
           "formats": [
             {
               "format": "auv2",
@@ -7877,6 +7932,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -7942,6 +7998,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -8005,6 +8062,7 @@
           "sourceUrl": "https://www.fullbucket.de/music/fb02.html",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2026-01-16",
           "formats": [
             {
               "format": "auv2",
@@ -8140,6 +8198,7 @@
           "sourceUrl": "https://www.fullbucket.de/music/fb3.html",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2026-11-04",
           "formats": [
             {
               "format": "auv2",
@@ -8277,6 +8336,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -8342,6 +8402,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -8407,6 +8468,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -8472,6 +8534,7 @@
           "sourceUrl": "https://github.com/tiagolr/filtr/releases/tag/v1.3.0",
           "releaseLabel": "v1.3.0",
           "publisherVersion": null,
+          "releasedOn": "2026-07-06",
           "formats": [
             {
               "format": "auv2",
@@ -8573,6 +8636,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -8640,6 +8704,7 @@
           "sourceUrl": "https://github.com/DISTRHO/DPF-Plugins/releases/tag/v1.7",
           "releaseLabel": "v1.7",
           "publisherVersion": null,
+          "releasedOn": "2023-04-15",
           "formats": [
             {
               "format": "clap",
@@ -8807,6 +8872,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -8872,6 +8938,7 @@
           "sourceUrl": "https://github.com/DISTRHO/Ildaeil/releases/tag/v1.3",
           "releaseLabel": "v1.3",
           "publisherVersion": null,
+          "releasedOn": "2023-07-15",
           "formats": [
             {
               "format": "clap",
@@ -9009,6 +9076,7 @@
           "sourceUrl": "https://github.com/DISTRHO/Ildaeil/releases/tag/v1.3",
           "releaseLabel": "v1.3",
           "publisherVersion": null,
+          "releasedOn": "2023-07-15",
           "formats": [
             {
               "format": "clap",
@@ -9110,6 +9178,7 @@
           "sourceUrl": "https://github.com/DISTRHO/Ildaeil/releases/tag/v1.3",
           "releaseLabel": "v1.3",
           "publisherVersion": null,
+          "releasedOn": "2023-07-15",
           "formats": [
             {
               "format": "clap",
@@ -9247,6 +9316,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -9310,6 +9380,7 @@
           "sourceUrl": "https://klanghelm.com/contents/products/IVGI",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": null,
           "formats": [
             {
               "format": "aax",
@@ -9483,6 +9554,7 @@
           "sourceUrl": "https://github.com/attilammagyar/js80p/releases/tag/v4.1.1",
           "releaseLabel": "v4.1.1",
           "publisherVersion": null,
+          "releasedOn": "2026-07-05",
           "formats": [
             {
               "format": "vst2",
@@ -9550,6 +9622,7 @@
           "sourceUrl": "https://github.com/DISTRHO/DPF-Plugins/releases/tag/v1.7",
           "releaseLabel": "v1.7",
           "publisherVersion": null,
+          "releasedOn": "2023-04-15",
           "formats": [
             {
               "format": "clap",
@@ -9687,6 +9760,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -9752,6 +9826,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -9817,6 +9892,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -9882,6 +9958,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -9945,6 +10022,7 @@
           "sourceUrl": "https://www.tokyodawn.net/vladg-limiter-n6/",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": null,
           "formats": [
             {
               "format": "auv2",
@@ -10046,6 +10124,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -10109,6 +10188,7 @@
           "sourceUrl": "https://loudmax.blogspot.com/",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2026-06-23",
           "formats": [
             {
               "format": "auv2",
@@ -10277,6 +10357,7 @@
           "sourceUrl": "https://github.com/robbert-vdh/nih-plug/releases/tag/latest-builds",
           "releaseLabel": "latest-builds",
           "publisherVersion": null,
+          "releasedOn": "2026-09-03",
           "formats": [
             {
               "format": "clap",
@@ -10380,6 +10461,7 @@
           "sourceUrl": "https://github.com/DISTRHO/DPF-Plugins/releases/tag/v1.7",
           "releaseLabel": "v1.7",
           "publisherVersion": null,
+          "releasedOn": "2023-04-15",
           "formats": [
             {
               "format": "clap",
@@ -10519,6 +10601,7 @@
           "sourceUrl": "https://github.com/DISTRHO/DPF-Plugins/releases/tag/v1.7",
           "releaseLabel": "v1.7",
           "publisherVersion": null,
+          "releasedOn": "2023-04-15",
           "formats": [
             {
               "format": "clap",
@@ -10658,6 +10741,7 @@
           "sourceUrl": "https://github.com/DISTRHO/DPF-Plugins/releases/tag/v1.7",
           "releaseLabel": "v1.7",
           "publisherVersion": null,
+          "releasedOn": "2023-04-15",
           "formats": [
             {
               "format": "clap",
@@ -10797,6 +10881,7 @@
           "sourceUrl": "https://github.com/DISTRHO/DPF-Plugins/releases/tag/v1.7",
           "releaseLabel": "v1.7",
           "publisherVersion": null,
+          "releasedOn": "2023-04-15",
           "formats": [
             {
               "format": "clap",
@@ -10932,6 +11017,7 @@
           "sourceUrl": "https://www.voxengo.com/product/marvelgeq/",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2025-10-14",
           "formats": [
             {
               "format": "aax",
@@ -11105,6 +11191,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -11170,6 +11257,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -11235,6 +11323,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -11298,6 +11387,7 @@
           "sourceUrl": "https://klanghelm.com/contents/products/MJUCjr",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": null,
           "formats": [
             {
               "format": "aax",
@@ -11471,6 +11561,7 @@
           "sourceUrl": "https://github.com/surge-synthesizer/monique-monosynth/releases/tag/Nightly",
           "releaseLabel": "Nightly",
           "publisherVersion": null,
+          "releasedOn": "2021-12-13",
           "formats": [
             {
               "format": "auv2",
@@ -11636,6 +11727,7 @@
           "sourceUrl": "https://www.voxengo.com/product/msed/",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2026-04-05",
           "formats": [
             {
               "format": "aax",
@@ -11811,6 +11903,7 @@
           "sourceUrl": "https://github.com/DISTRHO/DPF-Plugins/releases/tag/v1.7",
           "releaseLabel": "v1.7",
           "publisherVersion": null,
+          "releasedOn": "2023-04-15",
           "formats": [
             {
               "format": "clap",
@@ -11978,6 +12071,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -12045,6 +12139,7 @@
           "sourceUrl": "https://github.com/DISTRHO/DPF-Plugins/releases/tag/v1.7",
           "releaseLabel": "v1.7",
           "publisherVersion": null,
+          "releasedOn": "2023-04-15",
           "formats": [
             {
               "format": "clap",
@@ -12212,6 +12307,7 @@
           "sourceUrl": "https://github.com/DamRsn/NeuralNote/releases/tag/v2.2.0",
           "releaseLabel": "v2.2.0",
           "publisherVersion": null,
+          "releasedOn": "2026-11-01",
           "formats": [
             {
               "format": "auv2",
@@ -12412,6 +12508,7 @@
           "sourceUrl": "https://github.com/GuitarML/NeuralPi/releases/tag/v1.3.0",
           "releaseLabel": "v1.3.0",
           "publisherVersion": null,
+          "releasedOn": "2021-10-31",
           "formats": [
             {
               "format": "auv2",
@@ -12543,6 +12640,7 @@
           "sourceUrl": "https://github.com/a2aaron/nyasynth/releases/tag/1.0",
           "releaseLabel": "1.0",
           "publisherVersion": null,
+          "releasedOn": "2023-03-21",
           "formats": [
             {
               "format": "vst3",
@@ -12604,6 +12702,7 @@
           "sourceUrl": "https://github.com/reales/OB-Xd/releases/tag/v2.20",
           "releaseLabel": "v2.20",
           "publisherVersion": null,
+          "releasedOn": "2026-08-18",
           "formats": [
             {
               "format": "aax",
@@ -12787,6 +12886,7 @@
           "sourceUrl": "https://github.com/surge-synthesizer/OB-Xf/releases/tag/Nightly",
           "releaseLabel": "Nightly",
           "publisherVersion": null,
+          "releasedOn": "2025-06-08",
           "formats": [
             {
               "format": "auv2",
@@ -12954,6 +13054,7 @@
           "sourceUrl": "https://github.com/TheWaveWarden/odin2/releases/tag/NightlyDevel",
           "releaseLabel": "NightlyDevel",
           "publisherVersion": null,
+          "releasedOn": "2020-11-09",
           "formats": [
             {
               "format": "auv2",
@@ -13089,6 +13190,7 @@
           "sourceUrl": "https://www.voxengo.com/product/oldskoolverb/",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2026-04-03",
           "formats": [
             {
               "format": "aax",
@@ -13262,6 +13364,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -13325,6 +13428,7 @@
           "sourceUrl": "https://xferrecords.com/freeware",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": null,
           "formats": [
             {
               "format": "aax",
@@ -13371,6 +13475,7 @@
           "sourceUrl": "https://xferrecords.com/freeware",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": null,
           "formats": [
             {
               "format": "vst3",
@@ -13417,6 +13522,7 @@
           "sourceUrl": "https://xferrecords.com/freeware",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": null,
           "formats": [
             {
               "format": "auv2",
@@ -13518,6 +13624,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -13583,6 +13690,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -13650,6 +13758,7 @@
           "sourceUrl": "https://github.com/DISTRHO/DPF-Plugins/releases/tag/v1.7",
           "releaseLabel": "v1.7",
           "publisherVersion": null,
+          "releasedOn": "2023-04-15",
           "formats": [
             {
               "format": "clap",
@@ -13817,6 +13926,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -13882,6 +13992,7 @@
           "sourceUrl": "https://github.com/plugdata-team/plugdata/releases/tag/v0.9.3-2",
           "releaseLabel": "v0.9.3-2",
           "publisherVersion": null,
+          "releasedOn": "2026-03-06",
           "formats": [
             {
               "format": "auv2",
@@ -14039,6 +14150,7 @@
           "sourceUrl": "https://github.com/plugdata-team/plugdata/releases/tag/v0.9.3-2",
           "releaseLabel": "v0.9.3-2",
           "publisherVersion": null,
+          "releasedOn": "2026-03-06",
           "formats": [
             {
               "format": "auv2",
@@ -14164,6 +14276,7 @@
           "sourceUrl": "https://github.com/plugdata-team/plugdata/releases/tag/v0.9.3-2",
           "releaseLabel": "v0.9.3-2",
           "publisherVersion": null,
+          "releasedOn": "2026-03-06",
           "formats": [
             {
               "format": "auv2",
@@ -14223,6 +14336,7 @@
           "sourceUrl": "https://u-he.com/products/podolski/",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2021-08-10",
           "formats": [
             {
               "format": "auv2",
@@ -14326,6 +14440,7 @@
           "sourceUrl": "https://github.com/DISTRHO/DPF-Plugins/releases/tag/v1.7",
           "releaseLabel": "v1.7",
           "publisherVersion": null,
+          "releasedOn": "2023-04-15",
           "formats": [
             {
               "format": "clap",
@@ -14463,6 +14578,7 @@
           "sourceUrl": "https://github.com/GuitarML/Proteus/releases/tag/v1.2",
           "releaseLabel": "v1.2",
           "publisherVersion": null,
+          "releasedOn": "2023-01-05",
           "formats": [
             {
               "format": "aax",
@@ -14594,6 +14710,7 @@
           "sourceUrl": "https://u-he.com/products/protoverb/",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2021-08-10",
           "formats": [
             {
               "format": "auv2",
@@ -14695,6 +14812,7 @@
           "sourceUrl": "https://github.com/robbert-vdh/nih-plug/releases/tag/latest-builds",
           "releaseLabel": "latest-builds",
           "publisherVersion": null,
+          "releasedOn": "2026-09-03",
           "formats": [
             {
               "format": "clap",
@@ -14796,6 +14914,7 @@
           "sourceUrl": "https://github.com/tiagolr/reevr/releases/tag/v1.4.0",
           "releaseLabel": "v1.4.0",
           "publisherVersion": null,
+          "releasedOn": "2026-01-22",
           "formats": [
             {
               "format": "auv2",
@@ -14897,6 +15016,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -14962,6 +15082,7 @@
           "sourceUrl": "https://github.com/robbert-vdh/nih-plug/releases/tag/latest-builds",
           "releaseLabel": "latest-builds",
           "publisherVersion": null,
+          "releasedOn": "2026-09-03",
           "formats": [
             {
               "format": "clap",
@@ -15063,6 +15184,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -15128,6 +15250,7 @@
           "sourceUrl": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/tag/Nightly",
           "releaseLabel": "Nightly",
           "publisherVersion": null,
+          "releasedOn": "2022-01-07",
           "formats": [
             {
               "format": "auv2",
@@ -15295,6 +15418,7 @@
           "sourceUrl": "https://github.com/baconpaul/six-sines/releases/tag/Nightly",
           "releaseLabel": "Nightly",
           "publisherVersion": null,
+          "releasedOn": "2024-12-21",
           "formats": [
             {
               "format": "auv2",
@@ -15468,6 +15592,7 @@
           "sourceUrl": "https://github.com/GuitarML/SmartGuitarAmp/releases/tag/v1.3",
           "releaseLabel": "v1.3",
           "publisherVersion": null,
+          "releasedOn": "2022-08-31",
           "formats": [
             {
               "format": "aax",
@@ -15601,6 +15726,7 @@
           "sourceUrl": "https://github.com/robbert-vdh/nih-plug/releases/tag/latest-builds",
           "releaseLabel": "latest-builds",
           "publisherVersion": null,
+          "releasedOn": "2026-09-03",
           "formats": [
             {
               "format": "clap",
@@ -15704,6 +15830,7 @@
           "sourceUrl": "https://github.com/DISTRHO/DPF-Plugins/releases/tag/v1.7",
           "releaseLabel": "v1.7",
           "publisherVersion": null,
+          "releasedOn": "2023-04-15",
           "formats": [
             {
               "format": "clap",
@@ -15869,6 +15996,7 @@
           "sourceUrl": "https://www.voxengo.com/product/sounddelay/",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2026-04-04",
           "formats": [
             {
               "format": "aax",
@@ -16040,6 +16168,7 @@
           "sourceUrl": "https://www.voxengo.com/product/span/",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2026-04-04",
           "formats": [
             {
               "format": "aax",
@@ -16213,6 +16342,7 @@
           "sourceUrl": "https://github.com/robbert-vdh/nih-plug/releases/tag/latest-builds",
           "releaseLabel": "latest-builds",
           "publisherVersion": null,
+          "releasedOn": "2026-09-03",
           "formats": [
             {
               "format": "clap",
@@ -16314,6 +16444,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -16377,6 +16508,7 @@
           "sourceUrl": "https://www.voxengo.com/product/stereotouch/",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2025-12-09",
           "formats": [
             {
               "format": "aax",
@@ -16550,6 +16682,7 @@
           "sourceUrl": "https://github.com/surge-synthesizer/stochas/releases/tag/v1.4.0",
           "releaseLabel": "v1.4.0",
           "publisherVersion": null,
+          "releasedOn": "2026-11-19",
           "formats": [
             {
               "format": "auv2",
@@ -16717,6 +16850,7 @@
           "sourceUrl": "https://github.com/jpcima/stone-phaser/releases/tag/v0.1.2",
           "releaseLabel": "v0.1.2",
           "publisherVersion": null,
+          "releasedOn": "2019-09-28",
           "formats": [
             {
               "format": "vst2",
@@ -16778,6 +16912,7 @@
           "sourceUrl": "https://github.com/jpcima/stone-phaser/releases/tag/v0.1.2",
           "releaseLabel": "v0.1.2",
           "publisherVersion": null,
+          "releasedOn": "2019-09-28",
           "formats": [
             {
               "format": "vst2",
@@ -16839,6 +16974,7 @@
           "sourceUrl": "https://github.com/surge-synthesizer/surge/releases/tag/Nightly",
           "releaseLabel": "Nightly",
           "publisherVersion": null,
+          "releasedOn": "2024-08-07",
           "formats": [
             {
               "format": "auv2",
@@ -17012,6 +17148,7 @@
           "sourceUrl": "https://github.com/surge-synthesizer/surge/releases/tag/Nightly",
           "releaseLabel": "Nightly",
           "publisherVersion": null,
+          "releasedOn": "2024-08-07",
           "formats": [
             {
               "format": "auv2",
@@ -17179,6 +17316,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -17242,6 +17380,7 @@
           "sourceUrl": "https://tal-software.com/products/tal-bitcrusher",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": null,
           "formats": [
             {
               "format": "aax",
@@ -17449,6 +17588,7 @@
           "sourceUrl": "https://tal-software.com/products/tal-chorus-lx",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2023-06-28",
           "formats": [
             {
               "format": "aax",
@@ -17656,6 +17796,7 @@
           "sourceUrl": "https://tal-software.com/products/tal-dub",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": null,
           "formats": [
             {
               "format": "vst2",
@@ -17719,6 +17860,7 @@
           "sourceUrl": "https://tal-software.com/products/tal-filter",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": null,
           "formats": [
             {
               "format": "aax",
@@ -17926,6 +18068,7 @@
           "sourceUrl": "https://tal-software.com/products/tal-noisemaker",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2023-08-16",
           "formats": [
             {
               "format": "aax",
@@ -18133,6 +18276,7 @@
           "sourceUrl": "https://tal-software.com/products/tal-reverb-4",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2023-08-16",
           "formats": [
             {
               "format": "aax",
@@ -18340,6 +18484,7 @@
           "sourceUrl": "https://tal-software.com/products/tal-vocoder",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": null,
           "formats": [
             {
               "format": "aax",
@@ -18547,6 +18692,7 @@
           "sourceUrl": "https://www.tokyodawn.net/tdr-kotelnikov/",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": null,
           "formats": [
             {
               "format": "aax",
@@ -18718,6 +18864,7 @@
           "sourceUrl": "https://www.tokyodawn.net/tdr-molotok/",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": null,
           "formats": [
             {
               "format": "aax",
@@ -18889,6 +19036,7 @@
           "sourceUrl": "https://www.tokyodawn.net/tdr-nova/",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": null,
           "formats": [
             {
               "format": "aax",
@@ -19060,6 +19208,7 @@
           "sourceUrl": "https://www.tokyodawn.net/tdr-prism/",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": null,
           "formats": [
             {
               "format": "aax",
@@ -19231,6 +19380,7 @@
           "sourceUrl": "https://www.tokyodawn.net/tdr-vos-slickeq/",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": null,
           "formats": [
             {
               "format": "aax",
@@ -19404,6 +19554,7 @@
           "sourceUrl": "https://github.com/aaronaanderson/Terrain/releases/tag/1.2.2",
           "releaseLabel": "1.2.2",
           "publisherVersion": null,
+          "releasedOn": "2024-11-01",
           "formats": [
             {
               "format": "auv2",
@@ -19541,6 +19692,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -19604,6 +19756,7 @@
           "sourceUrl": "https://u-he.com/products/triplecheese/",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2021-08-10",
           "formats": [
             {
               "format": "auv2",
@@ -19703,6 +19856,7 @@
           "sourceUrl": "https://www.voxengo.com/product/tubeamp/",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2025-12-01",
           "formats": [
             {
               "format": "aax",
@@ -19874,6 +20028,7 @@
           "sourceUrl": "https://u-he.com/products/tyrelln6/",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2025-03-18",
           "formats": [
             {
               "format": "aax",
@@ -19920,6 +20075,7 @@
           "sourceUrl": "https://u-he.com/products/tyrelln6/",
           "releaseLabel": null,
           "publisherVersion": null,
+          "releasedOn": "2025-03-18",
           "formats": [
             {
               "format": "auv2",
@@ -20057,6 +20213,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -20122,6 +20279,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -20187,6 +20345,7 @@
           "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
           "releaseLabel": "UhhyouPlugins0.71.0",
           "publisherVersion": null,
+          "releasedOn": "2026-09-18",
           "formats": [
             {
               "format": "vst3",
@@ -20252,6 +20411,7 @@
           "sourceUrl": "https://github.com/Ankalot/XenRoll/releases/tag/v0.4.3",
           "releaseLabel": "v0.4.3",
           "publisherVersion": null,
+          "releasedOn": "2026-06-12",
           "formats": [
             {
               "format": "vst3",
@@ -20338,6 +20498,7 @@
           "sourceUrl": "https://github.com/zamaudio/zam-plugins/releases/tag/4.5",
           "releaseLabel": "4.5",
           "publisherVersion": null,
+          "releasedOn": "2026-04-04",
           "formats": [
             {
               "format": "auv2",
@@ -20541,6 +20702,7 @@
           "sourceUrl": "https://github.com/zamaudio/zam-plugins/releases/tag/4.5",
           "releaseLabel": "4.5",
           "publisherVersion": null,
+          "releasedOn": "2026-04-04",
           "formats": [
             {
               "format": "auv2",
@@ -20744,6 +20906,7 @@
           "sourceUrl": "https://github.com/zamaudio/zam-plugins/releases/tag/4.5",
           "releaseLabel": "4.5",
           "publisherVersion": null,
+          "releasedOn": "2026-04-04",
           "formats": [
             {
               "format": "auv2",
@@ -20947,6 +21110,7 @@
           "sourceUrl": "https://github.com/zamaudio/zam-plugins/releases/tag/4.5",
           "releaseLabel": "4.5",
           "publisherVersion": null,
+          "releasedOn": "2026-04-04",
           "formats": [
             {
               "format": "auv2",
@@ -21150,6 +21314,7 @@
           "sourceUrl": "https://github.com/zamaudio/zam-plugins/releases/tag/4.5",
           "releaseLabel": "4.5",
           "publisherVersion": null,
+          "releasedOn": "2026-04-04",
           "formats": [
             {
               "format": "auv2",
@@ -21353,6 +21518,7 @@
           "sourceUrl": "https://github.com/zamaudio/zam-plugins/releases/tag/4.5",
           "releaseLabel": "4.5",
           "publisherVersion": null,
+          "releasedOn": "2026-04-04",
           "formats": [
             {
               "format": "auv2",
@@ -21556,6 +21722,7 @@
           "sourceUrl": "https://github.com/zamaudio/zam-plugins/releases/tag/4.5",
           "releaseLabel": "4.5",
           "publisherVersion": null,
+          "releasedOn": "2026-04-04",
           "formats": [
             {
               "format": "auv2",
@@ -21759,6 +21926,7 @@
           "sourceUrl": "https://github.com/zamaudio/zam-plugins/releases/tag/4.5",
           "releaseLabel": "4.5",
           "publisherVersion": null,
+          "releasedOn": "2026-04-04",
           "formats": [
             {
               "format": "auv2",
@@ -21962,6 +22130,7 @@
           "sourceUrl": "https://github.com/zamaudio/zam-plugins/releases/tag/4.5",
           "releaseLabel": "4.5",
           "publisherVersion": null,
+          "releasedOn": "2026-04-04",
           "formats": [
             {
               "format": "auv2",
@@ -22165,6 +22334,7 @@
           "sourceUrl": "https://github.com/zamaudio/zam-plugins/releases/tag/4.5",
           "releaseLabel": "4.5",
           "publisherVersion": null,
+          "releasedOn": "2026-04-04",
           "formats": [
             {
               "format": "auv2",
@@ -22368,6 +22538,7 @@
           "sourceUrl": "https://github.com/zamaudio/zam-plugins/releases/tag/4.5",
           "releaseLabel": "4.5",
           "publisherVersion": null,
+          "releasedOn": "2026-04-04",
           "formats": [
             {
               "format": "auv2",
@@ -22571,6 +22742,7 @@
           "sourceUrl": "https://github.com/zamaudio/zam-plugins/releases/tag/4.5",
           "releaseLabel": "4.5",
           "publisherVersion": null,
+          "releasedOn": "2026-04-04",
           "formats": [
             {
               "format": "auv2",
@@ -22774,6 +22946,7 @@
           "sourceUrl": "https://github.com/zamaudio/zam-plugins/releases/tag/4.5",
           "releaseLabel": "4.5",
           "publisherVersion": null,
+          "releasedOn": "2026-04-04",
           "formats": [
             {
               "format": "auv2",
@@ -22977,6 +23150,7 @@
           "sourceUrl": "https://github.com/zamaudio/zam-plugins/releases/tag/4.5",
           "releaseLabel": "4.5",
           "publisherVersion": null,
+          "releasedOn": "2026-04-04",
           "formats": [
             {
               "format": "auv2",
@@ -23180,6 +23354,7 @@
           "sourceUrl": "https://github.com/zamaudio/zam-plugins/releases/tag/4.5",
           "releaseLabel": "4.5",
           "publisherVersion": null,
+          "releasedOn": "2026-04-04",
           "formats": [
             {
               "format": "auv2",
@@ -23383,6 +23558,7 @@
           "sourceUrl": "https://github.com/zamaudio/zam-plugins/releases/tag/4.5",
           "releaseLabel": "4.5",
           "publisherVersion": null,
+          "releasedOn": "2026-04-04",
           "formats": [
             {
               "format": "auv2",
@@ -23586,6 +23762,7 @@
           "sourceUrl": "https://github.com/zamaudio/zam-plugins/releases/tag/4.5",
           "releaseLabel": "4.5",
           "publisherVersion": null,
+          "releasedOn": "2026-04-04",
           "formats": [
             {
               "format": "auv2",
@@ -23789,6 +23966,7 @@
           "sourceUrl": "https://github.com/zamaudio/zam-plugins/releases/tag/4.5",
           "releaseLabel": "4.5",
           "publisherVersion": null,
+          "releasedOn": "2026-04-04",
           "formats": [
             {
               "format": "auv2",
@@ -23992,6 +24170,7 @@
           "sourceUrl": "https://github.com/zamaudio/zam-plugins/releases/tag/4.5",
           "releaseLabel": "4.5",
           "publisherVersion": null,
+          "releasedOn": "2026-04-04",
           "formats": [
             {
               "format": "auv2",
@@ -24195,6 +24374,7 @@
           "sourceUrl": "https://github.com/ZL-Audio/ZLCompressor/releases/tag/0.6.1",
           "releaseLabel": "0.6.1",
           "publisherVersion": null,
+          "releasedOn": "2026-09-28",
           "formats": [
             {
               "format": "aax",
@@ -24446,6 +24626,7 @@
           "sourceUrl": "https://github.com/ZL-Audio/ZLEqualizer/releases/tag/1.4.2",
           "releaseLabel": "1.4.2",
           "publisherVersion": null,
+          "releasedOn": "2026-11-09",
           "formats": [
             {
               "format": "auv2",
@@ -24646,6 +24827,7 @@
           "sourceUrl": "https://github.com/ZL-Audio/ZLSplitter/releases/tag/0.4.0",
           "releaseLabel": "0.4.0",
           "publisherVersion": null,
+          "releasedOn": "2026-11-07",
           "formats": [
             {
               "format": "auv2",

@@ -1,5 +1,5 @@
-// Pure search grammar for the audio plug-in directory. Runs on the server (initial
-// render) and in the browser (components/plugin-search.vue), so it imports no data.
+// Shared by the initial directory render and the hydrated search component.
+import { defaultPluginSort } from './browse-state.mjs'
 
 export const formatLabels = {
     auv2: 'AU (AUv2)',
@@ -165,7 +165,7 @@ export function suggest (typed, { vendors = [], chips = [], limit = 8 } = {}) {
     return found.slice(0, limit)
 }
 
-// A record is the compact product projection built by recordsFor() in catalog.mjs.
+// Records are the compact product projection built by catalog.mjs.
 function verdictFor (record, chips) {
     const wanted = chips.filter(chip => chip.kind === 'format').flatMap(chip => formatChips[chip.value].formats)
     const pool = wanted.length ? wanted.filter(format => record.formatVerdicts[format]) : []
@@ -201,10 +201,41 @@ export function textRank (record, text) {
     return 4
 }
 
-export function searchRecords (records, { chips = [], text = '' } = {}) {
+function sortRecords (records, sort) {
+    const alphabetical = records.sort((a, b) =>
+        a.name.localeCompare(b.name, 'en') || a.slug.localeCompare(b.slug, 'en'))
+    if (sort === 'az') return alphabetical
+
+    const byDate = new Map()
+    const undated = []
+    for (const record of alphabetical) {
+        if (!record.releasedOn) {
+            undated.push(record)
+            continue
+        }
+        if (!byDate.has(record.releasedOn)) byDate.set(record.releasedOn, new Map())
+        const byVendor = byDate.get(record.releasedOn)
+        if (!byVendor.has(record.vendor.slug)) byVendor.set(record.vendor.slug, [])
+        byVendor.get(record.vendor.slug).push(record)
+    }
+
+    const dated = [...byDate.keys()].sort().reverse().flatMap(date => {
+        const rounds = []
+        // Each vendor takes a turn in the order of its first alphabetical record.
+        for (const queue of byDate.get(date).values()) {
+            queue.forEach((record, index) => (rounds[index] ??= []).push(record))
+        }
+        return rounds.flat()
+    })
+    return [...dated, ...undated]
+}
+
+export function searchRecords (records, { chips = [], text = '', sort = defaultPluginSort } = {}) {
+    const filtered = records.filter(record => matchesChips(record, chips))
+    if (!String(text ?? '').trim()) return sortRecords(filtered, sort)
+
     const matched = []
-    records.forEach((record, index) => {
-        if (!matchesChips(record, chips)) return
+    filtered.forEach((record, index) => {
         const rank = textRank(record, text)
         if (rank >= 0) matched.push({ record, rank, index })
     })
