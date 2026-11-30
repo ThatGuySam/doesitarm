@@ -117,23 +117,36 @@ def release_key(row):
     return row["channel"], row["source_url"], row["release"], version_without_tag
 
 
-def assemble_releases(product_id, rows):
+def publisher_release_date(rows, release_dates):
+    dates = set()
+    for row in rows:
+        evidence = release_dates.get(row["sha256"])
+        if not evidence or evidence["releaseUrl"] != row["source_url"]:
+            return None
+        dates.add(evidence["releasedOn"])
+    return dates.pop() if len(dates) == 1 else None
+
+
+def assemble_releases(product_id, rows, release_dates):
     grouped = defaultdict(list)
     for row, build in rows:
-        grouped[release_key(row)].append(build)
+        grouped[release_key(row)].append((row, build))
     releases = []
-    for (channel, source_url, tag, _), builds in sorted(grouped.items()):
-        release_id = id_for(product_id, channel, source_url, tag, _)
+    for (channel, source_url, tag, version), entries in sorted(grouped.items()):
+        release_id = id_for(product_id, channel, source_url, tag, version)
         formats = defaultdict(list)
         related = []
-        for build in sorted(builds, key=lambda item: (item["format"], item["id"])):
+        dated_rows = []
+        for row, build in sorted(entries, key=lambda item: (item[1]["format"], item[1]["id"])):
             if build["role"] in {"companion-candidate", "embedded-module"}:
                 related.append(build)
             else:
                 formats[build["format"], build["bundleVersion"]].append(build)
+                dated_rows.append(row)
         releases.append({
             "id": release_id, "channel": channel, "sourceUrl": source_url,
             "releaseLabel": tag or None, "publisherVersion": None,
+            "releasedOn": publisher_release_date(dated_rows, release_dates),
             "formats": [
                 {"format": fmt, "bundleVersion": ver, "verdict": format_verdict(group),
                  "builds": group}
@@ -154,7 +167,8 @@ def without_scan_dates(value):
 
 
 def make_catalog(rows, identities, checked_on, published_on, ledger=None,
-                 popular=(), repositories=(), previous=None):
+                 popular=(), repositories=(), previous=None, release_dates=None):
+    release_dates = release_dates or {}
     plug_in_keys = {(row["vendor"], row["name"]) for row in rows if row["format"] != "APP"}
     repo_index = {row["url"].rstrip("/").lower(): row["url"].rstrip("/") for row in repositories
                   if row["type"] == "Source repository"}
@@ -224,7 +238,7 @@ def make_catalog(rows, identities, checked_on, published_on, ledger=None,
         })
         if vendors[vendor_id]["url"] is None and len(vendor_origin) == 1:
             vendors[vendor_id]["url"] = f"https://{next(iter(vendor_origin))}"
-        release_rows = assemble_releases(product_id, observations)
+        release_rows = assemble_releases(product_id, observations, release_dates)
         review_notes = []
         if len(projects) > 1:
             review_notes.append("The scans point to different publisher projects or product pages.")
@@ -316,6 +330,9 @@ def main():
     args = parser.parse_args()
 
     identities = json.loads((DATA / "plugins/identity.json").read_text())
+    release_dates = json.loads((DATA / "plugin-release-dates.json").read_text())
+    for evidence in release_dates.values():
+        evidence["releasedOn"] = date.fromisoformat(evidence["releasedOn"]).isoformat()
     destination = args.out / "plugins.json"
     previous = json.loads(destination.read_text()) if destination.exists() else None
     ledger_file = args.corpus / "scripts/package-ledger.csv"
@@ -325,6 +342,7 @@ def main():
         read_csv(args.corpus / "scanned.csv"), identities, args.checked_on.isoformat(),
         args.published_on.isoformat() if args.published_on else None, ledger,
         read_csv(args.corpus / "popular-plugins.csv"), read_csv(args.corpus / "repositories.csv"), previous,
+        release_dates=release_dates,
     )
     rules = import_host_matrix(read_csv(args.matrix))
     (args.out / "plugins").mkdir(parents=True, exist_ok=True)

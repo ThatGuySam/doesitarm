@@ -111,6 +111,22 @@
                     {{ button.label }}
                 </button>
             </div>
+
+            <label class="inline-flex items-center gap-2 text-sm">
+                Sort by
+                <select
+                    v-model="displaySort"
+                    :disabled="hasSearchText"
+                    class="plugin-sort rounded-md border border-gray-700 bg-darker px-2 py-1 text-sm text-white"
+                >
+                    <option value="recent">Recently updated</option>
+                    <option value="az">A–Z</option>
+                    <option
+                        v-if="hasSearchText"
+                        value="relevance"
+                    >Relevance</option>
+                </select>
+            </label>
         </div>
 
         <div class="slot-wrapper">
@@ -195,7 +211,10 @@
                         <h3>{{ listing.name }}</h3>
 
                         <div class="text-sm leading-5 font-bold">
-                            {{ listing.headline }}
+                            {{ listing.headline }}<span
+                                v-if="listing.releasedOn"
+                                class="font-normal opacity-75"
+                            > · <template v-if="listing.datedVersion">{{ listing.datedVersion }} · </template><time :datetime="listing.releasedOn">{{ formatReleaseDate( listing.releasedOn ) }}</time></span>
                         </div>
 
                         <div class="text-xs leading-5 font-light opacity-75">
@@ -222,7 +241,7 @@
                 </li>
 
                 <li
-                    v-if="showingInitialList && chunkIndex === chunkedListings.length - 1 && ( previousPage || nextPage )"
+                    v-if="showingInitialList && chunkIndex === chunkedListings.length - 1 && ( pageLinks.previousPage || pageLinks.nextPage )"
                     class="list-navigation"
                 >
                     <nav
@@ -230,8 +249,8 @@
                         aria-label="Plug-in directory pages"
                     >
                         <LinkButton
-                            v-if="previousPage"
-                            :href="previousPage"
+                            v-if="pageLinks.previousPage"
+                            :href="pageLinks.previousPage"
                             :class="[
                                 'w-32 justify-end',
                                 'rounded-md text-sm pointer-events-auto focus:outline-none focus:text-white focus:bg-gray-700 transition duration-150 ease-in-out px-3 py-2',
@@ -245,8 +264,8 @@
                         />
 
                         <LinkButton
-                            v-if="nextPage"
-                            :href="nextPage"
+                            v-if="pageLinks.nextPage"
+                            :href="pageLinks.nextPage"
                             :class="[
                                 'w-32',
                                 'px-3 py-2 rounded-md text-sm pointer-events-auto focus:outline-none focus:text-white focus:bg-gray-700 transition duration-150 ease-in-out',
@@ -280,6 +299,8 @@ import scrollIntoView from 'scroll-into-view-if-needed'
 
 import LinkButton from '~/components/link-button.vue'
 import ListEndButtons from '~/components/list-end-buttons.vue'
+import { browsePageLinks, browsePath, defaultPluginSort, normalizePluginSort } from '~/helpers/plugins/browse-state.mjs'
+import { formatReleaseDate } from '~/helpers/plugins/release-date.mjs'
 import {
     chipKey,
     chipLabel,
@@ -310,6 +331,10 @@ export default {
             type: String,
             default: ''
         },
+        initialSort: {
+            type: String,
+            default: defaultPluginSort
+        },
         page: {
             type: Number,
             default: 1
@@ -317,22 +342,6 @@ export default {
         pageSize: {
             type: Number,
             default: 24
-        },
-        previousPage: {
-            type: String,
-            default: null
-        },
-        nextPage: {
-            type: String,
-            default: null
-        },
-        basePath: {
-            type: String,
-            default: '/audio-plugins'
-        },
-        pagePath: {
-            type: String,
-            default: '/audio-plugins'
         },
         autofocus: {
             type: Boolean,
@@ -345,6 +354,8 @@ export default {
         return {
             chips,
             text,
+            sort: this.initialSort,
+            currentPage: this.page,
             focused: false,
             activeSuggestion: -1,
             suggestionsDismissed: false,
@@ -353,20 +364,34 @@ export default {
         }
     },
     computed: {
+        displaySort: {
+            get () {
+                return this.hasSearchText ? 'relevance' : this.sort
+            },
+            set ( value ) {
+                this.sort = normalizePluginSort( value )
+                this.currentPage = 1
+            }
+        },
+        hasSearchText () {
+            return this.text.trim().length > 0
+        },
         hasAnyUserTerms () {
-            return this.chips.length > 0 || this.text.trim().length > 0
+            return this.chips.length > 0 || this.hasSearchText
         },
         showingInitialList () {
             return !this.hasAnyUserTerms
         },
+        pageLinks () {
+            return browsePageLinks( this.currentPage, Math.ceil( this.records.length / this.pageSize ), this.sort )
+        },
         listings () {
-            if ( this.showingInitialList ) {
-                const start = ( this.page - 1 ) * this.pageSize
+            const results = searchRecords( this.records, { chips: this.chips, text: this.text, sort: this.sort } )
+            if ( this.hasAnyUserTerms ) return results
 
-                return this.records.slice( start, start + this.pageSize )
-            }
+            const start = ( this.currentPage - 1 ) * this.pageSize
 
-            return searchRecords( this.records, { chips: this.chips, text: this.text } )
+            return results.slice( start, start + this.pageSize )
         },
         // Chunk results to avoid having a parent node with more than 60 child nodes.
         chunkedListings () {
@@ -398,19 +423,22 @@ export default {
 
             return `${ this.listings.length } ${ this.listings.length === 1 ? 'plug-in' : 'plug-ins' } found`
         },
-        queryString () {
-            return serializeQuery( { chips: this.chips, text: this.text } )
+        browseUrl () {
+            const query = serializeQuery( { chips: this.chips, text: this.text } )
+
+            return browsePath( this.currentPage, query, this.sort )
         }
     },
     watch: {
-        queryString () {
-            this.syncUrl()
+        browseUrl ( target ) {
+            this.syncUrl( target )
         },
         suggestions () {
             this.activeSuggestion = -1
         }
     },
     methods: {
+        formatReleaseDate,
         labelFor ( chip ) {
             return chipLabel( chip, this.vendors )
         },
@@ -517,11 +545,8 @@ export default {
                 behavior: 'smooth'
             } )
         },
-        syncUrl () {
+        syncUrl ( target ) {
             if ( typeof window === 'undefined' ) return
-
-            const query = this.queryString
-            const target = query.length === 0 ? this.pagePath : `${ this.basePath }?q=${ encodeURIComponent( query ).replace( /%20/g, '+' ) }`
 
             try {
                 window.history.replaceState( window.history.state, '', target )
@@ -532,8 +557,13 @@ export default {
 </script>
 
 <style scoped>
+.plugin-sort {
+    color-scheme: dark;
+}
+
 .chip:focus-visible,
 .quick-buttons button:focus-visible,
+.plugin-sort:focus-visible,
 .suggestions {
     outline: 2px solid oklch(83% 0.09 280);
     outline-offset: 2px;

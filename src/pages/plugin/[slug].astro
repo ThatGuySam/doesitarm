@@ -8,8 +8,9 @@ import ProductHosts from '~/src/components/plugins/product-hosts.astro'
 import ServiceCard from '~/src/components/service-card.astro'
 import { submissionHref } from '~/helpers/submission-form.js'
 import {
-    directoryPath, formats, productBySlug, productPath, productReleases, productSummary, redirectForProductSlug, releaseName, vendorFor, vendorPath
+    directoryPath, formats, latestDatedRelease, productBySlug, productPath, productReleases, productSummary, redirectForProductSlug, releaseName, vendorFor, vendorPath
 } from '~/helpers/plugins/catalog.mjs'
+import { formatReleaseDate } from '~/helpers/plugins/release-date.mjs'
 
 const slug = Astro.params.slug ?? ''
 const redirect = redirectForProductSlug(slug)
@@ -20,6 +21,7 @@ const pathname = productPath(plugin)
 const canonical = new URL(pathname, Astro.site).href
 const vendor = vendorFor(plugin)
 const summary = productSummary(plugin)
+const releasedOn = latestDatedRelease(plugin)?.releasedOn
 const [highlighted, ...releases] = productReleases(plugin).filter(release => release.formats.length)
 const highlightedFormats = [...new Set(highlighted.formats.filter(group => group.format !== 'standalone').map(group => formats[group.format]))]
 const description = `${plugin.name} by ${vendor.name}. ${summary.headline} in the scanned macOS builds. See ${highlightedFormats.join(', ')} formats and publisher evidence.`
@@ -78,6 +80,7 @@ reportUrl.searchParams.set('body', 'Plug-in version and format:\nPublisher or ev
             <p class="text-sm text-gray-300">
                 Scanned { highlightedFormats.join(', ') } builds from { selectedRelease.charAt(0).toLowerCase() + selectedRelease.slice(1) }.
             </p>
+            { releasedOn && <p class="text-sm text-gray-300">Updated <time datetime={ releasedOn }>{ formatReleaseDate(releasedOn, true) }</time></p> }
             <div class="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm">
                 <a class="plugin-link" href={ plugin.publisherUrl }>Publisher site</a>
                 <a class="plugin-link" href="/apple-silicon-app-test">Check your own copy</a>

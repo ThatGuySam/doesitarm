@@ -1,7 +1,9 @@
 import identity from '../../data/plugins/identity.json' with { type: 'json' }
 import catalog from '../../data/plugins.json' with { type: 'json' }
 
-export const directoryPath = '/audio-plugins'
+import { directoryPath } from './browse-state.mjs'
+
+export { directoryPath }
 export const formats = {
     auv2: 'AU (AUv2)',
     auv3: 'AUv3',
@@ -86,6 +88,14 @@ export function productReleases (product) {
     })
 }
 
+export function latestDatedRelease (product) {
+    let newest = null
+    for (const release of product.releases) {
+        if (release.releasedOn && (!newest || release.releasedOn > newest.releasedOn)) newest = release
+    }
+    return newest
+}
+
 export function releaseName (release) {
     if (release.releaseLabel) return `Publisher release ${release.releaseLabel}`
     const version = pluginBundleVersion(release)
@@ -136,6 +146,13 @@ export function matchesFilters (product, { vendor, format, arch }) {
 // Compact projection the directory search runs over, in the browser as well as on the server.
 export const pluginRecords = products.map(product => {
     const summary = productSummary(product)
+    const latest = latestDatedRelease(product)
+    const datedRelease = latest && latest.releasedOn === summary.release.releasedOn ? summary.release : latest
+    const versionInHeadline = datedRelease === summary.release &&
+        (summary.softwareVersion || summary.headline.endsWith(` in ${datedRelease.releaseLabel}`))
+    const datedBundleVersion = datedRelease ? pluginBundleVersion(datedRelease) : null
+    const datedVersion = versionInHeadline ? null
+        : datedRelease?.releaseLabel ?? (datedBundleVersion && `v${datedBundleVersion.replace(/^v/i, '')}`)
     const formatVerdicts = {}
     for (const group of summary.release.formats) {
         const known = formatVerdicts[group.format]
@@ -148,6 +165,8 @@ export const pluginRecords = products.map(product => {
         endpoint: productPath(product),
         headline: summary.headline,
         verdict: summary.verdict,
+        releasedOn: datedRelease?.releasedOn ?? null,
+        datedVersion,
         formats: productFormats(product),
         formatVerdicts,
         vendor: { slug: vendorFor(product).slug, name: vendorFor(product).name }

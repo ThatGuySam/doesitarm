@@ -1,8 +1,11 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container'
 import { parse } from 'node-html-parser'
 import { describe, expect, it } from 'vitest'
+import { createSSRApp } from 'vue'
+import { renderToString } from 'vue/server-renderer'
 
-import { productBySlug, productSummary } from '../../helpers/plugins/catalog.mjs'
+import PluginSearch from '../../components/plugin-search.vue'
+import { pluginRecords, pluginVendors, productBySlug, productSummary } from '../../helpers/plugins/catalog.mjs'
 import HostPlugins from '../../src/components/listing-parts/host-plugins.astro'
 import BuildTable from '../../src/components/plugins/build-table.astro'
 import ProductHosts from '../../src/components/plugins/product-hosts.astro'
@@ -35,5 +38,32 @@ describe('plug-in evidence markup', () => {
         const container = await AstroContainer.create()
         const html = await container.renderToString(HostPlugins, { props: { endpoint: '/app/ableton' } })
         expect(html.trim()).toBe('')
+    })
+})
+
+
+describe('plug-in release date markup', () => {
+    const records = pluginRecords.filter(record => ['dexed', 'tal-dub'].includes(record.slug))
+    const renderDirectory = async props => parse(await renderToString(createSSRApp(PluginSearch, {
+        records, vendors: pluginVendors, ...props
+    })))
+
+    it('shows the sort choice and dates in the server-rendered directory', async () => {
+        const html = await renderDirectory({ initialSort: 'az' })
+        const sort = html.querySelector('label select')
+        expect(sort.parentNode.text).toContain('Sort by')
+        expect(sort.querySelector('option[selected]').getAttribute('value')).toBe('az')
+        expect(html.querySelector('[data-app-slug="dexed"]').text).toMatch(/v1\.1\.1\s*·\s*Nov 2026/)
+        expect(html.querySelector('time').getAttribute('datetime')).toBe('2026-11-27')
+        expect(html.querySelector('[data-app-slug="tal-dub"] time')).toBeNull()
+    })
+
+    it('reflects relevance while searching by name', async () => {
+        const html = await renderDirectory({ initialSort: 'az', initialQuery: 'dexed' })
+        const sort = html.querySelector('label select')
+        expect(sort.hasAttribute('disabled')).toBe(true)
+        expect(sort.querySelector('option[selected]').text).toBe('Relevance')
+        expect(html.querySelector('[data-app-slug="dexed"]')).not.toBeNull()
+        expect(html.querySelector('[data-app-slug="tal-dub"]')).toBeNull()
     })
 })

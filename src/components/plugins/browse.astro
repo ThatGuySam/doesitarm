@@ -6,21 +6,22 @@ import Search from '~/components/plugin-search.vue'
 import AdInline from '~/components/ad-inline.vue'
 import { directoryPath, pluginRecords, pluginVendors } from '~/helpers/plugins/catalog.mjs'
 import { browsePlugins } from '~/helpers/plugins/browse.mjs'
+import { browsePath, defaultPluginSort } from '~/helpers/plugins/browse-state.mjs'
 
 interface Props {
     browse: Exclude<NonNullable<ReturnType<typeof browsePlugins>>, { redirect: string }>
 }
 
 const { browse } = Astro.props
-const { page, hasQuery, previousPage, nextPage } = browse
-const pagePath = page === 1 ? directoryPath : `${directoryPath}/page/${page}`
+const { page, hasQuery, sort, query, pageSize } = browse
+const alternateView = hasQuery || sort !== defaultPluginSort
 const pageTitle = page === 1 ? 'Audio plug-ins' : `Audio plug-ins, page ${page}`
 ---
 <Layout headOptions={{
     title: `${pageTitle} for Apple Silicon Macs - Does It ARM`,
     description: 'Check which macOS audio plug-ins run natively on Apple Silicon. Search AU, VST, CLAP and AAX builds by name, format, vendor or Intel-only status.',
-    pathname: hasQuery ? directoryPath : pagePath,
-    meta: hasQuery ? [{ name: 'robots', content: 'noindex,follow' }] : []
+    pathname: alternateView ? directoryPath : browsePath(page),
+    meta: alternateView ? [{ name: 'robots', content: 'noindex,follow' }] : []
 }}>
     <section class="container py-24">
         <div class="flex flex-col items-center space-y-4">
@@ -37,13 +38,10 @@ const pageTitle = page === 1 ? 'Audio plug-ins' : `Audio plug-ins, page ${page}`
             <Search
                 records={ pluginRecords }
                 vendors={ pluginVendors }
-                initial-query={ browse.query }
+                initial-query={ query }
+                initial-sort={ sort }
                 page={ page }
-                page-size={ browse.pageSize }
-                previous-page={ previousPage }
-                next-page={ nextPage }
-                page-path={ pagePath }
-                base-path={ directoryPath }
+                page-size={ pageSize }
 
                 client:load
             >

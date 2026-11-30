@@ -1,0 +1,397 @@
+{
+  "af3c1f6d5d25db54277eed5403239bae0b4c634a421c3792a76edf64fb2dee37": {
+    "releaseUrl": "https://github.com/AnClark/CetoneSynthLight/releases/tag/v1.1.0",
+    "releasedOn": "2026-11-11",
+    "sourceUrl": "https://github.com/AnClark/CetoneSynthLight/releases/tag/v1.1.0"
+  },
+  "14fa911ce57c7f40643c39b9d45302854103fec3f68879015991cbf127b10399": {
+    "releaseUrl": "https://github.com/Ankalot/XenRoll/releases/tag/v0.4.3",
+    "releasedOn": "2026-06-12",
+    "sourceUrl": "https://github.com/Ankalot/XenRoll/releases/tag/v0.4.3"
+  },
+  "5defd5a85ef135b1b862063cf9bcdd60af9b668b8c289875bd8aa7643cd7a1b9": {
+    "releaseUrl": "https://github.com/Ankalot/XenRoll/releases/tag/v0.4.3",
+    "releasedOn": "2026-06-12",
+    "sourceUrl": "https://github.com/Ankalot/XenRoll/releases/tag/v0.4.3"
+  },
+  "997a0508b00a583d8563eb0e330c7e318fe43e7f4f3b06ba3d389221aeb7254a": {
+    "releaseUrl": "https://github.com/Chowdhury-DSP/BYOD/releases/tag/v1.3.0",
+    "releasedOn": "2024-03-16",
+    "sourceUrl": "https://github.com/Chowdhury-DSP/BYOD/releases/tag/v1.3.0"
+  },
+  "de1833ac2bfd7f9d74ba61cb64f3fb7c600de348cba6b46d9c05c8df14d158f7": {
+    "releaseUrl": "https://github.com/Chowdhury-DSP/ChowKick/releases/tag/v1.2.0",
+    "releasedOn": "2023-01-16",
+    "sourceUrl": "https://github.com/Chowdhury-DSP/ChowKick/releases/tag/v1.2.0"
+  },
+  "11705e4cfb023525e8b6830fb29feb046eac05688428a12a8fdad48dc9a9fdcf": {
+    "releaseUrl": "https://github.com/Chowdhury-DSP/ChowMatrix/releases/tag/v1.3.0",
+    "releasedOn": "2021-12-21",
+    "sourceUrl": "https://github.com/Chowdhury-DSP/ChowMatrix/releases/tag/v1.3.0"
+  },
+  "d56bd047d8d833306890ebc05102f1d4da31045d1986982caf571c98cdf3f747": {
+    "releaseUrl": "https://github.com/Chowdhury-DSP/ChowMultiTool/releases/tag/v1.1.0",
+    "releasedOn": "2024-02-13",
+    "sourceUrl": "https://github.com/Chowdhury-DSP/ChowMultiTool/releases/tag/v1.1.0"
+  },
+  "94b996c898a7ba160561113d1c48c4700a6ef65d33f4092ea7289b1af44059e1": {
+    "releaseUrl": "https://github.com/DISTRHO/DPF-Plugins/releases/tag/v1.7",
+    "releasedOn": "2023-04-15",
+    "sourceUrl": "https://github.com/DISTRHO/DPF-Plugins/releases/tag/v1.7"
+  },
+  "5b1424202d5b583772809712a090f7971b30d09ca36b6b5124a3f948fc920535": {
+    "releaseUrl": "https://github.com/DISTRHO/Ildaeil/releases/tag/v1.3",
+    "releasedOn": "2023-07-15",
+    "sourceUrl": "https://github.com/DISTRHO/Ildaeil/releases/tag/v1.3"
+  },
+  "109dfea3bf6fed48bcc82af3e72e2bf6d0edff65152f67e14f7a3554835c2ee1": {
+    "releaseUrl": "https://github.com/DamRsn/NeuralNote/releases/tag/v2.2.0",
+    "releasedOn": "2026-11-01",
+    "sourceUrl": "https://github.com/DamRsn/NeuralNote/releases/tag/v2.2.0"
+  },
+  "e6483ad86d5e7befa7fb1fa08c89a14415b93b9bd222cc78b587122d13404403": {
+    "releaseUrl": "https://github.com/DamRsn/NeuralNote/releases/tag/v2.2.0",
+    "releasedOn": "2026-11-01",
+    "sourceUrl": "https://github.com/DamRsn/NeuralNote/releases/tag/v2.2.0"
+  },
+  "9387fb1f0d5f4efe26dcb7d179dbd0a29ec96f976643be0b551dc0a56125739e": {
+    "releaseUrl": "https://github.com/GuitarML/Chameleon/releases/tag/v1.2.0",
+    "releasedOn": "2022-08-30",
+    "sourceUrl": "https://github.com/GuitarML/Chameleon/releases/tag/v1.2.0"
+  },
+  "d2942bef2fad6568fef3f98e0321621290c17528e41ee940f08f6c155398547c": {
+    "releaseUrl": "https://github.com/GuitarML/NeuralPi/releases/tag/v1.3.0",
+    "releasedOn": "2021-10-31",
+    "sourceUrl": "https://github.com/GuitarML/NeuralPi/releases/tag/v1.3.0"
+  },
+  "7194c26d4b04f40811295ad4ebe1ef3d1bb033a9976f6789ebf3ec021430e7d0": {
+    "releaseUrl": "https://github.com/GuitarML/Proteus/releases/tag/v1.2",
+    "releasedOn": "2023-01-05",
+    "sourceUrl": "https://github.com/GuitarML/Proteus/releases/tag/v1.2"
+  },
+  "89d8ddaa625689db0f0b5dec0c61fe8d129b4533bc0f797af212534e8fb3c9a4": {
+    "releaseUrl": "https://github.com/GuitarML/SmartGuitarAmp/releases/tag/v1.3",
+    "releasedOn": "2022-08-31",
+    "sourceUrl": "https://github.com/GuitarML/SmartGuitarAmp/releases/tag/v1.3"
+  },
+  "9541a2551b85e6e50a4dcc74905d5edcf66c4f6c25ee91fa500b32738c67cd7f": {
+    "releaseUrl": "https://github.com/TheWaveWarden/odin2/releases/tag/NightlyDevel",
+    "releasedOn": "2020-11-09",
+    "sourceUrl": "https://github.com/TheWaveWarden/odin2/releases/tag/NightlyDevel"
+  },
+  "7a38ed5a54aea2300ee430decbd261d5c6539573ff6e7d56071bc49ce3d6df0d": {
+    "releaseUrl": "https://github.com/ZL-Audio/ZLCompressor/releases/tag/0.6.1",
+    "releasedOn": "2026-09-28",
+    "sourceUrl": "https://github.com/ZL-Audio/ZLCompressor/releases/tag/0.6.1"
+  },
+  "f3398bf867c30713c20a3e295a1b204b7dee725c4bd33f9705b0a52ddc6b4e8e": {
+    "releaseUrl": "https://github.com/ZL-Audio/ZLCompressor/releases/tag/0.6.1",
+    "releasedOn": "2026-09-28",
+    "sourceUrl": "https://github.com/ZL-Audio/ZLCompressor/releases/tag/0.6.1"
+  },
+  "12122f35b25d3707aac19e83ee9d57a47e7257962c92e40650392bb2e1b95fff": {
+    "releaseUrl": "https://github.com/ZL-Audio/ZLEqualizer/releases/tag/1.4.2",
+    "releasedOn": "2026-11-09",
+    "sourceUrl": "https://github.com/ZL-Audio/ZLEqualizer/releases/tag/1.4.2"
+  },
+  "734eecee702bdb3d59651618393805fa9d3bbc97fe0df046b4a77090aacad25f": {
+    "releaseUrl": "https://github.com/ZL-Audio/ZLEqualizer/releases/tag/1.4.2",
+    "releasedOn": "2026-11-09",
+    "sourceUrl": "https://github.com/ZL-Audio/ZLEqualizer/releases/tag/1.4.2"
+  },
+  "4aad01333a37087fd910ecbbce0cc31b57d83005dfa552bead7afc8e730c9e72": {
+    "releaseUrl": "https://github.com/ZL-Audio/ZLSplitter/releases/tag/0.4.0",
+    "releasedOn": "2026-11-07",
+    "sourceUrl": "https://github.com/ZL-Audio/ZLSplitter/releases/tag/0.4.0"
+  },
+  "68c116aff419e445d01423cd0ae4b14f713bdeecfc929d23aa2b0336f3c497c5": {
+    "releaseUrl": "https://github.com/ZL-Audio/ZLSplitter/releases/tag/0.4.0",
+    "releasedOn": "2026-11-07",
+    "sourceUrl": "https://github.com/ZL-Audio/ZLSplitter/releases/tag/0.4.0"
+  },
+  "e8ecdb7285867d89f402dc5d42367c0d8739e2c5d46c2a303238006bbd267752": {
+    "releaseUrl": "https://github.com/a2aaron/nyasynth/releases/tag/1.0",
+    "releasedOn": "2023-03-21",
+    "sourceUrl": "https://github.com/a2aaron/nyasynth/releases/tag/1.0"
+  },
+  "28f8270b4f1edfc6dcbe8adadcfec2651b68572ece4a53c7894485ebde5be9b9": {
+    "releaseUrl": "https://github.com/aaronaanderson/Terrain/releases/tag/1.2.2",
+    "releasedOn": "2024-11-01",
+    "sourceUrl": "https://github.com/aaronaanderson/Terrain/releases/tag/1.2.2"
+  },
+  "9d6b51fc74aae19c84511580b7e7c76e6e4f47659aac1ded965f1ba3c41cab1d": {
+    "releaseUrl": "https://github.com/amsynth/amsynth/releases/tag/release-2.0.1",
+    "releasedOn": "2026-11-21",
+    "sourceUrl": "https://github.com/amsynth/amsynth/releases/tag/release-2.0.1"
+  },
+  "d376a2961a6a50a0c047259075a9fcfbdde29197349b62c7ab8e0ca078047288": {
+    "releaseUrl": "https://github.com/anaremore/chipper/releases/tag/v0.1.0",
+    "releasedOn": "2026-06-26",
+    "sourceUrl": "https://github.com/anaremore/chipper/releases/tag/v0.1.0"
+  },
+  "d65ec1deea4172dc993aa60e5a96e439702be19e18b72050c4a2243bc7e1fba6": {
+    "releaseUrl": "https://github.com/asb2m10/dexed/releases/tag/v1.1.1",
+    "releasedOn": "2026-11-27",
+    "sourceUrl": "https://github.com/asb2m10/dexed/releases/tag/v1.1.1"
+  },
+  "2a294893580b16e541dbf228be8b6b6dbcc03c62d963a82daa03d1b9fac9145f": {
+    "releaseUrl": "https://github.com/attilammagyar/js80p/releases/tag/v4.1.1",
+    "releasedOn": "2026-07-05",
+    "sourceUrl": "https://github.com/attilammagyar/js80p/releases/tag/v4.1.1"
+  },
+  "b1d244e094a18af4feba725256d340c84eee26cea9a0f4ebc8d02757731fece0": {
+    "releaseUrl": "https://github.com/baconpaul/six-sines/releases/tag/Nightly",
+    "releasedOn": "2024-12-21",
+    "sourceUrl": "https://github.com/baconpaul/six-sines/releases/tag/Nightly"
+  },
+  "9b37e2b6cb6c0a839ee9c65e1a958834ca647b3edfc4bd144115c483b4d64f82": {
+    "releaseUrl": "https://github.com/jatinchowdhury18/AnalogTapeModel/releases/tag/v2.11.4",
+    "releasedOn": "2023-11-05",
+    "sourceUrl": "https://github.com/jatinchowdhury18/AnalogTapeModel/releases/tag/v2.11.4"
+  },
+  "ca3ffcacd9265da601e9005df83c3e70ba7bcfae2a94a2e78d68afbb3f728126": {
+    "releaseUrl": "https://github.com/jatinchowdhury18/ChowPhaser/releases/tag/v1.1.1",
+    "releasedOn": "2021-04-23",
+    "sourceUrl": "https://github.com/jatinchowdhury18/ChowPhaser/releases/tag/v1.1.1"
+  },
+  "8b8c876cc9429d1c9d51d25a08fa3513398370b6b527067cb5d3982ca988bf3e": {
+    "releaseUrl": "https://github.com/jatinchowdhury18/KlonCentaur/releases/tag/v1.4.0",
+    "releasedOn": "2021-05-26",
+    "sourceUrl": "https://github.com/jatinchowdhury18/KlonCentaur/releases/tag/v1.4.0"
+  },
+  "91ddf24e935793c9f9bd295b466f76a87e318e62cf5cc39f0273c0e6a9c0bda0": {
+    "releaseUrl": "https://github.com/jpcima/stone-phaser/releases/tag/v0.1.2",
+    "releasedOn": "2019-09-28",
+    "sourceUrl": "https://github.com/jpcima/stone-phaser/releases/tag/v0.1.2"
+  },
+  "e0b854b92a4e51ce5851320fb1a9f91ab1a4309f997de070e175b3e5cab4adaf": {
+    "releaseUrl": "https://github.com/michaelwillis/dragonfly-reverb/releases/tag/3.2.10",
+    "releasedOn": "2023-04-23",
+    "sourceUrl": "https://github.com/michaelwillis/dragonfly-reverb/releases/tag/3.2.10"
+  },
+  "3ebffc363f8a159caa660ee907bd8d61ef79c0cc8d1777e097fe8b511ea1f30e": {
+    "releaseUrl": "https://github.com/plugdata-team/plugdata/releases/tag/v0.9.3-2",
+    "releasedOn": "2026-03-06",
+    "sourceUrl": "https://github.com/plugdata-team/plugdata/releases/tag/v0.9.3-2"
+  },
+  "584a637fe598129ab7ee1ecd8074b42d40aa9a6e5015fd48eeabe84abe525c7b": {
+    "releaseUrl": "https://github.com/reales/OB-Xd/releases/tag/v2.20",
+    "releasedOn": "2026-08-18",
+    "sourceUrl": "https://github.com/reales/OB-Xd/releases/tag/v2.20"
+  },
+  "0bdecd41c6187aa1ccd2952914088052c3c4d2592c5bccf5b90701a5686c159c": {
+    "releaseUrl": "https://github.com/robbert-vdh/nih-plug/releases/tag/latest-builds",
+    "releasedOn": "2026-09-03",
+    "sourceUrl": "https://github.com/robbert-vdh/nih-plug/releases/tag/latest-builds"
+  },
+  "1624aa6e28b9ce185c017cd340c686cfe7d40f24c1a35bd89867912414bdbdbe": {
+    "releaseUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0",
+    "releasedOn": "2026-09-18",
+    "sourceUrl": "https://github.com/ryukau/VSTPlugins/releases/tag/UhhyouPlugins0.71.0"
+  },
+  "1caff1baf1c78fe76b2dc023f99d2b43f805d85961ff9645a0073d8c9106257d": {
+    "releaseUrl": "https://github.com/surge-synthesizer/OB-Xf/releases/tag/Nightly",
+    "releasedOn": "2025-06-08",
+    "sourceUrl": "https://github.com/surge-synthesizer/OB-Xf/releases/tag/Nightly"
+  },
+  "6ec066abc5a8c856d6b5b9e2880340d613dc96fb44ac1c4d01bcf7c458c0a35c": {
+    "releaseUrl": "https://github.com/surge-synthesizer/b-step/releases/tag/Nightly",
+    "releasedOn": "2022-03-18",
+    "sourceUrl": "https://github.com/surge-synthesizer/b-step/releases/tag/Nightly"
+  },
+  "7a3097c486c002d6533b55bae6ffd3024e9ccbc266e79ef008d2763719925843": {
+    "releaseUrl": "https://github.com/surge-synthesizer/monique-monosynth/releases/tag/Nightly",
+    "releasedOn": "2021-12-13",
+    "sourceUrl": "https://github.com/surge-synthesizer/monique-monosynth/releases/tag/Nightly"
+  },
+  "cedea6d9c2ac312853a2d007aa8b18fb8219a976b1180f928bb16a9b0d7af196": {
+    "releaseUrl": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/tag/Nightly",
+    "releasedOn": "2022-01-07",
+    "sourceUrl": "https://github.com/surge-synthesizer/shortcircuit-xt/releases/tag/Nightly"
+  },
+  "37500074686e802329a32ef04a5283b76048e20c315ab1aca17261d5b8e2dcd6": {
+    "releaseUrl": "https://github.com/surge-synthesizer/stochas/releases/tag/v1.4.0",
+    "releasedOn": "2026-11-19",
+    "sourceUrl": "https://github.com/surge-synthesizer/stochas/releases/tag/v1.4.0"
+  },
+  "fdff982fbd08c9657684c04c40dc74a93c25418b61629a901dbfe4973ee0a719": {
+    "releaseUrl": "https://github.com/surge-synthesizer/surge/releases/tag/Nightly",
+    "releasedOn": "2024-08-07",
+    "sourceUrl": "https://github.com/surge-synthesizer/surge/releases/tag/Nightly"
+  },
+  "4a3c2f6128dd6c9b883857ac1bf37d8265dd3e44c9fe77a03f8c61d2834f43f1": {
+    "releaseUrl": "https://github.com/tiagolr/filtr/releases/tag/v1.3.0",
+    "releasedOn": "2026-07-06",
+    "sourceUrl": "https://github.com/tiagolr/filtr/releases/tag/v1.3.0"
+  },
+  "92e069e942ac0f286169b32d0fd175483a10e07da6470a3582c93cc8a741c9e3": {
+    "releaseUrl": "https://github.com/tiagolr/reevr/releases/tag/v1.4.0",
+    "releasedOn": "2026-01-22",
+    "sourceUrl": "https://github.com/tiagolr/reevr/releases/tag/v1.4.0"
+  },
+  "ac163eb25781b08936b80c12e809777e3aaa523887d0355504f2e6586c4e43cf": {
+    "releaseUrl": "https://github.com/zamaudio/zam-plugins/releases/tag/4.5",
+    "releasedOn": "2026-04-04",
+    "sourceUrl": "https://github.com/zamaudio/zam-plugins/releases/tag/4.5"
+  },
+  "7e861e471abbdd8423d4cc81b2afcbdfea53bdc4b469f43bd82da067e485a630": {
+    "releaseUrl": "https://loudmax.blogspot.com/",
+    "releasedOn": "2026-06-23",
+    "sourceUrl": "https://loudmax.blogspot.com/2026/06/loudmax-plugin-v147-released.html"
+  },
+  "94b7a06b6261c2e434832ff337c9e9716e8f93f746c5c2ef387e0292a682d42f": {
+    "releaseUrl": "https://store.decentsamples.com/downloads/decent-sampler/versions",
+    "releasedOn": "2026-11-23",
+    "sourceUrl": "https://store.decentsamples.com/downloads/decent-sampler/versions"
+  },
+  "36c0a0ef3fdaa35c86b48c1adab0d1a66032080d73f7276b9c69a5faa99ef3ca": {
+    "releaseUrl": "https://tal-software.com/products/tal-chorus-lx",
+    "releasedOn": "2023-06-28",
+    "sourceUrl": "https://tal-software.com/products/tal-chorus-lx"
+  },
+  "7d756aba0af00d46a14c579bf3317316326b6d50382411c3c7605520c1026dc4": {
+    "releaseUrl": "https://tal-software.com/products/tal-noisemaker",
+    "releasedOn": "2023-08-16",
+    "sourceUrl": "https://tal-software.com/products/tal-noisemaker"
+  },
+  "4dfad31d763004955c03184c801771fd38e7ef9408232ac12cdfb137b3df9448": {
+    "releaseUrl": "https://tal-software.com/products/tal-reverb-4",
+    "releasedOn": "2023-08-16",
+    "sourceUrl": "https://tal-software.com/products/tal-reverb-4"
+  },
+  "b3477dbd7306d733303bb3656798e8dbff2876cebc5057dd25bf05ae7162baa4": {
+    "releaseUrl": "https://u-he.com/products/podolski/",
+    "releasedOn": "2021-08-10",
+    "sourceUrl": "https://u-he.com/products/podolski/"
+  },
+  "18d15e06620c14c41923bc59c0c61d7f4614afdd6174c399f5835c766c527eaf": {
+    "releaseUrl": "https://u-he.com/products/protoverb/",
+    "releasedOn": "2021-08-10",
+    "sourceUrl": "https://u-he.com/products/protoverb/"
+  },
+  "9542262570317927d9914aa45086ae37eae3c4b96f2f00cfd67cef9513d7b353": {
+    "releaseUrl": "https://u-he.com/products/triplecheese/",
+    "releasedOn": "2021-08-10",
+    "sourceUrl": "https://u-he.com/products/triplecheese/"
+  },
+  "582b73c740daf309d6b4a6b64a7fe742b4b592c11f1de8165710226a8172b1ad": {
+    "releaseUrl": "https://u-he.com/products/tyrelln6/",
+    "releasedOn": "2025-03-18",
+    "sourceUrl": "https://u-he.com/products/tyrelln6/"
+  },
+  "29889576676d1aefb3eb06afcd83377519db61ea515ac69396fae2de8c5b8ff3": {
+    "releaseUrl": "https://www.auburnsounds.com/products/Couture.html",
+    "releasedOn": "2026-02-11",
+    "sourceUrl": "https://www.auburnsounds.com/blog/The-Mouse-Wheel-Update.html"
+  },
+  "d9ed254bd6ac89d5c5e670383dec2cb1acf43a72c62ebf2e4401d039ff6bda18": {
+    "releaseUrl": "https://www.auburnsounds.com/products/Graillon.html",
+    "releasedOn": "2026-02-11",
+    "sourceUrl": "https://www.auburnsounds.com/blog/The-Mouse-Wheel-Update.html"
+  },
+  "eedbb307954ec38f87575d1e1807259645107d830779c3727aa9129465691fec": {
+    "releaseUrl": "https://www.auburnsounds.com/products/InnerPitch.html",
+    "releasedOn": "2026-02-11",
+    "sourceUrl": "https://www.auburnsounds.com/blog/The-Mouse-Wheel-Update.html"
+  },
+  "885f9cf0ed5884e6d4574557eed6759984bfc240e6f31d34cab2ccc08540081c": {
+    "releaseUrl": "https://www.auburnsounds.com/products/Lens.html",
+    "releasedOn": "2026-02-11",
+    "sourceUrl": "https://www.auburnsounds.com/blog/The-Mouse-Wheel-Update.html"
+  },
+  "5d8cf4804d839de97a02bbee40cdd67fa13971813e506111aceaac87b6640078": {
+    "releaseUrl": "https://www.auburnsounds.com/products/Panagement.html",
+    "releasedOn": "2026-02-11",
+    "sourceUrl": "https://www.auburnsounds.com/blog/The-Mouse-Wheel-Update.html"
+  },
+  "78071f42cad6ff2d90b36cb431d17758be755da1a5218ac1c39403d8993b506f": {
+    "releaseUrl": "https://www.auburnsounds.com/products/Renegate.html",
+    "releasedOn": "2026-02-11",
+    "sourceUrl": "https://www.auburnsounds.com/blog/The-Mouse-Wheel-Update.html"
+  },
+  "8c21614a444e67d56a7e68713107c1a2830f8e65eef82f3900bd68a2fa135901": {
+    "releaseUrl": "https://www.fullbucket.de/music/blooo.html",
+    "releasedOn": "2025-03-15",
+    "sourceUrl": "https://www.fullbucket.de/music/blooo.html"
+  },
+  "b0bfde96a6c5ddc758cc27e46d3750b674e53643311ba099ea9f5032ad86194d": {
+    "releaseUrl": "https://www.fullbucket.de/music/brokenmini.html",
+    "releasedOn": "2024-11-01",
+    "sourceUrl": "https://www.fullbucket.de/music/brokenmini.html"
+  },
+  "95f3f2e6fd8761eae44a9507914165bb234b4590568781239fbf20446472b2c0": {
+    "releaseUrl": "https://www.fullbucket.de/music/bucketone.html",
+    "releasedOn": "2025-02-05",
+    "sourceUrl": "https://www.fullbucket.de/music/bucketone.html"
+  },
+  "fb3b35c8af0ac3506594f94281b7f9ca1ab607a010324c5c30fec36f3e9994f4": {
+    "releaseUrl": "https://www.fullbucket.de/music/bucketpops.html",
+    "releasedOn": "2025-02-12",
+    "sourceUrl": "https://www.fullbucket.de/music/bucketpops.html"
+  },
+  "b4e1e7b722f1e8e1e996b0b5a07490bd18465905e4dec3743b512ace0f1f09f9": {
+    "releaseUrl": "https://www.fullbucket.de/music/deputy.html",
+    "releasedOn": "2026-02-17",
+    "sourceUrl": "https://www.fullbucket.de/music/deputy.html"
+  },
+  "51d3e360026b8d15f651bc39652d18d3dde461e5f3d212947b85309a5c91c3bc": {
+    "releaseUrl": "https://www.fullbucket.de/music/drumtraqs.html",
+    "releasedOn": "2024-09-13",
+    "sourceUrl": "https://www.fullbucket.de/music/drumtraqs.html"
+  },
+  "75ffb10b6bad2e7798510b07ccb52f4f2f9b29f4912177d161f25252d30b6db2": {
+    "releaseUrl": "https://www.fullbucket.de/music/fb02.html",
+    "releasedOn": "2026-01-16",
+    "sourceUrl": "https://www.fullbucket.de/music/fb02.html"
+  },
+  "ad0f03530147eda1a97207695d4acc431ffddd9cdcb93c6a435caa86a98b9dbb": {
+    "releaseUrl": "https://www.fullbucket.de/music/fb3.html",
+    "releasedOn": "2026-11-04",
+    "sourceUrl": "https://www.fullbucket.de/music/fb3.html"
+  },
+  "0a2e3d5e5230aae9f05a45d0c6d5494a0e181c4261c84e298016fd327a17072b": {
+    "releaseUrl": "https://www.voxengo.com/product/boogex/",
+    "releasedOn": "2025-10-06",
+    "sourceUrl": "https://www.voxengo.com/downloads/"
+  },
+  "c8df39ff82dca9dfa79fb88d046c80b02f9ef26713071f667ab6f6cfea4c8b76": {
+    "releaseUrl": "https://www.voxengo.com/product/correlometer/",
+    "releasedOn": "2025-06-03",
+    "sourceUrl": "https://www.voxengo.com/downloads/"
+  },
+  "10088c75129877881886ac9cf44b6a0bc869273b2762ad5a6e56d2071f12aad2": {
+    "releaseUrl": "https://www.voxengo.com/product/marvelgeq/",
+    "releasedOn": "2025-10-14",
+    "sourceUrl": "https://www.voxengo.com/downloads/"
+  },
+  "4d54b4885226664866fa073545ea4d74a759ed5bfafd87d6309974d19f11648c": {
+    "releaseUrl": "https://www.voxengo.com/product/msed/",
+    "releasedOn": "2026-04-05",
+    "sourceUrl": "https://www.voxengo.com/downloads/"
+  },
+  "f6ba1416e31d16d52becf8df7a602d9da22c5c015419fdada0ad8282f4ad2008": {
+    "releaseUrl": "https://www.voxengo.com/product/oldskoolverb/",
+    "releasedOn": "2026-04-03",
+    "sourceUrl": "https://www.voxengo.com/downloads/"
+  },
+  "289a16328403dbfd9bc9a5e52e20e079f720a372cefd0004e18eed0c1af32df5": {
+    "releaseUrl": "https://www.voxengo.com/product/sounddelay/",
+    "releasedOn": "2026-04-04",
+    "sourceUrl": "https://www.voxengo.com/downloads/"
+  },
+  "82685deeac6060b72621516c7e524730345f06942ace2e32324cacd55f41c476": {
+    "releaseUrl": "https://www.voxengo.com/product/span/",
+    "releasedOn": "2026-04-04",
+    "sourceUrl": "https://www.voxengo.com/downloads/"
+  },
+  "01092446a568e15eae478ba933a4166303aaf45b17441a6c44ba38a328f5095b": {
+    "releaseUrl": "https://www.voxengo.com/product/stereotouch/",
+    "releasedOn": "2025-12-09",
+    "sourceUrl": "https://www.voxengo.com/downloads/"
+  },
+  "e538d8885b6d7adde82a8adf70cf1baa32d4ca1a911f2136208acda7896b5c79": {
+    "releaseUrl": "https://www.voxengo.com/product/tubeamp/",
+    "releasedOn": "2025-12-01",
+    "sourceUrl": "https://www.voxengo.com/downloads/"
+  }
+}

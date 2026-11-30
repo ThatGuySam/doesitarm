@@ -19,6 +19,8 @@ The importer keeps exact vendor and observed product names as separate identitie
 
 Keep existing identifiers and slugs stable across refreshes. The data retains the publisher tag separately from each bundle version and stores SHA-256 for the publisher archive. Product pages link to release or download pages and show the archive digest and filename. Member paths are retained for reconciliation in the JSON. Executable hashes remain null until those exact files are hashed.
 
+The importer reads publisher release dates from [plugin-release-dates.json](../data/plugin-release-dates.json). Each entry maps a scanned archive's SHA-256 to its release URL, ISO date, and publisher evidence URL. Use GitHub's `published_at` for the matching release or a dated publisher announcement for the exact package version. A release gets a date when all its scanned plug-in archives agree. Missing evidence stays `null`. A new archive from a reused download URL needs its own evidence.
+
 Pass `--published-on YYYY-MM-DD` when recording a known date of substantive public changes. An identical recheck preserves a stored modification date. Launch entries without a known publication date omit sitemap `lastmod`. The frontend prebuild generates the plug-in child sitemap alongside the other sitemaps. The Pagefind build adds local records to the base catalogue.
 
 ## Add an exact host result
@@ -35,5 +37,6 @@ Put the result in [host-outcomes.json](../data/plugins/host-outcomes.json), tied
 - `format:vst3` (also `fmt:`), `vendor:distrho` (also `by:`, quote multi-word names) and `status:intel-only` (also `arch:`) become removable chips. Format chips are `au`, `auv2`, `auv3`, `vst`, `vst2`, `vst3`, `clap`, `aax` and `standalone`. Status chips are `native`, `universal`, `apple-silicon`, `intel-only` and `mixed`.
 - A finished bare word that spells a format, a status, or a vendor name becomes a chip. Quote a word to keep it as text. Suggestions offer formats, statuses and vendors while typing.
 - Several formats must all be present. Several vendors or statuses are alternatives. Status applies to the highlighted release, limited to the chosen formats when there are format chips.
-- The state lives in `?q=`. Filtered URLs are `noindex,follow` with the hub as canonical. The old `?format=&arch=&vendor=` links redirect with a 301.
+- Browse defaults to recently updated using the latest known publisher release date. Vendors alternate within the same day, and undated entries follow alphabetically. A–Z adds `sort=az` to the URL. Free-text searches keep relevance order.
+- Search and filters live in `?q=`. Filtered and A–Z URLs are `noindex,follow` with the hub as canonical. The old `?format=&arch=&vendor=` links redirect with a 301.
 - Plug-in URLs have no trailing slash. Middleware redirects `/plugin/<slug>/`, `/audio-plugins/` and `/audio-plugins/page/N/`.
