@@ -31,7 +31,11 @@ export async function getUrlsForAstroDefinedPages () {
         // Create a new url object from the site url and the path
         const url = new URL( urlPath, siteUrl )
 
-        urls.push( normalizeAstroPageUrlPath( url.pathname ) )
+        const pagePath = normalizeAstroPageUrlPath( url.pathname )
+
+        if ( unlistedPages.has( pagePath ) ) continue
+
+        urls.push( pagePath )
     }
 
     return urls
