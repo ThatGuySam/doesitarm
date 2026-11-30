@@ -29,7 +29,7 @@ export async function hashSubmissionIp ( connection, secret ) {
     const encoder = new TextEncoder()
     const key = await crypto.subtle.importKey( 'raw', encoder.encode( secret ), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'] )
     const digest = await crypto.subtle.sign( 'HMAC', key, encoder.encode( `catalog-submission:${ connection }` ) )
-    return new Uint8Array( digest ).toHex()
+    return Array.from( new Uint8Array( digest ), byte => byte.toString( 16 ).padStart( 2, '0' ) ).join( '' )
 }
 
 export async function saveSubmission ( database, submission, ipHash ) {
