@@ -1,6 +1,7 @@
 import { handle } from '@astrojs/cloudflare/handler'
 import { cookieRegionPath, requiresCookieConsent } from '../../helpers/cookie-consent.js'
 import { handleIconPreview, isIconPreviewPage, isIconPreviewRequest } from '../../helpers/icon-preview.js'
+import { handlePublicAppIcon, isPublicAppIconRequest } from '../../helpers/public-app-icons.js'
 
 const scannerPage = '/apple-silicon-app-test'
 const scannerApi = new Set([ '/api/scan', '/api/resolve', '/api/scan-download' ])
@@ -94,6 +95,8 @@ export default {
             const policy = isIconPreviewPage( pathname ) ? 'no-store' : response.headers.get( 'Cache-Control' ) ?? 'no-store'
             return uncached( response, policy )
         }
+
+        if ( isPublicAppIconRequest( pathname ) ) return handlePublicAppIcon( request, url, env )
 
         const scanner = env.SCANNER_V3
         if ( !scanner ) return handle( request, env, context )
