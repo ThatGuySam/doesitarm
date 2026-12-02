@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import crypto from 'node:crypto'
-import { syncBuiltinESMExports } from 'node:module'
+import { registerHooks, syncBuiltinESMExports } from 'node:module'
 import { test } from 'node:test'
 
 import { handleIconPreview, hasIconPreviewAccess, isIconPreviewRequest } from '../helpers/icon-preview.js'
@@ -154,5 +154,45 @@ test( 'maps upstream misses and failures to empty, non-cacheable responses', asy
         assert.equal( response.status, status )
         assert.equal( response.headers.has( 'Cache-Control' ), false )
         assert.equal( await response.text(), '' )
+    }
+} )
+
+test( 'the frontend gates before the scanner fast path and applies the cache and robots headers', async () => {
+    const astroStub = `data:text/javascript,${ encodeURIComponent( `export function handle (request) {
+        return new Response(new URL(request.url).pathname, { headers: {
+            'Cache-Control': 'public, max-age=3600', 'Age': '999', 'CF-Cache-Status': 'HIT'
+        } })
+    }` ) }`
+    const hook = registerHooks( {
+        resolve ( specifier, context, next ) {
+            if ( specifier === '@astrojs/cloudflare/handler' ) return { shortCircuit: true, url: astroStub }
+            return next( specifier, context )
+        }
+    } )
+    const { default: frontend } = await import( '../workers/frontend/index.js' ).finally( () => hook.deregister() )
+    const { env } = setup()
+
+    for ( const [path, requestCookie, status, cache] of [
+        [page, '', 404, 'no-store'],
+        [`${ page }?key=${ encodedKey }`, '', 303, 'no-store'],
+        [page, cookie, 200, 'no-store'],
+        [image, '', 404, 'no-store'],
+        [image, cookie, 200, 'private, max-age=86400'],
+        [`${ page }/img/invalid`, cookie, 404, 'no-store']
+    ] ) {
+        const response = await frontend.fetch( new Request( origin + path, { headers: { Cookie: requestCookie } } ), env, {} )
+        assert.equal( response.status, status, path )
+        assert.equal( response.headers.get( 'Cache-Control' ), cache )
+        assert.equal( response.headers.get( 'Cloudflare-CDN-Cache-Control' ), 'no-store' )
+        assert.equal( response.headers.get( 'X-Robots-Tag' ), 'noindex, nofollow' )
+        assert.equal( response.headers.has( 'Age' ), false )
+        assert.equal( response.headers.has( 'CF-Cache-Status' ), false )
+    }
+
+    for ( const path of ['/', `${ page }-extra`, '/apple-silicon-app-test'] ) {
+        const response = await frontend.fetch( new Request( origin + path ), env, {} )
+        assert.equal( await response.text(), path )
+        assert.equal( response.headers.get( 'Cache-Control' ), 'public, max-age=3600' )
+        assert.equal( response.headers.has( 'X-Robots-Tag' ), false )
     }
 } )
