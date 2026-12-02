@@ -26,10 +26,12 @@ describe( 'astro page sitemap URLs', () => {
         expect( urls ).toContain( '/plugin-scanner' )
     })
 
-    it( 'omits the noindex submission form', async () => {
+    it( 'omits the noindex submission form and private icon preview', async () => {
         const urls = await getUrlsForAstroDefinedPages()
 
         expect( urls ).not.toContain( '/submit' )
+        expect( urls ).not.toContain( '/icon-preview' )
+        expect( urls ).not.toContain( '/icon-preview/' )
     })
 
     it( 'leaves other index routes unchanged', async () => {

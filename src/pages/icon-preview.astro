@@ -1,0 +1,104 @@
+---
+import { env } from 'cloudflare:workers'
+import Layout from '~/src/layouts/default.astro'
+import Search from '~/components/search-stork.vue'
+import {
+    hasIconPreviewAccess,
+    iconPreviewHashPattern,
+    iconPreviewImageBase,
+    iconPreviewPath,
+    isIconPreviewPage
+} from '~/helpers/icon-preview.js'
+import { makeHighlightedPagefindTitle } from '~/helpers/pagefind/browser.js'
+import { appListingPath } from '~/helpers/subscription-interests.js'
+
+export const prerender = false
+
+Astro.response.headers.set( 'Cache-Control', 'no-store' )
+Astro.response.headers.set( 'Cloudflare-CDN-Cache-Control', 'no-store' )
+Astro.response.headers.set( 'Referrer-Policy', 'no-referrer' )
+Astro.response.headers.set( 'X-Robots-Tag', 'noindex, nofollow' )
+
+// Recheck access if Astro resolves the page directly.
+const url = new URL( Astro.request.url )
+if ( !isIconPreviewPage( url.pathname ) || url.searchParams.has( 'key' ) || !hasIconPreviewAccess( Astro.request, env ) ) {
+    return new Response( null, { status: 404, headers: Astro.response.headers } )
+}
+
+const showReview = url.searchParams.get( 'show' ) === 'review'
+const appIcons = Object.create( null )
+let items = []
+let syncTime = null
+let syncStatus = null
+
+try {
+    const [manifestResponse, catalogResponse] = await Promise.all( [
+        env.ICONS.fetch( 'https://icons.internal/manifest.json' ),
+        fetch( 'https://api.doesitarm.com/app-list.json', { signal: AbortSignal.timeout( 5000 ) } )
+    ] )
+    if ( !manifestResponse.ok || !catalogResponse.ok ) throw new Error( 'Icon preview data unavailable' )
+    const [manifest, catalog] = await Promise.all( [manifestResponse.json(), catalogResponse.json()] )
+
+    for ( const { slug, status, sha256 } of manifest.apps ) {
+        if ( ( status === 'approved' || ( showReview && status === 'review' ) ) && typeof sha256 === 'string' && iconPreviewHashPattern.test( sha256 ) ) {
+            appIcons[slug] = { sha256, status }
+        }
+    }
+
+    items = catalog
+        .filter( app => Object.hasOwn( appIcons, app.slug ) && appListingPath.exec( app.endpoint )?.[1] === app.slug )
+        .sort( ( a, b ) => a.name.localeCompare( b.name, 'en' ) )
+        .map( ( { slug, name, endpoint, text, lastUpdated } ) => ( {
+            slug, name: makeHighlightedPagefindTitle( name ), endpoint, text, lastUpdated
+        } ) )
+
+    if ( manifest.lastRun?.at && Number.isFinite( Date.parse( manifest.lastRun.at ) ) ) {
+        syncTime = new Date( manifest.lastRun.at )
+    }
+    syncStatus = manifest.lastRun?.status
+} catch {
+    Astro.response.status = 503
+}
+
+const kindPage = { items, previousPage: '', nextPage: '' }
+const syncTimeLabel = syncTime && new Intl.DateTimeFormat( 'en', {
+    dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC'
+} ).format( syncTime )
+---
+
+<Layout allowOptionalTracking={ false } headOptions={ {
+    title: 'App icon preview',
+    description: 'Preview app icons in the Does It ARM compatibility catalog.',
+    pathname: iconPreviewPath
+} }>
+    <meta slot="head" name="robots" content="noindex, nofollow" />
+
+    <section class="container py-24">
+        <div class="flex flex-col items-center space-y-4">
+            <header class="space-y-2 text-center">
+                <h1 class="title text-3xl md:text-6xl font-hairline leading-tight">App icon preview</h1>
+                { Astro.response.status === 503 ? (
+                    <p>The icon preview is temporarily unavailable.</p>
+                ) : (
+                    <>
+                        <p>{ items.length } { items.length === 1 ? 'app' : 'apps' } with icons</p>
+                        <p class="text-sm">
+                            { syncTime ? (
+                                <>Last sync <time datetime={ syncTime.toISOString() }>{ syncTimeLabel } UTC</time>{ syncStatus && ` (${ syncStatus })` }</>
+                            ) : 'No sync time recorded' }
+                        </p>
+                        <a class="text-sm underline" href={ showReview ? iconPreviewPath : `${ iconPreviewPath }?show=review` }>
+                            { showReview ? 'Show approved icons only' : 'Include icons that need review' }
+                        </a>
+                    </>
+                ) }
+            </header>
+
+            { Astro.response.status !== 503 && (
+                <Search kind-page={ kindPage } app-icons={ appIcons } icon-base={ iconPreviewImageBase } client:load>
+                    <Fragment />
+                </Search>
+            ) }
+        </div>
+    </section>
+</Layout>

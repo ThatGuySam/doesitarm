@@ -9,7 +9,7 @@ import { getSiteUrl } from '~/helpers/url.js'
 import { normalizeAstroPageUrlPath } from '~/helpers/api/sitemap/slashless.js'
 
 const astroPageTemplatePath = './src/pages'
-const unlistedPages = new Set([ '/submit' ])
+const unlistedPages = new Set([ '/submit', '/icon-preview' ])
 
 export async function getUrlsForAstroDefinedPages () {
     const siteUrl = getSiteUrl()
