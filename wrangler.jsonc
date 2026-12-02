@@ -26,7 +26,8 @@
   ],
 
   "services": [
-    { "binding": "SCANNER_V3", "service": "doesitarm-scanner-preview" }
+    { "binding": "SCANNER_V3", "service": "doesitarm-scanner-preview" },
+    { "binding": "ICONS", "service": "doesitarm-icons" }
   ],
 
   "vars": {
