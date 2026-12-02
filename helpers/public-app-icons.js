@@ -4,6 +4,7 @@ const imagePath = /^\/app-icon\/([a-f0-9]{64})\/(32|64|128)\.webp$/
 const manifestCache = new WeakMap()
 const manifestMaxAge = 120
 const iconOrigin = 'https://icons.internal'
+const rateLimitRetryAfter = '60'
 
 async function loadIconMap ( icons ) {
     if ( !icons?.fetch ) return null
@@ -68,24 +69,36 @@ function iconHeaders ( cacheControl = 'no-store' ) {
     }
 }
 
-export async function handlePublicAppIcon ( request, url, { ICONS } ) {
+export async function handlePublicAppIcon ( request, url, { ICONS, APP_ICON_RATE_LIMIT } ) {
     const error = ( status, headers ) => new Response( null, { status, headers: { ...iconHeaders(), ...headers } } )
     if ( !allowedSource( request, url ) ) return error( 403 )
 
     const head = request.method === 'HEAD'
     if ( request.method !== 'GET' && !head ) return error( 405, { Allow: 'GET, HEAD' } )
 
-    if ( url.pathname === appIconMapPath ) {
+    const mapRequest = url.pathname === appIconMapPath
+    const match = imagePath.exec( url.pathname )
+    if ( ( !mapRequest && !match ) || !ICONS?.fetch ) return error( 404 )
+
+    const ip = request.headers.get( 'CF-Connecting-IP' )
+    if ( APP_ICON_RATE_LIMIT && ip ) {
+        try {
+            const { success } = await APP_ICON_RATE_LIMIT.limit( { key: ip } )
+            if ( !success ) return error( 429, { 'Retry-After': rateLimitRetryAfter } )
+        } catch {
+            return error( 503 )
+        }
+    }
+
+    if ( mapRequest ) {
         const map = await loadIconMap( ICONS )
-        if ( !map ) return error( ICONS?.fetch ? 503 : 404 )
+        if ( !map ) return error( 503 )
         return new Response( head ? null : JSON.stringify( map ), { headers: {
             ...iconHeaders( `public, max-age=${ manifestMaxAge }` ),
             'Content-Type': 'application/json'
         } } )
     }
 
-    const match = imagePath.exec( url.pathname )
-    if ( !match || !ICONS?.fetch ) return error( 404 )
     const [, hash, size] = match
     try {
         const upstream = await ICONS.fetch( `${ iconOrigin }/approved-icon/${ hash }/${ size }.webp`, { method: request.method } )

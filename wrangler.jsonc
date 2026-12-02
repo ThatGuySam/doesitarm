@@ -30,6 +30,10 @@
     { "binding": "ICONS", "service": "doesitarm-icons" }
   ],
 
+  "ratelimits": [
+    { "name": "APP_ICON_RATE_LIMIT", "namespace_id": "65001", "simple": { "limit": 240, "period": 60 } }
+  ],
+
   "vars": {
     "PUBLIC_API_DOMAIN": "https://api.doesitarm.com",
     "PUBLIC_URL": "https://doesitarm.com",

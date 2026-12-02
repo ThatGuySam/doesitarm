@@ -75,6 +75,25 @@ test( 'declines unsupported methods, malformed paths, missing objects, and bad u
     assert.equal( ( await route( imagePath, { ICONS: { fetch () { throw Error( 'offline' ) } } } ) ).status, 502 )
 } )
 
+test( 'limits public icon and map requests by Cloudflare client IP before fetching icons', async () => {
+    const keys = []
+    const ip = '192.0.2.12'
+    const env = {
+        ICONS: { fetch () { assert.fail( 'a throttled request reached the icons service' ) } },
+        APP_ICON_RATE_LIMIT: { async limit ( { key } ) {
+            keys.push( key )
+            return { success: false }
+        } }
+    }
+    for ( const path of [imagePath, mapPath] ) {
+        const response = await route( path, env, { headers: { 'CF-Connecting-IP': ip } } )
+        assert.equal( response.status, 429 )
+        assert.equal( response.headers.get( 'Retry-After' ), '60' )
+        assert.equal( response.headers.get( 'Cache-Control' ), 'no-store' )
+    }
+    assert.deepEqual( keys, [ip, ip] )
+} )
+
 test( 'serves a compact map from the approved manifest and subsets it for server-rendered lists', async () => {
     const calls = []
     const env = { ICONS: { fetch ( url ) {

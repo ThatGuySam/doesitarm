@@ -8,6 +8,20 @@ matches. `GET /icon/<sha256>/<32|64|128>.webp` streams the immutable R2 variant
 with private caching. Both Workers hostname types are disabled and the Worker
 has no routes.
 
+The public catalog uses two additional service-binding routes. `GET /approved-manifest.json`
+returns `{ apps: [{ slug, sha256 }] }` for approved, unblocked matches. `GET` and
+`HEAD /approved-icon/<sha256>/<32|64|128>.webp` serve only stored variants
+referenced by those matches. A review-only, excluded, removed, or blocklisted
+hash returns `404`. The Worker builds both results from the same approval
+snapshot and refreshes it after two minutes. The existing manifest and image
+routes still support the gated preview, including review records.
+
+The public routes enforce `src/blocklist.json` as soon as the updated Worker
+runs, even if the last successful sync predates the block. Use `slugs` to remove
+an app's association with artwork, and `imageSha256` to block artwork for every
+app that shares the hash. The next successful sync applies the same blocklist
+to the stored manifest.
+
 ## Trusted source
 
 CaskFlow supplies icons extracted from SHA-256-checked Homebrew cask installers.
