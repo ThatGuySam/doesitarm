@@ -1,0 +1,27 @@
+{
+  // Scheduled sync and private service-binding endpoint for Does It ARM app icons.
+  // No public routes and workers.dev disabled; reachable only through service bindings.
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "doesitarm-icons",
+  "main": "src/worker.js",
+  "account_id": "8d4ef8fe891f53e5658d3fdd5a4c7630",
+  "compatibility_date": "2026-07-25",
+  "workers_dev": false,
+  "preview_urls": false,
+  "triggers": {
+    "crons": ["41 22 * * *"]
+  },
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "doesitarm-icons"
+    }
+  ],
+  "images": {
+    "binding": "IMAGES"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": { "invocation_logs": false }
+  }
+}
