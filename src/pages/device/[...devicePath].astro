@@ -3,6 +3,9 @@
 // https://docs.astro.build/core-concepts/astro-components/
 
 
+import { env } from 'cloudflare:workers'
+import { appIconBase } from '~/helpers/app-icon-paths.js'
+import { appIconsForListings } from '~/helpers/public-app-icons.js'
 import { getPathPartsFromAstroRequest } from '~/helpers/url.js'
 import {
     catchRedirectResponse,
@@ -49,6 +52,8 @@ if ( String( subSlug ) !== '1' ) {
 const buyerProfile = device.buyerProfile
 const buyerIntentMethodology = deviceCatalog.buyerIntentMethodology
 const appPage = await getCuratedDeviceAppPage( device )
+const initialLimit = 12
+const appIcons = await appIconsForListings( env.ICONS, appPage.items.slice( 0, initialLimit ) )
 
 ---
 <Layout
@@ -239,7 +244,9 @@ const appPage = await getCuratedDeviceAppPage( device )
                 <Search
                     kind-page={ appPage }
                     base-filters={ [ 'type_app' ] }
-                    initial-limit={ 12 }
+                    initial-limit={ initialLimit }
+                    app-icons={ appIcons }
+                    icon-base={ appIconBase }
                     client:load
                 >
                     <CarbonInline

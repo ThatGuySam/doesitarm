@@ -1,13 +1,17 @@
 ---
 import Card from './card.astro'
 import CompatibilityToday from './compatibility-today.astro'
+import { videoCompatibility } from '~/helpers/video-compatibility.js'
+import { appIconsForListings } from '~/helpers/public-app-icons.js'
 
 const {
   videos,
   cardWidth = '325',
   showCompatibility = false,
+  icons,
   classes = ''
 } = Astro.props
+const appIcons = showCompatibility ? await appIconsForListings( icons, videos.flatMap( videoCompatibility ) ) : {}
 
 // Math.random should be unique because of its seeding algorithm.
 // Convert it to base 36 (numbers + letters), and grab the first 9 characters
@@ -34,7 +38,7 @@ const rowSelector = `#${ rowId }`
                 video={ video }
                 cardWidth={ cardWidth }
             >
-                { showCompatibility && <CompatibilityToday video={video} compact /> }
+                { showCompatibility && <CompatibilityToday video={video} appIcons={appIcons} compact /> }
             </Card>
         )) }
     </div>

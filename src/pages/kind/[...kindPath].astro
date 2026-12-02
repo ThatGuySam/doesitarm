@@ -3,7 +3,10 @@
 // https://docs.astro.build/core-concepts/astro-components/
 
 
+import { env } from 'cloudflare:workers'
 import { getListing } from '~/helpers/api/client.js'
+import { appIconBase } from '~/helpers/app-icon-paths.js'
+import { appIconsForListings } from '~/helpers/public-app-icons.js'
 import { publicRuntimeConfig } from '~/helpers/public-runtime-config.mjs'
 import { getPathPartsFromAstroRequest } from '~/helpers/url.js'
 import {
@@ -62,6 +65,8 @@ const kindPage = {
         bundles: undefined,
     }) )
 }
+const iconBase = kindName === 'game' || kindName === 'formula' ? '' : appIconBase
+const appIcons = iconBase ? await appIconsForListings( env.ICONS, kindPage.items ) : {}
 
 let pageLabel = 'Mac Apps'
 const baseFilters = []
@@ -128,6 +133,8 @@ const adName = (() => {
                 kind-page={ kindPage }
                 submission-kind={ kindName === 'game' ? 'game' : 'app' }
                 base-filters={ baseFilters }
+                app-icons={ appIcons }
+                icon-base={ iconBase }
 
                 client:load
             >

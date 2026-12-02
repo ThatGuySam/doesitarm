@@ -5,6 +5,7 @@ import VideoRow from '~/src/components/video/row.astro'
 
 const {
   listing,
+  icons,
   showCompatibility = false
 } = Astro.props
 
@@ -19,6 +20,7 @@ const details = ensureListingDetails(listing)
 
         <VideoRow
             videos={details.relatedVideos}
+            icons={icons}
             showCompatibility={showCompatibility}
         />
     </div>

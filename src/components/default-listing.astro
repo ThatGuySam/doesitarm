@@ -7,6 +7,7 @@ import {
 } from '~/helpers/listing-page.js'
 
 import ListingMeta from '~/src/components/listing-parts/listing-meta.astro'
+import AppIcon from '~/src/components/app-icon.astro'
 import ThomasCredit from '~/components/thomas-credit.vue'
 import RelatedLinks from '~/src/components/listing-parts/related-links.astro'
 import RelatedVersions from './listing-parts/related-versions.astro'
@@ -29,7 +30,8 @@ import AllUpdatesSubscribe from '~/components/all-updates-subscribe.vue'
 
 
 const {
-  listing
+  listing,
+  appIconHash
 } = Astro.props
 
 const details = new ListingDetails( listing )
@@ -68,10 +70,13 @@ const adName = (() => {
 
         <div class="flex w-full max-w-[40rem] flex-col gap-5">
             <header class="listing-answer flex flex-col items-center gap-3">
-                <h1
-                    class="title text-sm md:text-lg font-medium text-gray-400"
-                    set:html={ details.mainHeading }
-                />
+                <div class={ appIconHash ? 'flex max-w-full items-center gap-3' : 'contents' }>
+                    <AppIcon hash={ appIconHash } size={ 64 } />
+                    <h1
+                        class="title text-sm md:text-lg font-medium text-gray-400"
+                        set:html={ details.mainHeading }
+                    />
+                </div>
 
                 <h2 class="subtitle status-headline" data-testid="status-headline">
                     { details.subtitle }

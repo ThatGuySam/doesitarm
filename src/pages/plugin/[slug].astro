@@ -2,6 +2,7 @@
 import '~/assets/css/audio-plugins.css'
 import '~/assets/css/status-headline.css'
 
+import { env } from 'cloudflare:workers'
 import Layout from '~/src/layouts/default.astro'
 import BuildTable from '~/src/components/plugins/build-table.astro'
 import ProductHosts from '~/src/components/plugins/product-hosts.astro'
@@ -112,7 +113,7 @@ reportUrl.searchParams.set('body', 'Plug-in version and format:\nPublisher or ev
             ) }
         </section>
 
-        <ProductHosts product={ plugin } />
+        <ProductHosts product={ plugin } icons={ env.ICONS } />
 
         <div class="mx-auto w-full max-w-[40rem] text-center">
             <ServiceCard type="audio" appName={ plugin.name } appSlug={ plugin.slug } />

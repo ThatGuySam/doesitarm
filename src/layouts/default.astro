@@ -1,5 +1,6 @@
 ---
 import '~/assets/css/tailwind.css'
+import '~/assets/css/app-icons.css'
 // Carbon CSS
 // TODO: Remove this for better performance
 import '~/assets/css/carbon.css'
@@ -86,4 +87,9 @@ const currentYear = String( new Date().getFullYear() )
     </body>
 </html>
 
+<script>
+    import { observeAppIcons } from '~/helpers/app-icon-image.js'
+
+    observeAppIcons( document )
+</script>
 

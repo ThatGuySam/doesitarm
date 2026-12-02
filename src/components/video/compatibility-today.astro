@@ -1,7 +1,9 @@
 ---
 import { videoCompatibility } from '~/helpers/video-compatibility.js'
+import { appIconSlug } from '~/helpers/app-icon-paths.js'
+import AppIcon from '~/src/components/app-icon.astro'
 
-const { video, compact = false } = Astro.props
+const { video, compact = false, appIcons = {} } = Astro.props
 const apps = videoCompatibility( video )
 const Panel = compact ? 'div' : 'section'
 ---
@@ -13,9 +15,13 @@ const Panel = compact ? 'div' : 'section'
     >
         { !compact && <h2 class="font-bold text-xl">What’s true today</h2> }
         <ul class="mt-2">
-            { apps.map( app => (
-                <li class="border-t border-white/10 py-2">
-                    <a class="font-bold underline" href={app.endpoint}>{ app.name }</a>
+            { apps.map( app => {
+                const hash = appIcons[appIconSlug( app.endpoint )]
+                return <li class="border-t border-white/10 py-2">
+                    <a class:list={ ['font-bold underline', hash && 'inline-flex items-center gap-2'] } href={app.endpoint}>
+                        <AppIcon hash={ hash } size={ 24 } />
+                        <span>{ app.name }</span>
+                    </a>
                     <div class="mt-1">{ app.statusLabel }</div>
                     { app.date && (
                         <div class="mt-1 text-gray-300">
@@ -23,7 +29,7 @@ const Panel = compact ? 'div' : 'section'
                         </div>
                     ) }
                 </li>
-            )) }
+            } ) }
         </ul>
     </Panel>
 ) }

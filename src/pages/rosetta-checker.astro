@@ -1,4 +1,7 @@
 ---
+import { env } from 'cloudflare:workers'
+import { appIconSlug } from '~/helpers/app-icon-paths.js'
+import { appIconsForListings } from '~/helpers/public-app-icons.js'
 import {
     findRosettaApps,
     getRosettaSearchQuery,
@@ -9,6 +12,7 @@ import {
 import { rosettaPage404 } from '~/helpers/rosetta-launch.js'
 import { appListingPath } from '~/helpers/subscription-interests.js'
 import InterestSubscribe from '~/src/components/interest-subscribe.astro'
+import AppIcon from '~/src/components/app-icon.astro'
 import Layout from '~/src/layouts/default.astro'
 
 export const prerender = false
@@ -32,6 +36,7 @@ if ( query ) {
         Astro.response.status = 503
     }
 }
+const appIcons = await appIconsForListings( env.ICONS, results?.apps ?? [] )
 ---
 <Layout
     headOptions={ {
@@ -73,16 +78,20 @@ if ( query ) {
                 ) }
                 <p>Reports may cover specific versions or features. Native apps can still rely on Intel-only plug-ins.</p>
                 <ul role="list" class="space-y-6">
-                    { results.apps.map( app => (
-                        <li class="space-y-2 border-t border-gray-600 pt-4">
-                            <h3 class="text-lg font-semibold"><a href={ app.endpoint } class="break-words underline">{ app.name }</a></h3>
+                    { results.apps.map( app => {
+                        const hash = appIcons[appIconSlug( app.endpoint )]
+                        return <li class="space-y-2 border-t border-gray-600 pt-4">
+                            <h3 class="text-lg font-semibold"><a href={ app.endpoint } class:list={ ['break-words underline', hash && 'inline-flex items-center gap-2'] }>
+                                <AppIcon hash={ hash } size={ 24 } />
+                                <span class="min-w-0">{ app.name }</span>
+                            </a></h3>
                             <p class="font-semibold">{ rosettaStatus( app.status ) }</p>
                             { app.text && <p>{ app.text }</p> }
                             { results.count === 1 && (
                                 <InterestSubscribe kind="app-status" interestKey={ appListingPath.exec( app.endpoint )?.[1] } />
                             ) }
                         </li>
-                    ) ) }
+                    } ) }
                 </ul>
             </section>
         ) }

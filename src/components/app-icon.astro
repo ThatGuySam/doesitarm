@@ -1,0 +1,23 @@
+---
+import { appIconBase } from '~/helpers/app-icon-paths.js'
+
+interface Props {
+    hash?: string
+    size?: 24 | 32 | 64
+}
+
+const { hash, size = 32 } = Astro.props
+const sourceSize = size === 24 ? 32 : size
+const base = `${ appIconBase }/${ hash }`
+---
+{ hash && <img
+    class="app-icon-image"
+    data-app-icon
+    src={ `${ base }/${ sourceSize }.webp` }
+    srcset={ `${ base }/${ sourceSize * 2 }.webp 2x` }
+    width={ size }
+    height={ size }
+    loading="lazy"
+    decoding="async"
+    alt=""
+/> }
