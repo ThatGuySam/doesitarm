@@ -144,12 +144,12 @@
                     >
 
 
-                        <div v-if="usesPublicIcons && listing.publicIcon" class="flex items-center gap-3">
+                        <div v-if="usesPublicIcons && listing.displayIcon" class="flex items-center gap-3">
                             <div class="relative h-12 w-12 shrink-0 md:absolute md:left-0" aria-hidden="true">
                                 <img
-                                    :key="listing.publicIcon"
-                                    :src="`${ iconBase }/${ listing.publicIcon }/64.webp`"
-                                    :srcset="`${ iconBase }/${ listing.publicIcon }/128.webp 2x`"
+                                    :key="listing.displayIcon.sha256"
+                                    :src="`${ iconBase }/${ listing.displayIcon.sha256 }/64.webp`"
+                                    :srcset="`${ iconBase }/${ listing.displayIcon.sha256 }/128.webp 2x`"
                                     class="app-icon-image absolute inset-0 h-12 w-12"
                                     data-app-icon
                                     width="48"
@@ -164,10 +164,10 @@
                             </div>
                             <h3 class="min-w-0 break-words" v-html="listing.name" />
                         </div>
-                        <div v-else-if="iconBase && listing.previewIcon" class="flex items-center gap-3">
+                        <div v-else-if="iconBase && listing.displayIcon" class="flex items-center gap-3">
                             <img
-                                :src="`${ iconBase }/${ listing.previewIcon.sha256 }/64.webp`"
-                                :srcset="`${ iconBase }/${ listing.previewIcon.sha256 }/128.webp 2x`"
+                                :src="`${ iconBase }/${ listing.displayIcon.sha256 }/64.webp`"
+                                :srcset="`${ iconBase }/${ listing.displayIcon.sha256 }/128.webp 2x`"
                                 class="h-12 w-12 shrink-0 object-contain md:absolute md:left-0"
                                 width="48"
                                 height="48"
@@ -177,7 +177,7 @@
                             <div class="min-w-0 break-words">
                                 <h3 v-html="listing.name" />
                                 <span
-                                    v-if="listing.previewIcon.status === 'review'"
+                                    v-if="listing.displayIcon.status === 'review'"
                                     class="text-xs text-amber-300"
                                 >Needs review</span>
                             </div>
@@ -462,7 +462,7 @@ export default {
 
             const listings = this.iconBase ? this.listings.map( listing => ( {
                 ...listing,
-                ...this.iconForListing( listing )
+                displayIcon: this.iconForListing( listing )
             } ) ) : [ ...this.listings ]
 
             const size = 25
@@ -543,12 +543,12 @@ export default {
             const slug = appIconSlug( listing.endpoint )
             if ( !slug ) return
             if ( !this.usesPublicIcons ) {
-                if ( Object.hasOwn( this.appIcons, slug ) ) return { previewIcon: this.appIcons[slug] }
+                if ( Object.hasOwn( this.appIcons, slug ) ) return this.appIcons[slug]
                 return
             }
 
             const hash = ( this.showingInitialList ? this.appIcons : this.searchIcons )?.[slug] ?? this.appIcons[slug]
-            if ( typeof hash === 'string' && appIconHashPattern.test( hash ) ) return { publicIcon: hash }
+            if ( typeof hash === 'string' && appIconHashPattern.test( hash ) ) return { sha256: hash }
         },
         makeSearchClient () {
             if ( this.activeSearchProvider === 'stork' ) {
