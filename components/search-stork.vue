@@ -143,13 +143,30 @@
                     >
 
 
-                        <div class="absolute hidden left-0 h-12 w-12 rounded-full md:flex items-center justify-center bg-darker">
-                            {{ getIconForListing( listing ) }}
+                        <div v-if="iconBase && listing.previewIcon" class="flex items-center gap-3">
+                            <img
+                                :src="`${ iconBase }/${ listing.previewIcon.sha256 }/64.webp`"
+                                :srcset="`${ iconBase }/${ listing.previewIcon.sha256 }/128.webp 2x`"
+                                class="h-12 w-12 shrink-0 object-contain md:absolute md:left-0"
+                                width="48"
+                                height="48"
+                                loading="lazy"
+                                alt=""
+                            >
+                            <div class="min-w-0 break-words">
+                                <h3 v-html="listing.name" />
+                                <span
+                                    v-if="listing.previewIcon.status === 'review'"
+                                    class="text-xs text-amber-300"
+                                >Needs review</span>
+                            </div>
                         </div>
-
-                        <h3
-                            v-html="listing.name"
-                        />
+                        <template v-else>
+                            <div class="absolute hidden left-0 h-12 w-12 rounded-full md:flex items-center justify-center bg-darker">
+                                {{ getIconForListing( listing ) }}
+                            </div>
+                            <h3 v-html="listing.name" />
+                        </template>
 
                         <div class="text-sm leading-5 font-bold">
                             {{ listing.text }}
@@ -300,6 +317,7 @@ import {
 import {
     SearchFilters
 } from '~/helpers/search/filters.js'
+import { appListingPath } from '~/helpers/subscription-interests.js'
 import {
     StorkClient,
     makeHighlightedMarkup,
@@ -351,6 +369,14 @@ export default {
             type: Object,
             default: () => null
         },
+        appIcons: {
+            type: Object,
+            default: () => ({})
+        },
+        iconBase: {
+            type: String,
+            default: ''
+        },
     },
     data: function () {
         return {
@@ -401,9 +427,10 @@ export default {
         // Chunk results to avoid having a parent node with more than 60 child nodes.
         chunkedListings () {
 
-            const listings = [
-                ...this.listings
-            ]
+            const listings = this.iconBase ? this.listings.map( listing => ( {
+                ...listing,
+                previewIcon: this.previewIconForListing( listing )
+            } ) ) : [ ...this.listings ]
 
             const size = 25
             const chunks = []
@@ -479,6 +506,10 @@ export default {
     methods: {
         getIconForListing,
 
+        previewIconForListing ( listing ) {
+            const slug = appListingPath.exec( listing.endpoint.replace( /\/$/, '' ) )?.[1]
+            if ( slug && Object.hasOwn( this.appIcons, slug ) ) return this.appIcons[slug]
+        },
         makeSearchClient () {
             if ( this.activeSearchProvider === 'stork' ) {
                 return new StorkClient()
