@@ -80,8 +80,8 @@ it.each( [
     expect( unmatched.querySelector( 'img' ) ).toBeNull()
     expect( unmatched.querySelector( '.rounded-full.hidden' ) ).toBeTruthy()
     expect( game.querySelector( 'img' ) ).toBeNull()
-    const hydratedProps = root.querySelector( 'astro-island[client=load][props*="appIcons"]' ).getAttribute( 'props' )
-    expect( JSON.parse( hydratedProps ).appIcons ).toEqual( [0, { sample: [0, hash] }] )
+    const island = root.querySelector( 'astro-island[client=load][props*="app-icons"]' )
+    expect( JSON.parse( island.getAttribute( 'props' ) )['app-icons'] ).toEqual( [0, { sample: [0, hash] }] )
 } )
 
 it( 'renders a 64 pixel app heading icon and leaves an app without an icon unchanged', async () => {
