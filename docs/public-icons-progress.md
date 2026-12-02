@@ -4,6 +4,6 @@
 - Added guarded public image and search-map routes with unit coverage. Server rendering can select the hashes for the current list using the same cached manifest.
 - Added icons and an emoji fallback to the home, kind/category, and device lists and their search results. The app heading reserves a 64 px icon slot when an approved image exists.
 - Added icons to the Rosetta catalog and checker, video and benchmark app lists, and Mac host lists on plug-in detail pages. Added DOM fixtures for loading, cached images, broken images and reduced motion.
-- Added the ownership and takedown notice and rate limiting. Public and private route tests and sitemap tests passed. Corrected the Astro fixtures after the first full run. The Astro and Worker reruns are queued.
-- Next, check the queued test results and record the final verification before handoff.
-- Keep commits local in the detached worktree. The parent owns live verification and deployment.
+- Added the ownership and takedown notice and rate limiting. The operations and verification steps are in [App icons on Does It ARM](icon-preview.md) and the [icons Worker README](../workers/icons/README.md).
+- Local verification through `mq2` passed. The icons Worker suite passed 57 tests, Astro passed 44, the public and gated route regressions passed 15, and the sitemap suite passed 5.
+- All commits are local to the detached worktree. The next step is the parent's isolated browser verification, including animation and ad placement, followed by deployment of the icons Worker before the frontend.

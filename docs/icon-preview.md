@@ -2,7 +2,7 @@
 
 ## Public catalog
 
-The home, kind, category and device app lists show approved icons for their listed apps. Search loads `/app-icons.json` the first time a visitor runs a catalog query. The compact map contains only approved app slugs and hashes. App detail headings show a 64 px icon with a 128 px source for high-density displays. The Rosetta pages, video and benchmark app lists, and Mac host links on plug-in detail pages also show approved icons.
+The home, kind, category and device app lists show approved icons for their listed apps. Search loads `/app-icons.json` the first time a visitor runs a catalog query. The compact map contains only approved app slugs and hashes. App detail headings show a 64 px icon with a 128 px source for high-density displays. Video and benchmark app lists and Mac host links on plug-in detail pages also show approved icons. The Rosetta pages show icons when their launch flag is enabled.
 
 The frontend reads an approved manifest through the private `ICONS` service binding. Both Workers refresh their in-memory manifest data after two minutes. HTML uses only the icon hashes for the rendered listings, and a missing or unavailable binding leaves the page usable. The searchable list's emoji stays in the same slot when an icon is unavailable or cannot load. Images are lazy loaded. The 200 ms opacity transition respects reduced motion, and an image already complete when discovered is shown immediately.
 
