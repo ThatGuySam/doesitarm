@@ -27,12 +27,12 @@ export function parseCatalog(value) {
   const label = 'Does It ARM app list'
   validate(arrayOf(value, (app) =>
     object(app) && nonempty(app.slug) && nonempty(app.name) &&
-    arrayOf(app.bundleIds, (id) => id === null || typeof id === 'string') &&
+    (app.bundleIds === undefined || arrayOf(app.bundleIds, (id) => id === null || typeof id === 'string')) &&
     (app.aliases == null || arrayOf(app.aliases, (alias) => typeof alias === 'string')),
   ), label)
   validate(unique(value.map((app) => app.slug)), label, 'duplicate slug')
   return value.map(({ slug, name, aliases, bundleIds }) => ({
-    slug, name, aliases: aliases ?? [], bundleIds,
+    slug, name, aliases: aliases ?? [], bundleIds: bundleIds ?? [],
   }))
 }
 

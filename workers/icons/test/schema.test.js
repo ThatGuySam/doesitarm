@@ -18,6 +18,12 @@ describe("downloaded JSON boundaries", () => {
     ])
   })
 
+  it("accepts an API listing without bundle IDs and rejects a malformed bundle ID field", () => {
+    const app = { slug: "game-ios", name: "Game", platform: "ios" }
+    expect(parseCatalog([app])[0].bundleIds).toEqual([])
+    expect(() => parseCatalog([{ ...app, bundleIds: "com.example.game" }])).toThrow()
+  })
+
   it("rejects duplicate catalog slugs", () => {
     const apps = [
       { slug: "same", name: "One", bundleIds: [] },
