@@ -1,6 +1,6 @@
 ---
 import { videoCompatibility } from '~/helpers/video-compatibility.js'
-import { appIconSlug } from '~/helpers/app-icon-paths.js'
+import { appIconHash } from '~/helpers/app-icon-paths.js'
 import AppIcon from '~/src/components/app-icon.astro'
 
 const { video, compact = false, appIcons = {} } = Astro.props
@@ -16,7 +16,7 @@ const Panel = compact ? 'div' : 'section'
         { !compact && <h2 class="font-bold text-xl">What’s true today</h2> }
         <ul class="mt-2">
             { apps.map( app => {
-                const hash = appIcons[appIconSlug( app.endpoint )]
+                const hash = appIconHash( appIcons, app.endpoint )
                 return <li class="border-t border-white/10 py-2">
                     <a class:list={ ['font-bold underline', hash && 'inline-flex items-center gap-2'] } href={app.endpoint}>
                         <AppIcon hash={ hash } size={ 24 } />

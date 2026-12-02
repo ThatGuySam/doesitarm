@@ -10,13 +10,13 @@ import Device from '../../src/pages/device/[...devicePath].astro'
 
 const { env, app, kindPage, devicePage } = vi.hoisted( () => {
     const listing = ( slug, name, path = 'app' ) => ({
-        slug, name, endpoint: `/${ path }/${ slug }`, text: 'Native Apple Silicon support', status: 'native',
+        slug, name, endpoint: `/${ path }/${ slug }`, text: '✅ Yes, Native Apple Silicon Support', status: 'native',
         category: { slug: 'productivity-tools' }, relatedLinks: [], relatedVideos: []
     })
     const app = listing( 'sample', 'Sample' )
     const kindPage = {
         items: [app, listing( 'unmatched', 'Unmatched' ), listing( 'sample', 'Sample game', 'game' )],
-        nextPage: '', previousPage: '', summary: { sampleNamesShort: 'Sample' }
+        nextPage: '', previousPage: '', summary: { total: 3, sampleNamesShort: 'Sample' }
     }
     const devicePage = {
         ...kindPage,
@@ -64,7 +64,7 @@ it.each( [
     ['home', Home, '/'],
     ['app kind', Kind, '/kind/app/'],
     ['category', Kind, '/kind/productivity-tools/'],
-    ['device', Device, '/device/macbook-neo/']
+    ['device', Device, '/device/2026-macbook-neo-a18-pro']
 ] )( 'renders approved icons and keeps the emoji fallback in the %s list', async ( _name, component, path ) => {
     supplyIcons()
     const root = await render( component, path )

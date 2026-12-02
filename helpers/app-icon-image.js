@@ -1,6 +1,10 @@
 const iconSelector = 'img[data-app-icon]'
 
 export function observeAppIcons ( root ) {
+    const images = root.querySelectorAll( iconSelector )
+    const searches = root.querySelectorAll( '[data-app-icon-search]' )
+    if ( !images.length && !searches.length ) return
+
     function markLoaded ( event ) {
         const image = event.target
         if ( image.matches?.( iconSelector ) && image.naturalWidth > 0 && !image.hasAttribute( 'data-icon-ready' ) ) {
@@ -21,8 +25,9 @@ export function observeAppIcons ( root ) {
 
     root.addEventListener( 'load', markLoaded, true )
     root.addEventListener( 'error', restoreFallback, true )
-    root.querySelectorAll( iconSelector ).forEach( checkCached )
+    images.forEach( checkCached )
 
+    if ( !searches.length ) return
     const observer = new MutationObserver( records => {
         for ( const { addedNodes } of records ) {
             for ( const node of addedNodes ) {
@@ -31,7 +36,7 @@ export function observeAppIcons ( root ) {
             }
         }
     } )
-    root.querySelectorAll( '[data-app-icon-search]' ).forEach( container => {
+    searches.forEach( container => {
         observer.observe( container, { childList: true, subtree: true } )
     } )
 }

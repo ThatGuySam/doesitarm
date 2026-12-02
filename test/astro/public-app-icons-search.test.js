@@ -14,7 +14,7 @@ it( 'fetches the map once when searching and uses it for apps outside the initia
     vi.stubGlobal( 'fetch', fetch )
     const resultRows = [
         { endpoint: '/app/firefox/', slug: 'firefox', name: 'Firefox' },
-        { endpoint: '/game/firefox/', slug: 'firefox', name: 'Firefox game' }
+        { endpoint: '/game/firefox/', slug: 'firefox-game', name: 'Firefox game' }
     ]
     const runQuery = vi.fn( async () => resultRows )
     const SearchWithResults = { ...Search, methods: { ...Search.methods, runPagefindQuery: runQuery, runStorkQuery: runQuery } }
@@ -34,9 +34,11 @@ it( 'fetches the map once when searching and uses it for apps outside the initia
         for ( const [index, query] of ['firefox', 'fire'].entries() ) {
             input.value = query
             input.dispatchEvent( new Event( 'input' ) )
+            input.dispatchEvent( new KeyboardEvent( 'keyup' ) )
             await vi.waitFor( () => {
                 expect( runQuery ).toHaveBeenCalledTimes( index + 1 )
-                const [appRow, gameRow] = root.querySelectorAll( '[data-app-slug=firefox]' )
+                const appRow = root.querySelector( '[data-app-slug=firefox]' )
+                const gameRow = root.querySelector( '[data-app-slug=firefox-game]' )
                 expect( appRow.querySelector( 'img' ).getAttribute( 'src' ) ).toBe( `/app-icon/${ hash }/64.webp` )
                 expect( appRow.querySelector( '.app-icon-fallback' ) ).toBeTruthy()
                 expect( gameRow.querySelector( 'img' ) ).toBeNull()

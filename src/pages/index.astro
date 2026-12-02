@@ -31,8 +31,10 @@ export const prerender = false
 applyResponseDefaults( Astro )
 
 const homePageKindPage = await DoesItAPI.kind.app(1).get()
-const allAppsSummary = await DoesItAPI('all-apps-summary').get()
-const appIcons = await appIconsForListings( env.ICONS, homePageKindPage.items )
+const [allAppsSummary, appIcons] = await Promise.all( [
+    DoesItAPI('all-apps-summary').get(),
+    appIconsForListings( env.ICONS, homePageKindPage.items )
+] )
 
 // console.log( allAppsSummary )
 ---

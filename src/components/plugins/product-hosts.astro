@@ -1,7 +1,7 @@
 ---
 import { formats, products, productFormats } from '~/helpers/plugins/catalog.mjs'
 import { hostCapabilitiesForFormat, verifiedHostsForProduct } from '~/helpers/plugins/host-compatibility.mjs'
-import { appIconSlug } from '~/helpers/app-icon-paths.js'
+import { appIconHash } from '~/helpers/app-icon-paths.js'
 import { appIconsForListings } from '~/helpers/public-app-icons.js'
 import AppIcon from '~/src/components/app-icon.astro'
 import VerifiedConfiguration from './verified-configuration.astro'
@@ -23,7 +23,7 @@ const appIcons = await appIconsForListings( icons, [...matches.map( match => mat
         <h2 id="verified-hosts" class="text-xl font-semibold text-white">Verified hosts</h2>
         <ul class="space-y-3">
             { matches.map(match => {
-                const hash = appIcons[appIconSlug( match.rule.endpoint )]
+                const hash = appIconHash( appIcons, match.rule.endpoint )
                 return <li>
                     <a class:list={ ['plugin-link font-semibold', hash && 'inline-flex items-center gap-2'] } href={ match.rule.endpoint }>
                         <AppIcon hash={ hash } size={ 24 } />
@@ -51,7 +51,7 @@ const appIcons = await appIconsForListings( icons, [...matches.map( match => mat
                     </summary>
                     <ul class="mt-3 divide-y divide-white/10 text-sm">
                         { rules.map(rule => {
-                            const hash = appIcons[appIconSlug( rule.endpoint )]
+                            const hash = appIconHash( appIcons, rule.endpoint )
                             return <li class="space-y-1 py-3">
                                 <p><a class:list={ ['plugin-link font-semibold', hash && 'inline-flex items-center gap-2'] } href={ rule.endpoint }>
                                     <AppIcon hash={ hash } size={ 24 } />

@@ -4,7 +4,7 @@
 
 import { env } from 'cloudflare:workers'
 import { getListing } from '~/helpers/api/client.js'
-import { appIconSlug } from '~/helpers/app-icon-paths.js'
+import { appIconHash } from '~/helpers/app-icon-paths.js'
 import { appIconsForListings } from '~/helpers/public-app-icons.js'
 import {
     catchRedirectResponse,
@@ -60,8 +60,7 @@ const appKey = rosettaLaunchEnabled && appListing.platform !== 'ios' && subSlug 
     : undefined
 
 const listingDetails = new ListingDetails( appListing )
-const iconSlug = appIconSlug( appListing.endpoint )
-const appIcons = !isBenchmarkPage && iconSlug ? await appIconsForListings( env.ICONS, [appListing] ) : {}
+const appIcons = isBenchmarkPage ? {} : await appIconsForListings( env.ICONS, [appListing] )
 
 const headOptions = listingDetails.headOptions
 
@@ -93,7 +92,7 @@ if ( isBenchmarkPage ) {
             icons={ env.ICONS }
         />
     ) : (
-        <Listing listing={ appListing } appIconHash={ appIcons[iconSlug] }>
+        <Listing listing={ appListing } appIconHash={ appIconHash( appIcons, appListing.endpoint ) }>
             { subSlug === null && <HostFormats endpoint={ appListing.endpoint } /> }
             { subSlug === null && <HostPlugins endpoint={ appListing.endpoint } /> }
             { appKey && <InterestSubscribe kind="app-status" interestKey={ appKey } /> }

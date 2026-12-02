@@ -27,14 +27,9 @@ async function getApproved(bucket) {
   const cached = approvedCache.get(bucket)
   if (cached?.expires > Date.now()) return cached.result
 
-  const entry = { expires: Date.now() + approvedTtl, result: loadApproved(bucket) }
-  approvedCache.set(bucket, entry)
-  try {
-    return await entry.result
-  } catch (error) {
-    if (approvedCache.get(bucket) === entry) approvedCache.delete(bucket)
-    throw error
-  }
+  const result = await loadApproved(bucket)
+  approvedCache.set(bucket, { expires: Date.now() + approvedTtl, result })
+  return result
 }
 
 export async function serve(request, { BUCKET }) {

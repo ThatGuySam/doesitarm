@@ -73,7 +73,7 @@ const adName = (() => {
                 <div class={ appIconHash ? 'flex max-w-full items-center gap-3' : 'contents' }>
                     <AppIcon hash={ appIconHash } size={ 64 } />
                     <h1
-                        class="title text-sm md:text-lg font-medium text-gray-400"
+                        class:list={ ['title text-sm md:text-lg font-medium text-gray-400', appIconHash && 'min-w-0 break-words'] }
                         set:html={ details.mainHeading }
                     />
                 </div>

@@ -84,12 +84,11 @@ const currentYear = String( new Date().getFullYear() )
 
         </div>
 
+        <script>
+            import { observeAppIcons } from '~/helpers/app-icon-image.js'
+
+            observeAppIcons( document )
+        </script>
     </body>
 </html>
-
-<script>
-    import { observeAppIcons } from '~/helpers/app-icon-image.js'
-
-    observeAppIcons( document )
-</script>
 

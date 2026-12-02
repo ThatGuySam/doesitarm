@@ -1,6 +1,6 @@
 ---
 import { env } from 'cloudflare:workers'
-import { appIconSlug } from '~/helpers/app-icon-paths.js'
+import { appIconHash } from '~/helpers/app-icon-paths.js'
 import { appIconsForListings } from '~/helpers/public-app-icons.js'
 import { loadRosettaCatalog, summarizeRosettaCatalog } from '~/helpers/rosetta-catalog.js'
 import { rosettaPage404 } from '~/helpers/rosetta-launch.js'
@@ -75,7 +75,7 @@ const appIcons = await appIconsForListings( env.ICONS, summary?.categories.flatM
                         <h3 class="text-lg font-semibold mb-2">{ name } ({ numbers.format( apps.length ) })</h3>
                         <ul role="list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6">
                             { apps.map( app => {
-                                const hash = appIcons[appIconSlug( app.endpoint )]
+                                const hash = appIconHash( appIcons, app.endpoint )
                                 return <li><a class:list={ ['break-words max-w-full py-1 underline', hash ? 'inline-flex items-center gap-2' : 'inline-block'] } href={ app.endpoint }>
                                     <AppIcon hash={ hash } size={ 24 } />
                                     <span class="min-w-0">{ app.name }</span>

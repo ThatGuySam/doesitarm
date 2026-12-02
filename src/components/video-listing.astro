@@ -4,7 +4,7 @@
 import {
     ensureListingDetails
 } from '~/helpers/listing-page.js'
-import { appIconSlug } from '~/helpers/app-icon-paths.js'
+import { appIconHash } from '~/helpers/app-icon-paths.js'
 import { appIconsForListings } from '~/helpers/public-app-icons.js'
 import { videoCompatibility } from '~/helpers/video-compatibility.js'
 
@@ -71,7 +71,7 @@ const appIcons = await appIconsForListings( icons, [...videoCompatibility( detai
                 />
                 <div class="featured-apps overflow-x-auto overflow-y-visible whitespace-no-wrap py-2 space-x-2">
                     { unverifiedApps.map( appLink => {
-                        const hash = appIcons[appIconSlug( appLink.endpoint )]
+                        const hash = appIconHash( appIcons, appLink.endpoint )
                         return <a
                             href={ appLink.endpoint }
                             role="button"

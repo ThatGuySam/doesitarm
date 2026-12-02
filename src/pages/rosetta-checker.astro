@@ -1,6 +1,6 @@
 ---
 import { env } from 'cloudflare:workers'
-import { appIconSlug } from '~/helpers/app-icon-paths.js'
+import { appIconHash } from '~/helpers/app-icon-paths.js'
 import { appIconsForListings } from '~/helpers/public-app-icons.js'
 import {
     findRosettaApps,
@@ -79,7 +79,7 @@ const appIcons = await appIconsForListings( env.ICONS, results?.apps ?? [] )
                 <p>Reports may cover specific versions or features. Native apps can still rely on Intel-only plug-ins.</p>
                 <ul role="list" class="space-y-6">
                     { results.apps.map( app => {
-                        const hash = appIcons[appIconSlug( app.endpoint )]
+                        const hash = appIconHash( appIcons, app.endpoint )
                         return <li class="space-y-2 border-t border-gray-600 pt-4">
                             <h3 class="text-lg font-semibold"><a href={ app.endpoint } class:list={ ['break-words underline', hash && 'inline-flex items-center gap-2'] }>
                                 <AppIcon hash={ hash } size={ 24 } />

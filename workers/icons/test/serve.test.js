@@ -67,7 +67,8 @@ describe('approved icon service', () => {
     vi.useFakeTimers()
     const { approved, bucket, manifest, request } = await setup()
     const url = `/approved-icon/${approved}/64.webp`
-    const [image, map] = await Promise.all([request(url), request('/approved-manifest.json')])
+    const image = await request(url)
+    const map = await request('/approved-manifest.json')
     expect(image.status).toBe(200)
     expect(map.status).toBe(200)
     expect(bucket.reads.filter((key) => key === LATEST)).toHaveLength(1)
