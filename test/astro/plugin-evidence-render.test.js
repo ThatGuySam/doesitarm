@@ -1,6 +1,6 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container'
 import { parse } from 'node-html-parser'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { createSSRApp } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 
@@ -9,6 +9,16 @@ import { pluginRecords, pluginVendors, productBySlug, productSummary } from '../
 import HostPlugins from '../../src/components/listing-parts/host-plugins.astro'
 import BuildTable from '../../src/components/plugins/build-table.astro'
 import ProductHosts from '../../src/components/plugins/product-hosts.astro'
+import PluginPage from '../../src/pages/plugin/[slug].astro'
+
+vi.mock('~/src/layouts/default.astro', async () => {
+    const { createComponent, markHTMLString, renderSlot } = await import('astro/runtime/server/index.js')
+    return {
+        default: createComponent(async (result, _props, slots) => markHTMLString(
+            await renderSlot(result, slots.default)
+        ))
+    }
+})
 
 describe('plug-in evidence markup', () => {
     it('renders an Intel-only AAX build separately from Universal Audio Units', async () => {
@@ -43,7 +53,7 @@ describe('plug-in evidence markup', () => {
 
 
 describe('plug-in release date markup', () => {
-    const records = pluginRecords.filter(record => ['dexed', 'tal-dub'].includes(record.slug))
+    const records = pluginRecords.filter(record => ['dc1a3', 'dexed', 'tal-dub'].includes(record.slug))
     const renderDirectory = async props => parse(await renderToString(createSSRApp(PluginSearch, {
         records, vendors: pluginVendors, ...props
     })))
@@ -54,8 +64,26 @@ describe('plug-in release date markup', () => {
         expect(sort.parentNode.text).toContain('Sort by')
         expect(sort.querySelector('option[selected]').getAttribute('value')).toBe('az')
         expect(html.querySelector('[data-app-slug="dexed"]').text).toMatch(/v1\.1\.1\s*·\s*Nov 2026/)
-        expect(html.querySelector('time').getAttribute('datetime')).toBe('2026-11-27')
-        expect(html.querySelector('[data-app-slug="tal-dub"] time')).toBeNull()
+        expect(html.querySelector('[data-app-slug="dexed"] time').getAttribute('datetime')).toBe('2026-11-27')
+        const asset = html.querySelector('[data-app-slug="tal-dub"] time')
+        expect(asset.getAttribute('datetime')).toBe('2009-04-20')
+        expect(asset.parentNode.text).toContain('File dated Apr 2009')
+        const obtained = html.querySelector('[data-app-slug="dc1a3"] time')
+        expect(obtained.getAttribute('datetime')).toBe('2026-11-27')
+        expect(obtained.parentNode.text).toMatch(/^\s*·\s*Added Nov 2026\s*$/)
+    })
+
+    it.each([
+        ['dexed', 'Updated Nov 27, 2026'],
+        ['tal-dub', 'File dated Apr 20, 2009'],
+        ['dc1a3', 'Added Nov 27, 2026'],
+    ])('labels the date on the %s product page', async (slug, label) => {
+        const container = await AstroContainer.create()
+        const html = parse(await container.renderToString(PluginPage, {
+            params: { slug },
+            request: new Request(`https://doesitarm.com/plugin/${slug}`),
+        }))
+        expect(html.querySelector('header time')?.parentNode.text.trim()).toBe(label)
     })
 
     it('reflects relevance while searching by name', async () => {

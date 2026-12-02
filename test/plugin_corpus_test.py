@@ -67,6 +67,8 @@ class PluginCorpusTests(unittest.TestCase):
         }
         product, = catalog(row, release_dates=evidence)["products"]
         self.assertEqual(product["releases"][0]["releasedOn"], "2025-11-30")
+        self.assertEqual((product["releasedOn"], product["releasedOnBasis"]),
+                         ("2025-11-30", "publisher-release"))
 
         for rows in [
             (scan(package="b"),),
@@ -76,6 +78,53 @@ class PluginCorpusTests(unittest.TestCase):
             with self.subTest(rows=rows):
                 product, = catalog(*rows, release_dates=evidence)["products"]
                 self.assertIsNone(product["releases"][0]["releasedOn"])
+                self.assertIsNone(product["releasedOnBasis"])
+
+    def test_product_prefers_publisher_then_asset_then_source_dates(self):
+        publisher, asset, obtained = scan(), scan(package="b", format="AU"), scan(package="c", format="CLAP")
+        asset["release"] = "v1.3.0"
+        obtained["release"] = "v1.4.0"
+        evidence = {
+            publisher["sha256"]: {"releaseUrl": publisher["source_url"], "releasedOn": "2025-11-30"},
+            asset["sha256"]: {"releaseUrl": asset["source_url"], "assetUrl": asset["asset_url"],
+                              "assetAddedOn": "2026-10-29", "sourceObtainedOn": "2026-11-26"},
+            obtained["sha256"]: {"releaseUrl": obtained["source_url"], "assetUrl": obtained["asset_url"],
+                                  "sourceObtainedOn": "2026-11-27"},
+        }
+        for rows, expected in [
+            ((publisher, asset, obtained), ("2025-11-30", "publisher-release")),
+            ((asset, obtained), ("2026-10-29", "asset-added")),
+            ((obtained,), ("2026-11-27", "source-obtained")),
+        ]:
+            with self.subTest(expected=expected):
+                product, = catalog(*rows, release_dates=evidence)["products"]
+                self.assertEqual((product["releasedOn"], product["releasedOnBasis"]), expected)
+        product, = catalog({**asset, "asset_url": "https://example.com/other.zip"},
+                           release_dates=evidence)["products"]
+        self.assertIsNone(product["releasedOn"])
+
+    def test_large_asset_tie_uses_obtained_dates_where_available(self):
+        rows = [scan(name=name, package=package) for name, package in [
+            ("One", "a"), ("Two", "b"), ("Three", "c"), ("Publisher", "d"),
+        ]]
+        evidence = {
+            row["sha256"]: {"releaseUrl": row["source_url"], "assetUrl": row["asset_url"],
+                            "assetAddedOn": "2026-09-01"}
+            for row in rows
+        }
+        evidence[rows[0]["sha256"]]["sourceObtainedOn"] = "2026-11-26"
+        evidence[rows[1]["sha256"]]["sourceObtainedOn"] = "2026-11-27"
+        evidence[rows[3]["sha256"]]["releasedOn"] = "2026-09-01"
+        pair = catalog(*rows[:2], release_dates=evidence)["products"]
+        self.assertEqual({p["releasedOnBasis"] for p in pair}, {"asset-added"})
+
+        expected = {
+            "one": ("2026-11-26", "source-obtained"), "two": ("2026-11-27", "source-obtained"),
+            "three": ("2026-09-01", "asset-added"), "publisher": ("2026-09-01", "publisher-release"),
+        }
+        for order in [rows, reversed(rows)]:
+            products = catalog(*order, release_dates=evidence)["products"]
+            self.assertEqual({p["slug"]: (p["releasedOn"], p["releasedOnBasis"]) for p in products}, expected)
 
     def test_companions_and_nested_modules_do_not_expand_public_formats(self):
         nested = scan(name="plugin")

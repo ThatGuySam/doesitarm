@@ -17,6 +17,12 @@ DATA = ROOT / "data"
 FORMATS = {"AU": "auv2", "VST2": "vst2", "VST3": "vst3", "CLAP": "clap",
            "AAX": "aax", "APP": "standalone"}
 HOST_FORMATS = {value.casefold(): value for value in (*FORMATS.values(), "auv3")}
+DATE_EVIDENCE_FIELDS = {
+    "publisher-release": "releasedOn",
+    "asset-added": "assetAddedOn",
+    "source-obtained": "sourceObtainedOn",
+}
+ASSET_DATE_TIE_LIMIT = 3
 
 
 def read_csv(path):
@@ -117,14 +123,28 @@ def release_key(row):
     return row["channel"], row["source_url"], row["release"], version_without_tag
 
 
-def publisher_release_date(rows, release_dates):
-    dates = set()
-    for row in rows:
-        evidence = release_dates.get(row["sha256"])
-        if not evidence or evidence["releaseUrl"] != row["source_url"]:
-            return None
-        dates.add(evidence["releasedOn"])
-    return dates.pop() if len(dates) == 1 else None
+def release_date_candidates(rows, release_dates):
+    assets = {(row["sha256"], row["source_url"], row["asset_url"]) for row in rows}
+    candidates = {}
+    for basis, field in DATE_EVIDENCE_FIELDS.items():
+        dates = set()
+        for digest, release_url, asset_url in assets:
+            evidence = release_dates.get(digest, {})
+            if (evidence.get("releaseUrl") != release_url or not evidence.get(field)
+                    or (basis != "publisher-release" and evidence.get("assetUrl") != asset_url)):
+                break
+            dates.add(evidence[field])
+        else:
+            if dates and (basis != "publisher-release" or len(dates) == 1):
+                candidates[basis] = max(dates)
+    return candidates
+
+
+def date_fields(candidates, *, skip_asset_date=False):
+    for basis in DATE_EVIDENCE_FIELDS:
+        if basis in candidates and (basis != "asset-added" or not skip_asset_date):
+            return {"releasedOn": candidates[basis], "releasedOnBasis": basis}
+    return {"releasedOn": None, "releasedOnBasis": None}
 
 
 def assemble_releases(product_id, rows, release_dates):
@@ -132,6 +152,7 @@ def assemble_releases(product_id, rows, release_dates):
     for row, build in rows:
         grouped[release_key(row)].append((row, build))
     releases = []
+    product_dates = {}
     for (channel, source_url, tag, version), entries in sorted(grouped.items()):
         release_id = id_for(product_id, channel, source_url, tag, version)
         formats = defaultdict(list)
@@ -142,11 +163,15 @@ def assemble_releases(product_id, rows, release_dates):
                 related.append(build)
             else:
                 formats[build["format"], build["bundleVersion"]].append(build)
-                dated_rows.append(row)
+                if build["role"] == "plugin-candidate":
+                    dated_rows.append(row)
+        candidates = release_date_candidates(dated_rows, release_dates)
+        for basis, day in candidates.items():
+            product_dates[basis] = max(day, product_dates.get(basis, day))
         releases.append({
             "id": release_id, "channel": channel, "sourceUrl": source_url,
             "releaseLabel": tag or None, "publisherVersion": None,
-            "releasedOn": publisher_release_date(dated_rows, release_dates),
+            **date_fields(candidates),
             "formats": [
                 {"format": fmt, "bundleVersion": ver, "verdict": format_verdict(group),
                  "builds": group}
@@ -154,7 +179,7 @@ def assemble_releases(product_id, rows, release_dates):
             ],
             "relatedObservations": related,
         })
-    return releases
+    return releases, product_dates
 
 
 def without_scan_dates(value):
@@ -210,7 +235,7 @@ def make_catalog(rows, identities, checked_on, published_on, ledger=None,
 
     base_slugs = Counter(slugify(identities["products"].get(f"{vendor}/{name}", {}).get("name", name))
                          for vendor, name in members)
-    products = []
+    product_evidence = []
     vendors = {}
     for (vendor, name), observations in sorted(members.items()):
         review = identities["products"].get(f"{vendor}/{name}", {})
@@ -238,7 +263,7 @@ def make_catalog(rows, identities, checked_on, published_on, ledger=None,
         })
         if vendors[vendor_id]["url"] is None and len(vendor_origin) == 1:
             vendors[vendor_id]["url"] = f"https://{next(iter(vendor_origin))}"
-        release_rows = assemble_releases(product_id, observations, release_dates)
+        release_rows, product_dates = assemble_releases(product_id, observations, release_dates)
         review_notes = []
         if len(projects) > 1:
             review_notes.append("The scans point to different publisher projects or product pages.")
@@ -267,8 +292,18 @@ def make_catalog(rows, identities, checked_on, published_on, ledger=None,
             and any(row["status"] == "complete" and row["archs"] for row in product_rows),
             "releases": release_rows,
         }
-        original = previous_products.get(product_id, {})
         used_assets = {build["assetId"] for _, build in observations}
+        product_evidence.append((product, product_dates, used_assets))
+
+    asset_date_counts = Counter(dates["asset-added"] for _, dates, _ in product_evidence
+                                if "publisher-release" not in dates and "asset-added" in dates)
+    products = []
+    for product, dates, used_assets in product_evidence:
+        skip_asset_date = ("source-obtained" in dates
+                           and asset_date_counts[dates.get("asset-added")] >= ASSET_DATE_TIE_LIMIT)
+        product.update(date_fields(dates, skip_asset_date=skip_asset_date))
+        original = previous_products.get(product["id"], {})
+        vendor_id = product["vendorId"]
         unchanged = without_scan_dates(product) == without_scan_dates(original)
         unchanged &= all((previous or {}).get("assets", {}).get(key) == assets[key] for key in used_assets)
         unchanged &= (previous or {}).get("vendors", {}).get(vendor_id) == vendors[vendor_id]
@@ -332,7 +367,9 @@ def main():
     identities = json.loads((DATA / "plugins/identity.json").read_text())
     release_dates = json.loads((DATA / "plugin-release-dates.json").read_text())
     for evidence in release_dates.values():
-        evidence["releasedOn"] = date.fromisoformat(evidence["releasedOn"]).isoformat()
+        for field in DATE_EVIDENCE_FIELDS.values():
+            if field in evidence:
+                evidence[field] = date.fromisoformat(evidence[field]).isoformat()
     destination = args.out / "plugins.json"
     previous = json.loads(destination.read_text()) if destination.exists() else None
     ledger_file = args.corpus / "scripts/package-ledger.csv"

@@ -214,7 +214,9 @@
                             {{ listing.headline }}<span
                                 v-if="listing.releasedOn"
                                 class="font-normal opacity-75"
-                            > · <template v-if="listing.datedVersion">{{ listing.datedVersion }} · </template><time :datetime="listing.releasedOn">{{ formatReleaseDate( listing.releasedOn ) }}</time></span>
+                            > · <template v-if="listing.datedVersion">{{ listing.datedVersion }} · </template><template
+                                v-if="listing.releasedOnBasis !== 'publisher-release'"
+                            >{{ releaseDateLabel( listing.releasedOnBasis ) + ' ' }}</template><time :datetime="listing.releasedOn">{{ formatReleaseDate( listing.releasedOn ) }}</time></span>
                         </div>
 
                         <div class="text-xs leading-5 font-light opacity-75">
@@ -300,7 +302,7 @@ import scrollIntoView from 'scroll-into-view-if-needed'
 import LinkButton from '~/components/link-button.vue'
 import ListEndButtons from '~/components/list-end-buttons.vue'
 import { browsePageLinks, browsePath, defaultPluginSort, normalizePluginSort } from '~/helpers/plugins/browse-state.mjs'
-import { formatReleaseDate } from '~/helpers/plugins/release-date.mjs'
+import { formatReleaseDate, releaseDateLabel } from '~/helpers/plugins/release-date.mjs'
 import {
     chipKey,
     chipLabel,

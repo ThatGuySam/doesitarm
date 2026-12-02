@@ -88,12 +88,14 @@ export function productReleases (product) {
     })
 }
 
-export function latestDatedRelease (product) {
-    let newest = null
-    for (const release of product.releases) {
-        if (release.releasedOn && (!newest || release.releasedOn > newest.releasedOn)) newest = release
+export function productDate ({ releasedOn, releasedOnBasis, releases }) {
+    if (releasedOn !== undefined) return { releasedOn, releasedOnBasis }
+    // Older snapshots only recorded publisher dates on their releases.
+    let latest = null
+    for (const release of releases) {
+        if (release.releasedOn && (!latest || release.releasedOn > latest)) latest = release.releasedOn
     }
-    return newest
+    return { releasedOn: latest, releasedOnBasis: latest ? 'publisher-release' : null }
 }
 
 export function releaseName (release) {
@@ -146,8 +148,12 @@ export function matchesFilters (product, { vendor, format, arch }) {
 // Compact projection the directory search runs over, in the browser as well as on the server.
 export const pluginRecords = products.map(product => {
     const summary = productSummary(product)
-    const latest = latestDatedRelease(product)
-    const datedRelease = latest && latest.releasedOn === summary.release.releasedOn ? summary.release : latest
+    const { releasedOn, releasedOnBasis } = productDate(product)
+    const matchesDate = release => release.releasedOn === releasedOn &&
+        (release.releasedOnBasis ?? 'publisher-release') === releasedOnBasis
+    const datedRelease = releasedOn && releasedOnBasis !== 'source-obtained'
+        ? (matchesDate(summary.release) ? summary.release : product.releases.find(matchesDate))
+        : null
     const versionInHeadline = datedRelease === summary.release &&
         (summary.softwareVersion || summary.headline.endsWith(` in ${datedRelease.releaseLabel}`))
     const datedBundleVersion = datedRelease ? pluginBundleVersion(datedRelease) : null
@@ -165,7 +171,8 @@ export const pluginRecords = products.map(product => {
         endpoint: productPath(product),
         headline: summary.headline,
         verdict: summary.verdict,
-        releasedOn: datedRelease?.releasedOn ?? null,
+        releasedOn,
+        releasedOnBasis,
         datedVersion,
         formats: productFormats(product),
         formatVerdicts,

@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 
 import { browsePlugins } from '../helpers/plugins/browse.mjs'
-import { latestDatedRelease } from '../helpers/plugins/catalog.mjs'
-import { formatReleaseDate } from '../helpers/plugins/release-date.mjs'
+import { pluginRecords, productDate } from '../helpers/plugins/catalog.mjs'
+import { formatReleaseDate, releaseDateLabel } from '../helpers/plugins/release-date.mjs'
 import { searchRecords } from '../helpers/plugins/search.mjs'
 
 const record = (name, releasedOn, vendor = 'maker') => ({
@@ -16,13 +16,20 @@ const record = (name, releasedOn, vendor = 'maker') => ({
 })
 const names = records => records.map(({ name }) => name)
 
-test('uses the latest known publisher day across all product releases', () => {
+test('reads the selected day and basis, including older publisher-only snapshots', () => {
     const dated = { releasedOn: '2026-11-01' }
     const releases = [{ releasedOn: null }, dated, { releasedOn: '2026-10-31' }]
-    assert.equal(latestDatedRelease({ releases }), dated)
-    assert.equal(latestDatedRelease({ releases: [{ releasedOn: null }] }), null)
+    assert.deepEqual(productDate({ releases }), { ...dated, releasedOnBasis: 'publisher-release' })
+    assert.deepEqual(productDate({ releases: [{ releasedOn: null }] }), {
+        releasedOn: null, releasedOnBasis: null
+    })
+    const added = { releasedOn: '2026-11-27', releasedOnBasis: 'source-obtained' }
+    assert.deepEqual(productDate({ ...added, releases }), added)
     assert.equal(formatReleaseDate(dated.releasedOn), 'Nov 2026')
     assert.equal(formatReleaseDate(dated.releasedOn, true), 'Nov 1, 2026')
+    assert.equal(releaseDateLabel(added.releasedOnBasis), 'Added')
+    assert.equal(releaseDateLabel('asset-added'), 'File dated')
+    assert.equal(releaseDateLabel('publisher-release'), '')
 })
 
 test('sorts latest first and places undated products last in alphabetical order', () => {
@@ -54,6 +61,14 @@ test('takes turns by vendor on the same day while keeping each vendor alphabetic
     assert.deepEqual(names(searchRecords([...records].reverse())), expected)
 })
 
+test('interleaves the newest catalog day across bases with stable vendor turns', () => {
+    const tied = pluginRecords.filter(record => record.releasedOn === '2026-11-27')
+    const expected = ['dc1a3', 'dexed', 'ivgi2', 'mjucjr']
+    for (const order of [tied, [...tied].reverse()]) {
+        assert.deepEqual(searchRecords(order).map(({ slug }) => slug), expected)
+    }
+})
+
 test('keeps existing relevance and tie order for text queries under either sort', () => {
     const records = [
         record('Big Echo', '2026-11-01'),
@@ -71,7 +86,7 @@ test('keeps A–Z and filters shareable across redirects and pages', () => {
     const recent = browse()
     const alphabetical = browse('sort=az')
     assert.equal(recent.pathname, '/audio-plugins')
-    assert.equal(recent.products[0].slug, 'dexed')
+    assert.equal(recent.products[0].slug, 'dc1a3')
     assert.equal(alphabetical.products[0].slug, '3bandeq')
     assert.equal(alphabetical.nextPage, '/audio-plugins/page/2?sort=az')
     assert.equal(browse('sort=az', '2').previousPage, '/audio-plugins?sort=az')

@@ -12,6 +12,7 @@ python3 -B scripts/import-plugin-corpus.py \
   /path/to/plugin-host-matrix.csv \
   --checked-on 2026-11-27
 python3 -B -m unittest discover -s test -p plugin_corpus_test.py
+node --test test/plugin-sort.node.mjs
 node --test test/plugin-hosts.node.mjs
 ```
 
@@ -19,7 +20,11 @@ The importer keeps exact vendor and observed product names as separate identitie
 
 Keep existing identifiers and slugs stable across refreshes. The data retains the publisher tag separately from each bundle version and stores SHA-256 for the publisher archive. Product pages link to release or download pages and show the archive digest and filename. Member paths are retained for reconciliation in the JSON. Executable hashes remain null until those exact files are hashed.
 
-The importer reads publisher release dates from [plugin-release-dates.json](../data/plugin-release-dates.json). Each entry maps a scanned archive's SHA-256 to its release URL, ISO date, and publisher evidence URL. Use GitHub's `published_at` for the matching release or a dated publisher announcement for the exact package version. A release gets a date when all its scanned plug-in archives agree. Missing evidence stays `null`. A new archive from a reused download URL needs its own evidence.
+The importer reads cached date evidence from [plugin-release-dates.json](../data/plugin-release-dates.json). Each entry is keyed by the scanned archive's SHA-256 and matched to its release URL. A new archive from a reused download URL needs its own evidence. Publisher entries store `releasedOn` and the evidence page as `sourceUrl`. Use GitHub's `published_at` for the matching release or a dated publisher announcement for the exact package version. A publisher date applies when all scanned plug-in archives for the release agree.
+
+For a fallback, record the exact `assetUrl` and `assetAddedOn` from the release asset's metadata or a timestamp inside the publisher archive. Record the member path in `assetAddedMember` when using archive metadata. Record `sourceObtainedOn` from the first matching download or check in the scan corpus. For the November 2026 corpus, `sources.md` logs that day against the asset URL and SHA-256. Regeneration reads the sidecar offline.
+
+Each product's `releasedOn` and `releasedOnBasis` take the newest supported date at the first available tier: `publisher-release`, `asset-added`, then `source-obtained`. If at least three products would use the same asset day, those with an acquisition date use it instead. Publisher dates stay eligible even when many products share a release. A date without evidence stays `null`. The directory and product page label file timestamps **File dated** and acquisition dates **Added**.
 
 Pass `--published-on YYYY-MM-DD` when recording a known date of substantive public changes. An identical recheck preserves a stored modification date. Launch entries without a known publication date omit sitemap `lastmod`. The frontend prebuild generates the plug-in child sitemap alongside the other sitemaps. The Pagefind build adds local records to the base catalogue.
 
@@ -37,6 +42,6 @@ Put the result in [host-outcomes.json](../data/plugins/host-outcomes.json), tied
 - `format:vst3` (also `fmt:`), `vendor:distrho` (also `by:`, quote multi-word names) and `status:intel-only` (also `arch:`) become removable chips. Format chips are `au`, `auv2`, `auv3`, `vst`, `vst2`, `vst3`, `clap`, `aax` and `standalone`. Status chips are `native`, `universal`, `apple-silicon`, `intel-only` and `mixed`.
 - A finished bare word that spells a format, a status, or a vendor name becomes a chip. Quote a word to keep it as text. Suggestions offer formats, statuses and vendors while typing.
 - Several formats must all be present. Several vendors or statuses are alternatives. Status applies to the highlighted release, limited to the chosen formats when there are format chips.
-- Browse defaults to recently updated using the latest known publisher release date. Vendors alternate within the same day, and undated entries follow alphabetically. A–Z adds `sort=az` to the URL. Free-text searches keep relevance order.
+- Browse defaults to recently updated using the product date cascade above. Vendors alternate within the same day in stable alphabetical order, and undated entries follow alphabetically. A–Z adds `sort=az` to the URL. Free-text searches keep relevance order.
 - Search and filters live in `?q=`. Filtered and A–Z URLs are `noindex,follow` with the hub as canonical. The old `?format=&arch=&vendor=` links redirect with a 301.
 - Plug-in URLs have no trailing slash. Middleware redirects `/plugin/<slug>/`, `/audio-plugins/` and `/audio-plugins/page/N/`.

@@ -393,5 +393,124 @@
     "releaseUrl": "https://www.voxengo.com/product/tubeamp/",
     "releasedOn": "2025-12-01",
     "sourceUrl": "https://www.voxengo.com/downloads/"
+  },
+  "562e58178091b283a689aeab188bd3a26d8a7896d4445edfe98ad5d96622ca12": {
+    "releaseUrl": "https://klanghelm.com/contents/products/DC1A",
+    "assetUrl": "https://klanghelm.com/free/DC1A3dl.php?id=3",
+    "assetAddedOn": "2023-01-13",
+    "assetAddedMember": "DC1A3.dmg",
+    "sourceObtainedOn": "2026-11-27"
+  },
+  "318c6ea9b78f2c7f09d76680147cd04c42bc30748bbb55caa7b3be42e97e326f": {
+    "releaseUrl": "https://klanghelm.com/contents/products/IVGI",
+    "assetUrl": "https://klanghelm.com/free/IVGI2dl.php?id=3",
+    "assetAddedOn": "2023-01-13",
+    "assetAddedMember": "IVGI2.dmg",
+    "sourceObtainedOn": "2026-11-27"
+  },
+  "4cf33265146fe9d8e38f3c72456a6bed2700c530b48c3810280c66852b054a33": {
+    "releaseUrl": "https://xferrecords.com/freeware",
+    "assetUrl": "https://xferrecords.com/product_downloads/68/freeware",
+    "assetAddedOn": "2022-12-08",
+    "assetAddedMember": "DJMFilter OSX/Install_Xfer_DJMFilter.pkg",
+    "sourceObtainedOn": "2026-11-27"
+  },
+  "0608ebc52f7d3b0fa5e8d59717e17c081b0f8bce05dee78af251aac793deeadd": {
+    "releaseUrl": "https://xferrecords.com/freeware",
+    "assetUrl": "https://xferrecords.com/product_downloads/26/freeware",
+    "assetAddedOn": "2020-11-16",
+    "assetAddedMember": "DeltaModulator OSX/Install_Xfer_DeltaModulator.pkg",
+    "sourceObtainedOn": "2026-11-27"
+  },
+  "4e95a9a088c79aeaf44205f5c9cce748441940135b111891cccddf2d5cf8e7e4": {
+    "releaseUrl": "https://xferrecords.com/freeware",
+    "assetUrl": "https://xferrecords.com/product_downloads/32/freeware",
+    "assetAddedOn": "2021-06-29",
+    "assetAddedMember": "DimensionExpander OSX/Install_Xfer_DimensionExpander.pkg",
+    "sourceObtainedOn": "2026-11-27"
+  },
+  "fe1d10b79445c44a32f365fcbf2a420a2133ae205c8d75f09ba703c7dd42ec54": {
+    "releaseUrl": "https://xferrecords.com/freeware",
+    "assetUrl": "https://xferrecords.com/product_downloads/24/freeware",
+    "assetAddedOn": "2023-01-24",
+    "assetAddedMember": "OTT OSX/Install_Xfer_OTT.pkg",
+    "sourceObtainedOn": "2026-11-27"
+  },
+  "358cb9512ec37d36b1707f9d12814379bbf79f76e02fe100ac37b9e66abe2861": {
+    "releaseUrl": "https://www.tokyodawn.net/vladg-limiter-n6/",
+    "assetUrl": "https://www.tokyodawn.net/labs/vladgsound/Limiter6-ENV1.dmg",
+    "assetAddedOn": "2014-08-24",
+    "assetAddedMember": "Limiter6/Limiter6.vst/Contents/MacOS/Limiter6",
+    "sourceObtainedOn": "2026-11-27"
+  },
+  "5673581ac610e5a1308539c19d4489c470d3a2eb103ba646ecd958c182cbd5c2": {
+    "releaseUrl": "https://klanghelm.com/contents/products/MJUCjr",
+    "assetUrl": "https://klanghelm.com/free/MJUCjrdl.php?id=3",
+    "assetAddedOn": "2023-01-13",
+    "assetAddedMember": "MJUCjr.dmg",
+    "sourceObtainedOn": "2026-11-27"
+  },
+  "a446b04623a692f9a98d46367758d13d5436fdc451d294ace5785992f7004c15": {
+    "releaseUrl": "https://tal-software.com/products/tal-bitcrusher",
+    "assetUrl": "https://tal-software.com/downloads/plugins/TAL-Bitcrusher-installer_macos.zip",
+    "assetAddedOn": "2026-08-13",
+    "assetAddedMember": "TAL-Bitcrusher-installer.pkg",
+    "sourceObtainedOn": "2026-11-27"
+  },
+  "85eb2ad92eedab5c6d0b4d1a0a2384f4e36d6e7b753870bc8524d7716f2b6847": {
+    "releaseUrl": "https://tal-software.com/products/tal-dub",
+    "assetUrl": "https://tal-software.com/downloads/plugins/TAL-Dub.vst.zip",
+    "assetAddedOn": "2009-04-20",
+    "assetAddedMember": "TAL-Dub.vst/Contents/MacOS/TAL-Dub",
+    "sourceObtainedOn": "2026-11-27"
+  },
+  "678eeb3c5f01b6eb9448ebfba33051f2840d31eae056dab60946e1e33aff9429": {
+    "releaseUrl": "https://tal-software.com/products/tal-filter",
+    "assetUrl": "https://tal-software.com/downloads/plugins/TAL-Filter-2-installer_macos.zip",
+    "assetAddedOn": "2023-07-24",
+    "assetAddedMember": "TAL-Filter-2-installer.pkg",
+    "sourceObtainedOn": "2026-11-27"
+  },
+  "27e6959106ed60f92aaa78d757f92eb687ccf0125e459913826093f3ed188d42": {
+    "releaseUrl": "https://tal-software.com/products/tal-vocoder",
+    "assetUrl": "https://tal-software.com/downloads/plugins/TAL-Vocoder-2-installer_macos.zip",
+    "assetAddedOn": "2024-05-22",
+    "assetAddedMember": "TAL-Vocoder-2-installer.pkg",
+    "sourceObtainedOn": "2026-11-27"
+  },
+  "59e580a260fb66db6f608b92434c9cf9e426eb83734995b5d4633930783389da": {
+    "releaseUrl": "https://www.tokyodawn.net/tdr-kotelnikov/",
+    "assetUrl": "https://www.tokyodawn.net/labs/Kotelnikov/1.6.7/TDR%20Kotelnikov.zip",
+    "assetAddedOn": "2026-03-25",
+    "assetAddedMember": "TDR Kotelnikov.pkg",
+    "sourceObtainedOn": "2026-11-27"
+  },
+  "29b65ea823f5b34f5d0e2d1e556b7f92a9889d07bf6fa20dbb40207ca50c288f": {
+    "releaseUrl": "https://www.tokyodawn.net/tdr-molotok/",
+    "assetUrl": "https://www.tokyodawn.net/labs/Molotok/1.0.7/TDR%20Molotok.zip",
+    "assetAddedOn": "2026-03-25",
+    "assetAddedMember": "TDR Molotok.pkg",
+    "sourceObtainedOn": "2026-11-27"
+  },
+  "85d3b0409260f0211c8fe4fdb0c5ff7e9a2249808a21fe0d21abd1ebc636e12d": {
+    "releaseUrl": "https://www.tokyodawn.net/tdr-nova/",
+    "assetUrl": "https://www.tokyodawn.net/labs/Nova/2.2.3/TDR%20Nova.zip",
+    "assetAddedOn": "2026-10-12",
+    "assetAddedMember": "TDR Nova.pkg",
+    "sourceObtainedOn": "2026-11-27"
+  },
+  "a0bc1cdac9c5474941f93da4d96d87bd077d1fa0427ee201c844b94c738c318c": {
+    "releaseUrl": "https://www.tokyodawn.net/tdr-prism/",
+    "assetUrl": "https://www.tokyodawn.net/labs/Prism/1.1.4/TDR%20Prism.zip",
+    "assetAddedOn": "2026-05-05",
+    "assetAddedMember": "TDR Prism.pkg",
+    "sourceObtainedOn": "2026-11-27"
+  },
+  "9146a0e145680965c54296c68996a5982bd0e164b6fbfd767c8b26d32f8e70fa": {
+    "releaseUrl": "https://www.tokyodawn.net/tdr-vos-slickeq/",
+    "assetUrl": "https://www.tokyodawn.net/labs/SlickEQ/1.3.9/TDR%20VOS%20SlickEQ.zip",
+    "assetAddedOn": "2025-11-26",
+    "assetAddedMember": "TDR VOS SlickEQ.pkg",
+    "sourceObtainedOn": "2026-11-27"
   }
 }
