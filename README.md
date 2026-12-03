@@ -826,6 +826,7 @@ Builds - [Java on M1 Benchmarks](https://docs.google.com/spreadsheets/d/1g4U7LAI
 * [Dashlane](https://www.dashlane.com/) - ✅ Yes, Native Apple Silicon Support via Browser - [Verification](https://github.com/ThatGuySam/doesitarm/issues/676#issue-899250850)
 * [Elpass](https://elpass.app/) - ✅ Yes, full native Apple Silicon Support as of v1.1.10 - [Issue](https://github.com/ThatGuySam/doesitarm/issues/176)
 * [Enpass](https://www.enpass.io/) - ✳️ Runs via Rosetta 2 - [Forum Discussion](https://discussion.enpass.io/index.php?/topic/24222-enpass-on-m1-mac-arm-silicon/&tab=comments#comment-56371)
+* [GatekeeperWatch](https://macappindex.com/gatekeeper-watch) - ✅ Yes, Full Native Apple Silicon Support as of v1.0.0 - [Release Notes](https://github.com/nyyhao/gatekeeper-watch/releases/tag/v1.0.0)
 * [GPG Suite](https://gpgtools.org/) - ✅ Yes, Full Native Apple Silicon Support as of 2020.2 - [Release notes](https://gpgtools.org/releases/gpgsuite/2020.2/release-notes.html?ni=1)
 * [HiddenApp](https://hiddenapp.com/en/) - ✳️ Yes, works via Rosetta 2 translation - [Release Notes](https://help.hiddenapp.com/collection/17-update-release-notes) [Report](https://github.com/ThatGuySam/doesitarm/issues/829#issue-1067135183)
 * [Hoplite Key Manager](https://hoplitekeymanager.com/index.php?page=download) - ✅ Yes, full native Apple Silicon Support as of v1.3 - [Release Notes](https://hoplitekeymanager.com/download/archives/desktop-application/#platforms_compatibility) [Verification](https://github.com/ThatGuySam/doesitarm/issues/904)
