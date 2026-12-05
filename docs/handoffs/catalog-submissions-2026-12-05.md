@@ -13,4 +13,4 @@ The December 5, 2026 review confirmed that three Apple Silicon listing updates w
 
 ## Follow-up
 
-The Terndesk and GeekTool thank-yous remain unsent. Sam can reply manually to the respective submission notifications with the listing links above. The Logitech G HUB submission had no reply address. Contributor contact details are omitted.
+Sam sent thank-you replies to the original Terndesk and GeekTool submission notifications on December 5, 2026. Both replies were verified in Gmail Sent. The Logitech G HUB submission had no reply address. Contributor contact details are omitted.
