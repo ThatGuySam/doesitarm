@@ -142,6 +142,11 @@ export default {
 
         if ( pathname.startsWith( `${ scannerPage }/` ) ) {
             const asset = pathname.slice( scannerPage.length )
+            // Keep the lookup on the same catalog snapshot as the frontend build.
+            if ( asset === '/mac-catalog.json' ) {
+                url.pathname = '/scanner-next/mac-catalog.json'
+                return env.ASSETS.fetch( new Request( url, request ) )
+            }
             if ( scannerAsset.test( asset ) ) return fetchScanner( scanner, request, url, asset )
         }
 
