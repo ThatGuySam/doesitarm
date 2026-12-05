@@ -3,8 +3,9 @@ import { cookieBannerConsent, dataRecipients } from '~/helpers/data-recipients.j
 import { gaMeasurementId } from '~/helpers/constants.js'
 
 const vendors = dataRecipients.filter( recipient => recipient.euConsent === cookieBannerConsent ).map( recipient => recipient.name )
+const { allowOptionalTracking = true } = Astro.props
 ---
-<aside id="cookie-consent" class="cookie-consent" aria-label="Cookie settings" aria-describedby="cookie-vendors" data-measurement-id={ gaMeasurementId } hidden>
+<aside id="cookie-consent" class="cookie-consent" aria-label="Cookie settings" aria-describedby="cookie-vendors" data-measurement-id={ gaMeasurementId } data-optional-tracking={ allowOptionalTracking ? undefined : 'off' } hidden>
     <p>Allow analytics and ads? <a href="/privacy">Privacy Policy</a></p>
     <span class="sr-only" id="cookie-vendors">Used by { new Intl.ListFormat( 'en' ).format( vendors ) }.</span>
     <div class="cookie-actions">

@@ -2,7 +2,10 @@
 // Full Astro Component Syntax:
 // https://docs.astro.build/core-concepts/astro-components/
 
+import { env } from 'cloudflare:workers'
 import { getListing } from '~/helpers/api/client.js'
+import { appIconHash } from '~/helpers/app-icon-paths.js'
+import { appIconsForListings } from '~/helpers/public-app-icons.js'
 import {
     catchRedirectResponse,
     applyResponseDefaults,
@@ -57,6 +60,7 @@ const appKey = rosettaLaunchEnabled && appListing.platform !== 'ios' && subSlug 
     : undefined
 
 const listingDetails = new ListingDetails( appListing )
+const appIcons = isBenchmarkPage ? {} : await appIconsForListings( env.ICONS, [appListing] )
 
 const headOptions = listingDetails.headOptions
 
@@ -85,9 +89,10 @@ if ( isBenchmarkPage ) {
     { isBenchmarkPage ? (
         <VideoListing
             listing={ appListing }
+            icons={ env.ICONS }
         />
     ) : (
-        <Listing listing={ appListing }>
+        <Listing listing={ appListing } appIconHash={ appIconHash( appIcons, appListing.endpoint ) }>
             { subSlug === null && <HostFormats endpoint={ appListing.endpoint } /> }
             { subSlug === null && <HostPlugins endpoint={ appListing.endpoint } /> }
             { appKey && <InterestSubscribe kind="app-status" interestKey={ appKey } /> }

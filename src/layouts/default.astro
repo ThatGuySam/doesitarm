@@ -1,5 +1,6 @@
 ---
 import '~/assets/css/tailwind.css'
+import '~/assets/css/app-icons.css'
 // Carbon CSS
 // TODO: Remove this for better performance
 import '~/assets/css/carbon.css'
@@ -15,7 +16,8 @@ import CookieConsent from '~/src/components/cookie-consent.astro'
 const {
     // headTitle,
     // headDescription,
-    headOptions = {}
+    headOptions = {},
+    allowOptionalTracking = true
 } = Astro.props
 
 // console.log('Astro.site', Astro.site )
@@ -40,7 +42,7 @@ const currentYear = String( new Date().getFullYear() )
     <body>
 
         <div class="app-wrapper text-gray-300 bg-gradient-to-bl from-dark to-darker bg-fixed">
-            <CookieConsent />
+            <CookieConsent allowOptionalTracking={ allowOptionalTracking } />
             <Navbar rosettaLaunchEnabled={ rosettaLaunchEnabled } />
             <div class="app-main min-h-screen flex items-center">
                 <slot />
@@ -82,7 +84,11 @@ const currentYear = String( new Date().getFullYear() )
 
         </div>
 
+        <script>
+            import { observeAppIcons } from '~/helpers/app-icon-image.js'
+
+            observeAppIcons( document )
+        </script>
     </body>
 </html>
-
 

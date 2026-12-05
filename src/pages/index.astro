@@ -7,7 +7,10 @@
 // Full Astro Component Syntax:
 // https://docs.astro.build/core-concepts/astro-components/
 
+import { env } from 'cloudflare:workers'
 import { DoesItAPI } from '~/helpers/api/client.js'
+import { appIconBase } from '~/helpers/app-icon-paths.js'
+import { appIconsForListings } from '~/helpers/public-app-icons.js'
 import { publicRuntimeConfig } from '~/helpers/public-runtime-config.mjs'
 import {
     applyResponseDefaults
@@ -28,7 +31,10 @@ export const prerender = false
 applyResponseDefaults( Astro )
 
 const homePageKindPage = await DoesItAPI.kind.app(1).get()
-const allAppsSummary = await DoesItAPI('all-apps-summary').get()
+const [allAppsSummary, appIcons] = await Promise.all( [
+    DoesItAPI('all-apps-summary').get(),
+    appIconsForListings( env.ICONS, homePageKindPage.items )
+] )
 
 // console.log( allAppsSummary )
 ---
@@ -59,6 +65,8 @@ const allAppsSummary = await DoesItAPI('all-apps-summary').get()
             <Search
                 kind-page={ homePageKindPage }
                 list-summary={ allAppsSummary }
+                app-icons={ appIcons }
+                icon-base={ appIconBase }
 
                 client:load
             >

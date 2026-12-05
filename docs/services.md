@@ -28,7 +28,7 @@ To show a Logic screenshot or video on the audit page, set `auditPage.media.src`
 
 ## Where cards show
 
-At most one card per page, chosen by `getServiceCardType()`:
+Listing pages choose their card with `getServiceCardType()`. Other pages place the card directly.
 
 | Page | Card | Experiment |
 | --- | --- | --- |
@@ -38,7 +38,12 @@ At most one card per page, chosen by `getServiceCardType()`:
 | `/app/*` on `revivalAllowlist` (e.g. True-Fi) | `revival` | `revival-v1` |
 | `/kind/music-and-audio-tools/` | `audio`, above the ad in the search slot | `audio-headlines-v2` |
 | `/` | `audio`, only while the search box text matches `audioSearchTerms` | `audio-headlines-v2` |
+| `/plugin-scanner` | `desktop-plugin-scanner`, beneath the browser scanner | `desktop-plugin-scanner-v1` (one baseline headline) |
 | Games, formulas, other apps | none | |
+
+The desktop scanner card collects early-access interest. It submits
+`desktop-plugin-scanner` as a `waitlist` request, with a required email and
+optional DAW names in `details.daw`. The card shows no price.
 
 An `/app/*` listing counts as audio when it is in Music and Audio Tools, its
 slug is in `audioAppSlugs`, or its name or an alias contains one of
@@ -306,4 +311,66 @@ Counts only:
 ```sh
 npx wrangler d1 execute doesitarm-subscriptions --remote --config workers/subscriptions/wrangler.jsonc --command "
 SELECT offer, kind, card, variant, COUNT(*) AS requests FROM service_requests GROUP BY 1, 2, 3, 4"
+```
+
+## Listing submissions
+
+`/submit` accepts app, plug-in and game requests and listing corrections. It
+reuses the service Turnstile widget and IP and email rate limits. The Worker
+requires the `TURNSTILE_SECRET` and verifies the hostname and
+`catalog-submission` action before saving. Migration
+`0009_create_submissions.sql` adds a private D1 table. Identical normalized
+names, kinds and keyed IP hashes within 24 hours count as one submission.
+The optional reply email is used for the maintainer notification.
+
+The Worker sends one email per accepted row through `SERVICE_EMAIL`. It also
+tries to open an issue if `GITHUB_ISSUES_TOKEN` is configured. Issues are
+capped at 10 attempts per rolling hour and 40 per rolling day across all
+visitors. Quota, a missing token and a failed GitHub request leave a saved
+`issue_pending` row for manual triage. The Worker records
+`issue_attempted_at` before calling GitHub and `email_sent_at` when the
+binding accepts the email. Check Worker logs for delivery errors by row ID.
+
+### Compare list button clicks
+
+Clicks are counted only when optional tracking is allowed. `card = 'list-end'`
+identifies these controls, `variant` identifies the list type (`app`, `game`
+or `plugin`), and `experiment` is empty because the three choices are shown
+together. `path` gives the list page without a search query.
+
+```sh
+npx wrangler d1 execute doesitarm-subscriptions --remote --config workers/subscriptions/wrangler.jsonc --command "
+SELECT variant, path, control, COUNT(*) AS clicks,
+       COUNT(DISTINCT NULLIF(browser, '')) AS browsers
+FROM service_events
+WHERE event = 'click' AND card = 'list-end'
+  AND control IN ('list-scan', 'list-github', 'list-submit')
+  AND created_at >= strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-30 days')
+GROUP BY variant, path, control
+ORDER BY variant, path, control;"
+```
+
+### Count accepted submissions
+
+D1 represents all accepted submissions, including direct and correction links
+and visitors who decline optional tracking. Compare click choices using the
+first query. These totals use a broader population than the click counts.
+
+```sh
+npx wrangler d1 execute doesitarm-subscriptions --remote --config workers/subscriptions/wrangler.jsonc --command "
+SELECT kind, COUNT(*) AS submissions,
+       SUM(issue_status = 'issue_created') AS issues_created,
+       SUM(issue_status = 'issue_pending') AS issues_pending,
+       COUNT(email_sent_at) AS emails_accepted
+FROM submissions
+WHERE created_at >= strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-30 days')
+GROUP BY kind
+ORDER BY kind;"
+
+npx wrangler d1 execute doesitarm-subscriptions --remote --config workers/subscriptions/wrangler.jsonc --command "
+SELECT id, created_at, kind, email_sent_at, issue_status, issue_attempted_at, issue_url
+FROM submissions
+WHERE issue_status = 'issue_pending' OR email_sent_at IS NULL
+ORDER BY created_at DESC
+LIMIT 50;"
 ```

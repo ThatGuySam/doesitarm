@@ -26,7 +26,12 @@
   ],
 
   "services": [
-    { "binding": "SCANNER_V3", "service": "doesitarm-scanner-preview" }
+    { "binding": "SCANNER_V3", "service": "doesitarm-scanner-preview" },
+    { "binding": "ICONS", "service": "doesitarm-icons" }
+  ],
+
+  "ratelimits": [
+    { "name": "APP_ICON_RATE_LIMIT", "namespace_id": "65001", "simple": { "limit": 240, "period": 60 } }
   ],
 
   "vars": {

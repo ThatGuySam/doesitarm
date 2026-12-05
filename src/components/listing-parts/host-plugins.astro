@@ -8,22 +8,58 @@ interface Props {
 }
 const { endpoint } = Astro.props
 const matches = verifiedPluginsForHost(endpoint)
+const countLabel = matches.length === 1 ? '1 plug-in' : `${matches.length} plug-ins`
 ---
 { matches.length > 0 && (
-    <section class="w-full space-y-3 text-left" aria-labelledby="verified-plugins">
-        <h2 id="verified-plugins" class="text-xl font-semibold">Verified plug-ins</h2>
-        <ul class="divide-y divide-white/10">
-            { matches.map(([first, ...rest]) => (
-                <li class="space-y-2 py-3">
-                    <a class="font-semibold underline" href={ productPath(first.product) }>{ first.product.name }</a>
-                    { [first, ...rest].map(match => (
-                        <div class="space-y-1">
-                            <VerifiedConfiguration match={ match } />
-                            <a class="text-sm underline" href={ `${productPath(match.product)}#${buildAnchor(match.build)}` }>Scanned build</a>
-                        </div>
+    <section class="relative w-full text-left" aria-labelledby="verified-plugins">
+        <h2 id="verified-plugins" class="sr-only">Verified plug-ins</h2>
+        <details class="host-plugins-disclosure rounded-xl border border-white/10 bg-black/20">
+            <summary class="host-plugins-summary flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm text-gray-200 hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400">
+                <span class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1.5">
+                    <span class="font-medium text-white">Verified plug-ins<span class="sr-only">: </span></span>
+                    <span class="rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-xs font-medium leading-none text-gray-200">{ countLabel }</span>
+                </span>
+                <svg class="host-plugins-chevron h-4 w-4 shrink-0 text-gray-400 transition-transform duration-150" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" focusable="false">
+                    <path d="M6 8l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </summary>
+
+            <div class="border-t border-white/10 px-4 py-3 text-xs text-gray-300">
+                <ul class="divide-y divide-white/10">
+                    { matches.map(([first, ...rest]) => (
+                        <li class="space-y-2 py-2.5 first:pt-0 last:pb-0 [overflow-wrap:anywhere]">
+                            <a class="font-semibold text-white underline hover:text-gray-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400" href={ productPath(first.product) }>{ first.product.name }</a>
+                            { [first, ...rest].map(match => (
+                                <div class="space-y-1">
+                                    <VerifiedConfiguration match={ match } />
+                                    <a class="text-xs underline text-gray-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400" href={ `${productPath(match.product)}#${buildAnchor(match.build)}` }>Scanned build</a>
+                                </div>
+                            )) }
+                        </li>
                     )) }
-                </li>
-            )) }
-        </ul>
+                </ul>
+            </div>
+        </details>
     </section>
 ) }
+
+<style>
+    .host-plugins-summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .host-plugins-disclosure[open] > .host-plugins-summary {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+
+    .host-plugins-disclosure[open] .host-plugins-chevron {
+        transform: rotate(180deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .host-plugins-chevron {
+            transition: none;
+        }
+    }
+</style>

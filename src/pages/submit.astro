@@ -1,0 +1,21 @@
+---
+import CatalogSubmissionForm from '~/src/components/catalog-submission-form.astro'
+import Layout from '~/src/layouts/default.astro'
+
+export const prerender = false
+
+Astro.response.headers.set( 'Cache-Control', 'no-store' )
+Astro.response.headers.set( 'Cloudflare-CDN-Cache-Control', 'no-store' )
+Astro.response.headers.set( 'Referrer-Policy', 'origin' )
+Astro.response.headers.set( 'X-Robots-Tag', 'noindex' )
+---
+
+<Layout allowOptionalTracking={ false } headOptions={ {
+    title: 'Submit on Does It ARM',
+    description: 'Request an app, game or plug-in, or report a correction.',
+    pathname: '/submit'
+} }>
+    <meta slot="head" name="robots" content="noindex" />
+    <script slot="head" is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <CatalogSubmissionForm />
+</Layout>

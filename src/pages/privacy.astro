@@ -45,8 +45,8 @@ applyResponseDefaults( Astro )
         <h3>Visiting the website</h3>
         <ul>
             <li><strong>Hosting logs.</strong> The site runs on Cloudflare, and a few data functions run on Vercel. Like any web host, they process your IP address, browser user agent and the pages you request so they can deliver the site and protect it from abuse. Their logs are kept under their own policies.</li>
-            <li><strong>Analytics and ads.</strong> We measure visits and service offer interactions, test offer headlines, and show ads on some pages. The table below describes the providers and what they receive.</li>
-            <li><strong>Search.</strong> Site search runs in your browser. Your search terms are not sent to us.</li>
+            <li><strong>Analytics and ads.</strong> We measure visits and clicks on service offers and listing buttons, test offer headlines, and show ads on some pages. The table below describes the providers and what they receive.</li>
+            <li><strong>Search.</strong> Site search runs in your browser. If you open the submission form from a search, we use your search term to fill in the name.</li>
             <li><strong>Affiliate links.</strong> If you follow an affiliate link and make a purchase, we may earn a commission. The destination may set its own cookies.</li>
         </ul>
         <p>In the EU, the rest of the European Economic Area, the UK and Switzerland, analytics and ad scripts stay off until you select <strong>Accept</strong> in the cookie banner. We apply the same rule when we can't determine your region. <strong>Reject</strong> keeps them off. Your choice is saved in your browser's local storage. Use <strong>Cookie settings</strong> in the footer to change it at any time.</p>
@@ -54,8 +54,8 @@ applyResponseDefaults( Astro )
         <h3>Email signups</h3>
         <ul>
             <li><strong>App updates newsletter.</strong> When you sign up in the site footer, we store your email address, when you signed up and where on the site, in a Cloudflare database. We send the newsletter through Kit (kit.com). We pass your address to Kit, which sends you a confirmation email first and handles unsubscribes and bounces.</li>
-            <li><strong>App alerts and waitlists (where offered).</strong> If you sign up for alerts about an app or for a waitlist, we store your email address, what you signed up for and the page you used. You must confirm by clicking a link in an email before we send you anything else. Unconfirmed signups are deleted after about 72 hours. These emails are sent through Cloudflare Email Sending.</li>
-            <li><strong>Service requests.</strong> If you use a form on our services pages, we store your email address, the offer, any app and details you enter, and the page you used, so we can reply.</li>
+            <li><strong>App alerts and email-confirmed waitlists.</strong> If you sign up for alerts about an app or for a waitlist, we store your email address, what you signed up for and the page you used. You must confirm by clicking a link in an email before we send you anything else. Unconfirmed signups are deleted after about 72 hours. These emails are sent through Cloudflare Email Sending.</li>
+            <li><strong>Service requests.</strong> If you use a service form, we store your email address, the offer, any app and details you enter, and the page you used, so we can reply. The desktop plug-in scanner waitlist uses a service form. We use your email to contact you about early access and store the DAWs you choose to share.</li>
         </ul>
         <p>To slow down spam, signups are rate limited using your IP address and email address. These limits are checked with hashed values and are not saved with your signup. Every email we send has an unsubscribe link, or you can email us to unsubscribe.</p>
 
@@ -87,6 +87,9 @@ applyResponseDefaults( Astro )
         <p><strong>Why we collect app details.</strong> App details help us keep the public compatibility list accurate and find newer versions of an app that run natively. We have a legitimate interest in this, and it benefits everyone who uses the list. You can object at any time: use the newer scanner with the setting turned off, scan offline, or email us to ask us to remove a report.</p>
         <p><strong>Public apps only.</strong> We want details about publicly available apps, not internal or confidential ones. Please do not scan apps that contain confidential information, such as in-house company apps, while sharing is on. We may delete scan data that looks like it comes from a non-public app.</p>
 
+        <h3>The audio plug-in scanner</h3>
+        <p>The <a href="/plugin-scanner">audio plug-in scanner</a> reads the files and folders you select in your browser. It keeps those files and their scan results on your device.</p>
+
         <h3>The MCP server and inventory API</h3>
         <p>The Does It ARM MCP server lets AI assistants look up compatibility data. The REST inventory endpoint at <code>mcp.doesitarm.com/v1/inventory</code> provides the same inventory check over HTTP. Both are read-only and require no account.</p>
         <p>We count tool calls and inventory requests by tool or route, AI client when available, and country to understand usage while keeping what you ask or send out of the analytics.</p>
@@ -99,6 +102,7 @@ applyResponseDefaults( Astro )
 
         <h3>Emailing us and contributing</h3>
         <p>If you email us, we keep the conversation so we can refer back to it. If you suggest an app on GitHub, your post is public on GitHub and GitHub's privacy policy applies.</p>
+        <p>If you use the submission form, we store your report and email it to the maintainers. We use a keyed hash of your IP address to catch repeat submissions within 24 hours. Report details may appear in a public GitHub issue. Your optional reply email and your IP address stay out of that issue.</p>
 
         <h2 id="data-recipients">Who we share data with</h2>
         <div class="recipient-table" tabindex="0" role="region" aria-labelledby="data-recipients">
@@ -132,6 +136,7 @@ applyResponseDefaults( Astro )
             <li>Newsletter: while you are subscribed. After you unsubscribe, we may keep your address marked as unsubscribed so we do not email you again. Ask us if you want it deleted completely.</li>
             <li>Unconfirmed alert signups: about 72 hours.</li>
             <li>Service requests and emails: as long as we need them to reply and keep a record, or until you ask us to delete them.</li>
+            <li>Listing submissions: as long as we need them to review and keep a record, or until you ask us to delete them. GitHub's privacy policy applies to public issues.</li>
             <li>Scan reports: as long as they are useful to the public compatibility list.</li>
             <li>Hosting logs and analytics: as set by each provider's retention settings.</li>
         </ul>

@@ -1,0 +1,32 @@
+.app-icon-image {
+    display: block;
+    flex: none;
+    aspect-ratio: 1;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.app-icon-image[data-icon-ready] {
+    opacity: 1;
+}
+
+.app-icon-image + .app-icon-fallback {
+    transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.app-icon-image[data-icon-ready] + .app-icon-fallback {
+    opacity: 0;
+}
+
+.app-icon-image[data-icon-ready="cached"],
+.app-icon-image[data-icon-ready="cached"] + .app-icon-fallback {
+    transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-icon-image,
+    .app-icon-image + .app-icon-fallback {
+        transition: none;
+    }
+}

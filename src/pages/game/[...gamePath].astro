@@ -2,6 +2,7 @@
 // Full Astro Component Syntax:
 // https://docs.astro.build/core-concepts/astro-components/
 
+import { env } from 'cloudflare:workers'
 import { getListing } from '~/helpers/api/client.js'
 import {
     catchRedirectResponse,
@@ -73,6 +74,7 @@ if ( isBenchmarkPage ) {
     { isBenchmarkPage ? (
         <VideoListing
             listing={ appListing }
+            icons={ env.ICONS }
         />
     ) : (
          <Listing

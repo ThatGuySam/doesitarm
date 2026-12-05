@@ -11,6 +11,7 @@ const serviceEvents = new Set( [ 'impression', 'click', 'submit' ] )
 const browserPattern = /^[a-f0-9-]{16,40}$/
 export const serviceOffers = new Set( [
     'studio-upgrade-audit',
+    'desktop-plugin-scanner',
     'app-revival',
     'mac-fleet-readiness',
     'audio-session-rescue',
@@ -98,6 +99,7 @@ export function parseServiceRequest ( body, email ) {
     }
 
     if ( ( kind === 'revival' ) !== ( offer === 'app-revival' ) ) return null
+    if ( offer === 'desktop-plugin-scanner' && kind !== 'waitlist' ) return null
 
     const details = {}
     for ( const [ field, maximum ] of Object.entries( detailFields ) ) {
@@ -149,7 +151,7 @@ export async function saveServiceRequest ( database, request ) {
 const turnstileHosts = new Set( [ 'doesitarm.com', 'cf.doesitarm.com' ] )
 
 // Checks a Turnstile token with Cloudflare. Skipped while TURNSTILE_SECRET is unset.
-export async function verifyTurnstile ( env, token, remoteIp ) {
+export async function verifyTurnstile ( env, token, remoteIp, expectedAction = '' ) {
     const secret = env.TURNSTILE_SECRET?.trim()
     if ( !secret ) return true
     if ( typeof token !== 'string' || !token || token.length > 2048 ) return false
@@ -168,7 +170,8 @@ export async function verifyTurnstile ( env, token, remoteIp ) {
         const result = await response.json()
         const extraHosts = ( env.TURNSTILE_EXTRA_HOSTS || '' ).split( ',' ).map( host => host.trim() ).filter( Boolean )
 
-        return result.success === true &&
+        return response.ok && result.success === true &&
+            ( !expectedAction || result.action === expectedAction ) &&
             ( turnstileHosts.has( result.hostname ) || extraHosts.includes( result.hostname ) )
     } catch {
         console.error( 'Turnstile verification failed to run.' )

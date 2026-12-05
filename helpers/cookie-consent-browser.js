@@ -90,7 +90,7 @@ export async function initCookieConsent ( window ) {
         choice = value === 'accept' || value === 'reject' ? value : null
         banner.hidden = !consentRequired || choice !== null
         if ( preview ) return
-        const allowed = shouldLoadOptionalTracking( consentRequired, choice )
+        const allowed = banner.dataset.optionalTracking !== 'off' && shouldLoadOptionalTracking( consentRequired, choice )
 
         if ( allowed && !trackingStarted ) {
             trackingStarted = true

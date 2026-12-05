@@ -4,7 +4,11 @@
 import {
     ensureListingDetails
 } from '~/helpers/listing-page.js'
+import { appIconHash } from '~/helpers/app-icon-paths.js'
+import { appIconsForListings } from '~/helpers/public-app-icons.js'
+import { videoCompatibility } from '~/helpers/video-compatibility.js'
 
+import AppIcon from '~/src/components/app-icon.astro'
 import CompatibilityToday from '~/src/components/video/compatibility-today.astro'
 import Heading from '~/src/components/listing-parts/heading.astro'
 import RelatedVideos from '~/src/components/listing-parts/related-videos.astro'
@@ -12,11 +16,13 @@ import HtmlPlayer from '~/src/components/video/player.astro'
 
 
 const {
-  listing
+  listing,
+  icons
 } = Astro.props
 
 const details = ensureListingDetails( listing )
-const unverifiedApps = (details.initialVideo.appLinks ?? []).filter( app => !app.status )
+const unverifiedApps = details.type === 'video' ? ( details.initialVideo.appLinks ?? [] ).filter( app => !app.status ) : []
+const appIcons = await appIconsForListings( icons, [...videoCompatibility( details.initialVideo ), ...unverifiedApps] )
 
 ---
 <section class="container pb-16">
@@ -54,7 +60,7 @@ const unverifiedApps = (details.initialVideo.appLinks ?? []).filter( app => !app
 
         <hr class="w-full">
 
-        <CompatibilityToday video={ details.initialVideo } />
+        <CompatibilityToday video={ details.initialVideo } appIcons={ appIcons } />
 
         { unverifiedApps.length > 0 && details.type === 'video' &&
             <div
@@ -64,19 +70,24 @@ const unverifiedApps = (details.initialVideo.appLinks ?? []).filter( app => !app
                     text="📱 Related Apps"
                 />
                 <div class="featured-apps overflow-x-auto overflow-y-visible whitespace-no-wrap py-2 space-x-2">
-                    { unverifiedApps.map( appLink => (
-                        <a
+                    { unverifiedApps.map( appLink => {
+                        const hash = appIconHash( appIcons, appLink.endpoint )
+                        return <a
                             href={ appLink.endpoint }
                             role="button"
-                            class="relative items-center leading-5 font-bold text-white border border-transparent focus:outline-none focus:border-indigo-600 neumorphic-shadow-inner bg-darker hover:bg-indigo-400 active:bg-indigo-600 transition duration-150 ease-in-out inline-block text-xs rounded-md px-4 py-2"
-                        >{ appLink.name }</a>
-                    ) ) }
+                            class:list={ ['relative items-center leading-5 font-bold text-white border border-transparent focus:outline-none focus:border-indigo-600 neumorphic-shadow-inner bg-darker hover:bg-indigo-400 active:bg-indigo-600 transition duration-150 ease-in-out text-xs rounded-md px-4 py-2', hash ? 'inline-flex gap-2' : 'inline-block'] }
+                        >
+                            <AppIcon hash={ hash } size={ 24 } />
+                            { appLink.name }
+                        </a>
+                    } ) }
                 </div>
             </div>
         }
 
         <RelatedVideos
             listing={ listing }
+            icons={ icons }
             showCompatibility={ details.type !== 'video' }
         />
 

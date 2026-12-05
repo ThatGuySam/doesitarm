@@ -84,6 +84,12 @@ export const serviceExperiments = {
             ...intelDependencyVariants
         ]
     },
+    'desktop-plugin-scanner-v1': {
+        control: 'all-folders',
+        variants: [
+            { id: 'all-folders', headline: 'Want to scan every plug-in folder on your Mac at once?' }
+        ]
+    },
     'revival-v1': {
         control: 'r1',
         variants: [
@@ -118,6 +124,12 @@ export const serviceCards = {
         subhead: 'One Logic session and its plug-ins.',
         primary: { label: 'Logic upgrade audit', href: auditPagePath },
         secondary: { label: 'Audit waitlist' }
+    },
+    'desktop-plugin-scanner': {
+        offer: 'desktop-plugin-scanner',
+        experiment: 'desktop-plugin-scanner-v1',
+        subhead: 'Get early access to the desktop scanner.',
+        primary: { label: 'Join the waitlist' }
     },
     // Discontinued apps (data/revival-apps.json or a listing that says discontinued)
     'revival': {

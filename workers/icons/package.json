@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "name": "doesitarm-icons",
+  "version": "1.0.0",
+  "description": "Scheduled sync and service-binding icon server for Does It ARM",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "vitest": "5.1.2"
+  }
+}

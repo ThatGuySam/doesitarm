@@ -23,8 +23,10 @@ def scan(name="Example", vendor="Maker", format="VST3", archs="x86_64;arm64",
     }
 
 
-def catalog(*rows, identities=IDENTITY, previous=None, checked="2026-11-27", published="2026-11-28"):
-    return corpus.make_catalog(rows, identities, checked, published, previous=previous)
+def catalog(*rows, identities=IDENTITY, previous=None, checked="2026-11-27", published="2026-11-28",
+            release_dates=None):
+    return corpus.make_catalog(rows, identities, checked, published, previous=previous,
+                               release_dates=release_dates)
 
 
 class PluginCorpusTests(unittest.TestCase):
@@ -57,6 +59,23 @@ class PluginCorpusTests(unittest.TestCase):
         self.assertEqual(release["releaseLabel"], "v1.2.0")
         self.assertIsNone(release["publisherVersion"])
         self.assertEqual([group["bundleVersion"] for group in release["formats"]], [None, "1.2.0"])
+
+    def test_release_date_requires_matching_archive_and_release_url(self):
+        row = scan()
+        evidence = {
+            row["sha256"]: {"releaseUrl": row["source_url"], "releasedOn": "2025-11-30"},
+        }
+        product, = catalog(row, release_dates=evidence)["products"]
+        self.assertEqual(product["releases"][0]["releasedOn"], "2025-11-30")
+
+        for rows in [
+            (scan(package="b"),),
+            ({**row, "source_url": "https://example.com/other-download"},),
+            (row, scan(format="AU", package="b")),
+        ]:
+            with self.subTest(rows=rows):
+                product, = catalog(*rows, release_dates=evidence)["products"]
+                self.assertIsNone(product["releases"][0]["releasedOn"])
 
     def test_companions_and_nested_modules_do_not_expand_public_formats(self):
         nested = scan(name="plugin")

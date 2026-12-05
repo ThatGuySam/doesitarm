@@ -233,6 +233,11 @@ export default {
                     url: '/audio-plugins',
                 },
                 {
+                    emoji: '🔍',
+                    label: 'Plug-in scanner',
+                    url: '/plugin-scanner',
+                },
+                {
                     emoji: '🧪',
                     label: 'App Test',
                     url: '/apple-silicon-app-test',
