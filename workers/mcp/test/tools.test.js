@@ -168,6 +168,8 @@ describe( 'Worker HTTP handler', () => {
         expect( page.status ).toBe( 200 )
         const html = await page.text()
         expect( html ).toContain('claude mcp add --transport http doesitarm')
+        expect( html ).toContain('<a href="https://claude.ai/plugins/id/plugin_014pvqxWwnLHYcf5tizhcGWS">Claude directory</a>')
+        expect( html ).toContain('<a href="https://chatgpt.com/plugins/plugin_asdk_app_6b0a4fd1a924819192754982e271853f">ChatGPT plugin directory</a>')
 
         const vscode = new URL( html.match(/href="([^"]+)">Add to VS Code<\/a>/)[1].replace( '&amp;', '&' ) )
         const cursor = new URL( html.match(/href="([^"]+)">Add to Cursor<\/a>/)[1].replace( '&amp;', '&' ) )

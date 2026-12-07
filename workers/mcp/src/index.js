@@ -104,6 +104,7 @@ function infoPage ( origin ) {
 <p>${ SERVER_DESCRIPTION } The public <a href="https://doesitarm.com">Does It ARM</a> <a href="https://modelcontextprotocol.io">MCP</a> server is read-only and requires no account. Connect over Streamable HTTP at the endpoint below. See the <a href="https://github.com/ThatGuySam/doesitarm/blob/master/docs/mcp.md">tool reference and examples</a>.</p>
 <p>Endpoint (Streamable HTTP): <code>${ endpoint }</code></p>
 <h2>Install</h2>
+<p><a href="https://claude.ai/plugins/id/plugin_014pvqxWwnLHYcf5tizhcGWS">Claude directory</a> · <a href="https://chatgpt.com/plugins/plugin_asdk_app_6b0a4fd1a924819192754982e271853f">ChatGPT plugin directory</a></p>
 <p><a href="https://insiders.vscode.dev/redirect/mcp/install?name=doesitarm&amp;config=${ vscodeConfig }">Add to VS Code</a> · <a href="https://cursor.com/install-mcp?name=doesitarm&amp;config=${ cursorConfig }">Add to Cursor</a></p>
 <p><b>Claude</b> (Settings → Connectors → Add custom connector): paste <code>${ endpoint }</code></p>
 <p><b>Claude Code</b></p>
