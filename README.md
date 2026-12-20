@@ -768,6 +768,7 @@ Builds - [Java on M1 Benchmarks](https://docs.google.com/spreadsheets/d/1g4U7LAI
 * [VLC](https://www.videolan.org/vlc/download-macosx.html) - ✅ Yes, Full Native Apple Silicon Support as of v3.0.12 - [Release Notes](https://www.videolan.org/news.html#news-2021-01-12)
 * [Xbox Game Pass for PC](https://www.xbox.com/en-US/xbox-game-pass/pc-games) - ✳️ Yes, works via Parallels virtualization - [Download Parallels](https://prf.hn/l/6qOdLPB)
 * [Zenaria](https://zenaria.ru/en/mac) - ✅ Native Apple Silicon support in v11.21.8, ad hoc signed - [Mac requirements](https://zenaria.ru/en/mac) [Official download](https://zenaria.ru/download/mac) [Issue](https://github.com/ThatGuySam/doesitarm/issues/1122)
+* [ZippDesk](https://www.zippdesk.com/) - ✅ Yes, Native Apple Silicon Support as of v1.1.17 - [Download](https://www.zippdesk.com/download)
 * [Zwift](https://www.zwift.com/eu-de/download) - ✳️ Yes, works via Rosetta 2 as of v1.0 (25) - [Source](https://forums.zwift.com/t/m1-apple-silicon-compatibility/514491/81) [Verification](https://raw.githubusercontent.com/steve1878/images_does_it_arm/main/zwift_1.0_25.png)
 
 
