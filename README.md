@@ -604,6 +604,7 @@ Builds - [Java on M1 Benchmarks](https://docs.google.com/spreadsheets/d/1g4U7LAI
 * [Key Codes](https://manytricks.com/keycodes/) - ✅ Yes, Full Native Apple Silicon Support as of v2.2 - [Official Tweet](https://twitter.com/manytricks/status/1333456606449774595)
 * [Kimiko](https://kimiko.app/) - ✅ Native Apple Silicon support in v0.9.12 - [Release notes](https://docs.kimiko.app/changelog/#v0912) [Issue](https://github.com/ThatGuySam/doesitarm/issues/1126)
 * [Lacona](https://lacona.app/) - ✅ Yes, Full Native Apple Silicon Support - [Article](https://setapp.sjv.io/apple-silicon-supported-apps) [View on Setapp](https://setapp.sjv.io/c/2708043/344402/5114)
+* [LanBridge](https://lanbridge.cc/) - ✅ Yes, Native Apple Silicon Support in v4.2.0 - [Release](https://github.com/JackieJLZW/lanbridge/releases/tag/v4.2.0) [Docs](https://github.com/JackieJLZW/lanbridge)
 * [Later](https://getlater.app/) - ✅ Yes, Native Apple Silicon Support - [Verfication](https://github.com/ThatGuySam/doesitarm/issues/971)
 * [LaunchBar](https://www.obdev.at/products/launchbar/download.html) - ✅ Yes, Full Native Apple Silicon Support - [Source](https://github.com/ThatGuySam/doesitarm/issues/320)
 * [Ledger Live](https://www.ledger.com/ledger-live/download) - ✳️ Yes, works via Rosetta 2 with native support in development - [Source](https://github.com/ThatGuySam/doesitarm/pull/396)
