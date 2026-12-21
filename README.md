@@ -279,6 +279,7 @@ Builds - [Java on M1 Benchmarks](https://docs.google.com/spreadsheets/d/1g4U7LAI
 
 
 #### Music and Audio Tools
+- [Needle](https://github.com/Yvsleyen00941/Needle) - Native Apple Silicon Now Playing companion for the macOS Dock corner.
 
 * [Adobe Audition](https://www.adobe.com/products/audition.html) - ✅ Native Apple Silicon support as of v14.2 - [Release announcement](https://community.adobe.com/questions-544/adobe-audition-14-2-is-now-available-160962) [Adobe compatibility](https://helpx.adobe.com/ca/download-install/apps/system-requirements/apps-compatibility-mac-apple-silicon.html)
 * [Airfoil](https://rogueamoeba.com/airfoil/mac/) - ✅ Yes, Initial Native Apple Silicon Support as of v5.10.0 - [Release Notes](https://rogueamoeba.com/airfoil/mac/releasenotes.php) [Official Post](https://weblog.rogueamoeba.com/2020/11/16/rogue-amoeba-software-updates-for-macos-11-big-sur-and-m1-chip-based-macs/) 
