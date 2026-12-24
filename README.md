@@ -996,6 +996,7 @@ Builds - [Java on M1 Benchmarks](https://docs.google.com/spreadsheets/d/1g4U7LAI
 * [Official Apple List](https://apps.apple.com/us/story/id1540024103) - Apple is a small tech company in Cupertino, CA
 * [Mac Source Ports](https://macsourceports.com/) - Classic PC Games ported to run ✅ Natively on Apple Silicon
 * [Is Windows on ARM Ready](https://iswindowsonarmready.netlify.app/) - List of _Windows_ apps natively supoorted by Windows on ARM
+* [Windows to Mac check](https://buymacbook.co/windows-to-mac) - What 572 Windows programs, games, files and devices do on an Apple Silicon Mac, each with a link to the page it rests on
 
 
 ## Apple Silicon Testing Tools
