@@ -72,9 +72,9 @@ These are the manually reported apps. You can search all apps on the website.
 
 #### Developer Tools
 
-* [010 Editor](https://www.sweetscape.com/download/010editor/) - ✅ Yes, Native Apple Silicon Support as of v17.0.2 - [Release Notes](https://www.sweetscape.com/010editor/release_notes.html)
-* [0xED](http://web.archive.org/web/20200809003058/http://www.suavetech.com:80/0xed/0xed.html) - ✳️ Yes, works via Rosetta 2 as of v1.1.4; no longer developed - [Verification](https://github.com/ThatGuySam/doesitarm/issues/1008)
 * [.NET](https://dotnet.microsoft.com/download) - ⏹ .NET Core nightly builds available, ongoing work for other frameworks - [Project Board](https://github.com/orgs/dotnet/projects/18)
+* [010 Editor](https://www.sweetscape.com/download/010editor/) - ✅ Yes, Native Apple Silicon Support as of v17.0.2 - [Release Notes](https://www.sweetscape.com/010editor/release_notes.html)
+* [0xED](https://web.archive.org/web/20200809003058/http://www.suavetech.com:80/0xed/0xed.html) - ✳️ Yes, works via Rosetta 2 as of v1.1.4; no longer developed - [Verification](https://github.com/ThatGuySam/doesitarm/issues/1008)
 * [Adobe XD](https://www.adobe.com/products/xd.html) - ✅ Yes, Native Apple Silicon Support as of v42 - [Official Article](https://helpx.adobe.com/in/xd/kb/big-sur-apple-silicon-rosetta-emulation.html) [Official Adobe Status Page](https://helpx.adobe.com/download-install/kb/apple-silicon-m1-chip.html)
 * [Alacritty](https://github.com/alacritty/alacritty/releases) - ✅ Yes, Native Apple Silicon Support as of v0.10.0 - [Release](https://github.com/alacritty/alacritty/releases/tag/v0.10.0) [Build Script](https://github.com/alacritty/alacritty/blob/v0.10.0/.github/workflows/release.yml) [Verification](https://github.com/ThatGuySam/doesitarm/issues/600)
 * [Anaconda](https://www.anaconda.com/products/individual#Downloads) - ✅ Yes, Native Apple Silicon Support as of v2022.05 - [Verification](https://github.com/ThatGuySam/doesitarm/issues/123#issuecomment-1149490298)
