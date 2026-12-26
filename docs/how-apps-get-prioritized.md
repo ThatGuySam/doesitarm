@@ -49,7 +49,9 @@ missing details there instead of opening another one.
 
 ## New apps and apps built with AI
 
-Both are welcome. Using AI to build an app doesn't count against it.
+Both are welcome. Using AI to build an app doesn't count against it, and it's
+fine if your agent does the whole submission. We just ask that the work is real:
+a complete submission, with links that show what it says.
 
 Not every app gets listed, though. We want each listing to be accurate and
 useful to someone looking for Mac software. If an app is new and there isn't
@@ -57,6 +59,11 @@ much public information about it yet, we'll lean on what you can show us,
 starting with the scan.
 
 ## Other ways to help
+
+**While you wait,** we may suggest an older listing to check. You can do it
+yourself or hand it to your AI agent, using
+[these instructions](help-check-a-listing.md). It's optional. A useful answer can
+move your submission up among similar ones, but it doesn't guarantee a listing.
 
 You don't need to have made an app to help:
 

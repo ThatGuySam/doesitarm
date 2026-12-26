@@ -58,6 +58,13 @@ When someone tags the maintainer or asks about a waiting submission, reply
 once: thank them, say it's being worked on, name what is missing if known, and
 link the public page. Do not promise a date.
 
+A reply may also suggest one older listing to recheck, using
+[these instructions](help-check-a-listing.md). Pick the listing yourself, never
+a competitor of the submitter's app, and one that no open PR already fixes. Open
+the source they link before changing anything. A useful answer, including "no
+change needed", breaks ties within a priority group. It never replaces evidence
+about their own app.
+
 ## Review criteria
 
 Use the current [PR template](../.github/PULL_REQUEST_TEMPLATE/app_addition_template.md) for listing format, ordering, status wording, and supported-version requirements. Use the matching [request](../.github/ISSUE_TEMPLATE/app-request-template.yml) or [update](../.github/ISSUE_TEMPLATE/app-update-template.yml) form for issue completeness. Check the existing README category, duplicates, and related contributions.
