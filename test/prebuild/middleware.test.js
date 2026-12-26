@@ -19,13 +19,16 @@ describe( 'site middleware', () => {
         [ '/app/visual-studio-code/', '/app/vs-code/' ],
         [ '/app/applepibaker', '/app/applepi-baker' ],
         [ '/app/ausweisapp2', '/app/ausweisapp' ],
-        [ '/app/soapui-571', '/app/soapui-572' ],
+        [ '/app/soapui-571', '/app/soapui' ],
         [ '/app/bitwig-studio/benchmarks', '/app/bitwig-studio' ],
         [ '/game/final-fantasy-xiv', '/app/final-fantasy-xiv-online' ],
         [ '/game/baldurs-gate-3/benchmarks', '/tv/baldurs-gate-3-on-apple-m1-performance-review-i-bzfj7ukg86k' ],
         [ '/plugin/dexed/', '/plugin/dexed' ],
         [ '/audio-plugins/', '/audio-plugins' ],
-        [ '/audio-plugins/page/2/', '/audio-plugins/page/2' ]
+        [ '/audio-plugins/page/2/', '/audio-plugins/page/2' ],
+        [ '/app/cheat-engine-73', '/app/cheat-engine' ],
+        [ '/app/soapui-572', '/app/soapui' ],
+        [ '/app/imazing-2', '/app/digidna-imazing' ]
     ])( 'redirects %s to %s', ( path, expectedLocation ) => {
         const rule = getRedirectRule( path )
 
