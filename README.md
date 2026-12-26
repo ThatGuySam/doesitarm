@@ -893,6 +893,7 @@ Builds - [Java on M1 Benchmarks](https://docs.google.com/spreadsheets/d/1g4U7LAI
 * [Displays for Mac](https://www.jibapps.com/apps/displays/) - ✅ Yes, Full Native Apple Silicon Support as of v1.9.7 - [Source](https://twitter.com/jibapps/status/1338478515453386755)
 * [Dusty](https://toprak.sh/dusty/) - ✅ Yes, Native Apple Silicon Support as of v1.2.0 - [Release Notes](https://github.com/yagcioglutoprak/dusty/releases/tag/v1.2.0) [Download](https://github.com/yagcioglutoprak/dusty/releases/download/v1.2.0/Dusty-1.2.0.dmg) [Source](https://github.com/yagcioglutoprak/dusty)
 * [EasyFind](https://www.devontechnologies.com/apps/freeware) - ✅ Yes, Native Apple Silicon Support as of v5.0.1
+* [FileMint](https://filemintapp.github.io/FileMint/en/) - ✅ Yes, Native Apple Silicon Support in v1.1.1 - [Release Notes](https://github.com/FileMintApp/FileMint/releases/tag/v1.1.1) [System Requirements](https://filemintapp.github.io/FileMint/en/install.html)
 * [Find Any File](https://apps.tempel.org/FindAnyFile/) - ✅ Yes, Native Apple Silicon Support as of v2.3
 * [GeekTool](https://www.tynsoe.org/geektool/) - ✅ Native Apple Silicon support in v3.4 - [Inspected Download](https://s3.tynsoe.org/geektool/GeekTool.app-v3.4-11-g0097512.zip)
 * [Gemini 2](https://macpaw.com/gemini) - ✳️ Yes, works via Rosetta 2 - [Official Tweet](https://twitter.com/MacPaw/status/1361651643591364613) [Article](https://setapp.sjv.io/apple-silicon-supported-apps) [View on Setapp](https://setapp.sjv.io/c/2708043/344369/5114)
