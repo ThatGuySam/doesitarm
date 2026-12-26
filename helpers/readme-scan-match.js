@@ -58,6 +58,7 @@ export const SEPARATE_PRODUCTS = new Map( [
     // Scan name = README name + extra words, from another vendor
     [ 'Anki', [ 'maccatalyst.social.street.MemoryAssistant' ] ],
     [ 'Dolphin', [ 'com.aldelaro5.dolphin-memory-engine' ] ],
+    [ 'Skype', [ 'com.microsoft.skypeforbusiness.webmeetings' ] ],
     [ 'Surge', [ 'org.surge-synth-team.surge-xt' ] ],
     [ 'Vienna', [ 'at.co.vsl.viennaensemblepro', 'at.co.vsl.viennaensemblepro.au3', 'at.co.vsl.standalone' ] ],
     // The vendor's uninstaller is a separate binary from the UAD software it removes.
