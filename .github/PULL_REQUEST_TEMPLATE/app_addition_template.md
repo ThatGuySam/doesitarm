@@ -8,6 +8,15 @@ You can get start a fork by simply editing the App List directly on GitHub with 
 ## App Being Added
 _The Name of the App being added_
 
+## Proof
+_This is what we check first. Pull requests with all of it get reviewed sooner._
+
+- Version checked:
+- Release or release notes for that exact version (not a "latest" link):
+- Screenshot of that version in the [Apple Silicon App Test](https://doesitarm.com/apple-silicon-app-test/), showing the app name, version and result:
+
+Using an AI agent is fine. Ask it to open every link it adds and never guess a version. See [how apps get prioritized](https://github.com/ThatGuySam/doesitarm/blob/master/docs/how-apps-get-prioritized.md).
+
 #### Open Questions and Pre-Merge TODOs
 - [ ] Keeps list alphabetical. 
 - [ ] Matches Standard App Line Format. 
