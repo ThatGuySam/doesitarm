@@ -611,7 +611,7 @@ Builds - [Java on M1 Benchmarks](https://docs.google.com/spreadsheets/d/1g4U7LAI
 * [Gramfix](https://gramfix.app/) - ✅ Yes, Full Native Apple Silicon Support as of v1.0.4 - [Download](https://gramfix.app/downloads/Gramfix-1.0.4-arm64.dmg)
 * [Grapefruit for Mac](https://haveagrapefruit.com/) - ✳️ Yes, works via Rosetta 2 translation - [Article](https://setapp.sjv.io/apple-silicon-supported-apps) [View on Setapp](https://setapp.sjv.io/grapefruit)
 * [Harvest for Mac](https://www.getharvest.com/apps/mac) - ✅ Yes, Full Native Apple Silicon Support - [Verification](https://github.com/ThatGuySam/doesitarm/issues/604#issue-835321721)
-* [Have You Rested?](https://have-you-rested.rolia.ee/) - ✅ Yes, Native Apple Silicon Support as of v0.1.27 - [Update feed](https://have-you-rested.rolia.ee/appcast.xml)
+* [Have You Rested](https://have-you-rested.rolia.ee/) - ✅ Yes, Native Apple Silicon Support as of v0.1.27 - [Update feed](https://have-you-rested.rolia.ee/appcast.xml)
 * [HCL Notes](https://www.hcltechsw.com/products/nd) - 🔶 Unknown, more info needed - [Discussion](https://domino-ideas.hcltechsw.com/ideas/NTS-I-1496)
 * [Highland 2](https://quoteunquoteapps.com/highland-2/) - ✅ Yes, Full Native Apple Silicon Support as of v2.9 - [App Store Story](https://apps.apple.com/us/story/id1540024103)
 * [Highlights for Mac](https://highlightsapp.net/) - ✅ Yes, Full Native Apple Silicon Support as of v2020.3 - [Official Blog](https://highlightsapp.net/blog/2020/11/12/Time-for-change/)
