@@ -35,6 +35,29 @@ An updated-at queue answers a different question. Include the issue link and
 one concrete next action for every result, including no action for a withdrawn
 request that is already closed.
 
+## Review order
+
+[How apps get prioritized](how-apps-get-prioritized.md) is the public
+explanation of this order. Keep the two in step.
+
+1. Already live: verify the listing and reply with its link.
+2. Wrong or outdated listings.
+3. Established apps, with use visible outside the developer's own site.
+4. New apps that include an app scan.
+5. New apps without one: ask for the scan, then wait for it.
+
+Within a group, take the submission with the most complete evidence first.
+
+For a new app without an established public record, require a screenshot from
+the [Apple Silicon App Test](https://doesitarm.com/apple-silicon-app-test/)
+showing the app name, version and result. A scan shows architecture only, so
+the review criteria below still apply. Being built with AI is not a reason to
+decline an app.
+
+When someone tags the maintainer or asks about a waiting submission, reply
+once: thank them, say it's being worked on, name what is missing if known, and
+link the public page. Do not promise a date.
+
 ## Review criteria
 
 Use the current [PR template](../.github/PULL_REQUEST_TEMPLATE/app_addition_template.md) for listing format, ordering, status wording, and supported-version requirements. Use the matching [request](../.github/ISSUE_TEMPLATE/app-request-template.yml) or [update](../.github/ISSUE_TEMPLATE/app-update-template.yml) form for issue completeness. Check the existing README category, duplicates, and related contributions.

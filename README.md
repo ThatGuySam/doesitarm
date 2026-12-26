@@ -18,6 +18,8 @@ Install the [Does It ARM inventory Agent Skill](skills/doesitarm-inventory/SKILL
 
 ## Contributing & Branch Policy
 
+Submitting an app? See [how apps get prioritized](docs/how-apps-get-prioritized.md) and what helps yours along.
+
 This repo uses **trunk-based development** — work is committed directly to `master`.
 
 **Do not create, switch to, or push git branches** (this applies to human contributors' automation and to AI coding agents alike — Claude Code, Codex/OMX, Cursor, etc.) **unless a human explicitly approves it or asks for a branch by name.** When in doubt, stay on `master` and ask first. See [AGENTS.md](AGENTS.md) for the agent-facing version of this rule.
