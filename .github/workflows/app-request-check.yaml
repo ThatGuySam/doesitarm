@@ -1,0 +1,30 @@
+name: check-app-request
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: read
+  # allow one comment and a label
+  issues: write
+
+concurrency:
+  group: app-request-${{ github.event.issue.number }}
+
+jobs:
+  check:
+    if: github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      # Needs Read+Write permissions to comment
+      # https://github.com/ThatGuySam/doesitarm/settings/actions
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const { run } = await import( `${ process.env.GITHUB_WORKSPACE }/.github/scripts/app-request-check.mjs` )
+            core.info( await run( { github, context } ) )

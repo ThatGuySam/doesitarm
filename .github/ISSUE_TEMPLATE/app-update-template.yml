@@ -17,6 +17,11 @@ body:
       - Check for an [existing issue](https://github.com/ThatGuySam/doesitarm/issues) first. If someone else has opened an issue describing the same problem, please upvote their issue rather than creating another one.
       - Provide as much detail as possible. The more detail you are able to provide, the better!
       - Write issues primarily in English.
+      ### Using an AI agent?
+
+      That's fine, it can fill out the whole thing. Ask it to open every link it adds, copy versions exactly, and write "not found" instead of guessing. The scan or screenshot has to be real.
+
+      See [how apps get prioritized](https://github.com/ThatGuySam/doesitarm/blob/master/docs/how-apps-get-prioritized.md).
       ---
 - type: textarea
   id: app-name
@@ -40,7 +45,7 @@ body:
     label: Proposed App Status
     description: |
       What's the current app status based off of current discussion or testing?
-      You can check the different statused here: https://github.com/ThatGuySam/doesitarm/blob/master/README.md#legend
+      You can check the different statuses here: https://github.com/ThatGuySam/doesitarm/blob/master/README.md#legend
     options:
         - ✅ Yes, Native Apple Silicon Support
         - ✳️ Yes, works via Translation or Virtualization
@@ -65,15 +70,33 @@ body:
     description: |
       This is so that when the App is ready for Apple Silicon users can quickly download the app
       and be confident that they are downloading from an official source.
+- type: input
+  id: app-version
+  attributes:
+    label: Which version did you check?
+    description: The exact version from the app's About window or release page. If you're not sure, say so.
+    placeholder: "1.2.3"
+  validations:
+    required: true
+- type: input
+  id: release-notes
+  attributes:
+    label: Release or release notes for that version
+    description: |
+      A link to that exact version, not a "latest" link, since that one changes with every release.
+    placeholder: https://github.com/example/example/releases/tag/v1.2.3
 - type: textarea
   id: verification-screenshots
   attributes:
-    label: Full Screenshot with the App and Activity Monitor(if self reporting) or Silicon Info
+    label: App scan or screenshot
     description: |
-      A screenshot with Activity Monitor open showing the App's architecture type. Example: [Issue #358](https://github.com/ThatGuySam/doesitarm/issues/358)
+      This is the most useful thing you can add, and it moves your request up. If you make the app and it's new, we need a scan before we can list it.
 
-      Tip: You can attach images clicking this area to highlight it and then dragging files in.
-      [Get Silicon Info](https://github.com/billycastelli/Silicon-Info)
+      Scan the same download your users get with the [Apple Silicon App Test](https://doesitarm.com/apple-silicon-app-test/) and attach a screenshot showing the app name, version and result. It runs in your browser and your app is never uploaded.
+
+      Activity Monitor showing the app's Kind column works too. Example: [Issue #358](https://github.com/ThatGuySam/doesitarm/issues/358)
+
+      Tip: Click this area, then drag your image in.
 - type: textarea
   id: additional-context
   attributes:
