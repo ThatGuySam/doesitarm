@@ -7,9 +7,16 @@ import {
 } from '~/helpers/constants.js'
 import { getSiteUrl } from '~/helpers/url.js'
 import { normalizeAstroPageUrlPath } from '~/helpers/api/sitemap/slashless.js'
+import { rosettaLaunchEnabled } from '~/helpers/rosetta-launch.js'
+import { getRedirectRule } from '../../../src/middleware-rules.js'
 
 const astroPageTemplatePath = './src/pages'
-const unlistedPages = new Set([ '/submit', '/icon-preview' ])
+const unlistedPages = new Set([
+    '/submit',
+    '/icon-preview',
+    // These answer 404 until the launch switch is on
+    ...( rosettaLaunchEnabled ? [] : [ '/rosetta-at-risk', '/rosetta-checker' ] )
+])
 
 export async function getUrlsForAstroDefinedPages () {
     const siteUrl = getSiteUrl()
@@ -35,7 +42,8 @@ export async function getUrlsForAstroDefinedPages () {
 
         if ( unlistedPages.has( pagePath ) ) continue
 
-        urls.push( pagePath )
+        // List the final address when the site redirects this one
+        urls.push( getRedirectRule( pagePath )?.to ?? pagePath )
     }
 
     return urls

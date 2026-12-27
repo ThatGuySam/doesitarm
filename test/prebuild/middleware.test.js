@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises'
+
 import { describe, expect, it, vi } from 'vitest'
 
 import { catchRedirectResponse } from '../../helpers/astro/request.js'
@@ -58,6 +60,18 @@ describe( 'site middleware', () => {
 
     it( 'leaves unmatched game paths to the listing route', () => {
         expect( getRedirectRule( '/game/kerbal-space-program' ) ).toBeNull()
+    } )
+
+    it( 'links the menu and the categories canonical straight to final addresses', async () => {
+        const navbar = await readFile( './components/navbar.vue', 'utf8' )
+        const categoriesPage = await readFile( './src/pages/categories.astro', 'utf8' )
+        const menuPaths = [ ...navbar.matchAll( /\burl: '(\/[^']*)'/g ) ].map( match => match[1] )
+        const canonicalPath = categoriesPage.match( /\bpathname: '([^']+)'/ )?.[1]
+
+        expect( menuPaths ).toContain( '/categories/' )
+        expect( menuPaths ).toContain( '/games/' )
+        expect( canonicalPath ).toBe( '/categories/' )
+        expect( [ ...menuPaths, canonicalPath ].filter( path => getRedirectRule( path ) !== null ) ).toEqual( [] )
     } )
 
     it( 'recognizes production hosts', () => {

@@ -7,6 +7,8 @@ import {
     normalizeAstroPageUrlPath,
     removeTrailingSlashesFromIndexUrls
 } from '~/helpers/api/sitemap/slashless.js'
+import { rosettaLaunchEnabled } from '~/helpers/rosetta-launch.js'
+import { getRedirectRule } from '../../src/middleware-rules.js'
 
 describe( 'astro page sitemap URLs', () => {
     beforeAll( () => {
@@ -32,6 +34,21 @@ describe( 'astro page sitemap URLs', () => {
         expect( urls ).not.toContain( '/submit' )
         expect( urls ).not.toContain( '/icon-preview' )
         expect( urls ).not.toContain( '/icon-preview/' )
+    })
+
+    it( 'lists final addresses instead of ones that redirect', async () => {
+        const urls = await getUrlsForAstroDefinedPages()
+
+        expect( urls ).toContain( '/categories/' )
+        expect( urls ).toContain( '/games/' )
+        expect( urls.filter( url => getRedirectRule( url ) !== null ) ).toEqual( [] )
+    })
+
+    it( 'lists the Rosetta pages only once they are launched', async () => {
+        const urls = await getUrlsForAstroDefinedPages()
+
+        expect( urls.includes( '/rosetta-at-risk' ) ).toBe( rosettaLaunchEnabled )
+        expect( urls.includes( '/rosetta-checker' ) ).toBe( rosettaLaunchEnabled )
     })
 
     it( 'leaves other index routes unchanged', async () => {

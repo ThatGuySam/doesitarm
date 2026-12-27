@@ -205,7 +205,7 @@ export default {
                 {
                     emoji: '🤖',
                     label: 'Categories',
-                    url: '/categories',
+                    url: '/categories/',
                 },
                 {
                     emoji: '💻',
@@ -225,7 +225,7 @@ export default {
                 {
                     emoji: '🎮',
                     label: 'Games',
-                    url: '/games',
+                    url: '/games/',
                 },
                 {
                     emoji: '🎛️',
