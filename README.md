@@ -556,6 +556,7 @@ Builds - [Java on M1 Benchmarks](https://docs.google.com/spreadsheets/d/1g4U7LAI
 * [Pixelmator Pro](https://pixelmator.com/pro) - ✅ Yes, full native support as of v2.0
 * [PixelStick](https://plumamazing.com/pixelstick) - ✳️ Original works via Rosetta 2; separate PixelStick Pro app is native - [Official Site](https://plumamazing.com/pixelstick)
 * [PureRef](https://www.pureref.com/download.php?forcePlatform=mac) - ✅ Yes, Native Apple Silicon Support as of v2.1.4 - [Release Notes](https://pureref.com/changelog.php)
+* [Refto](https://refto.one/) - ✅ Yes, Native Apple Silicon Support as of v0.1.0-beta.21 - [Release Notes](https://refto.one/app/changelog#v0.1.0-beta.21) [System Requirements](https://refto.one/app/docs/install-and-updates)
 * [SamyangLensManager](https://www.lksamyang.com/en/support/download?tab=software) - ✅ Yes, Native Apple Silicon Support as of v2.78 - [Official Article](https://www.lksamyang.com/en/support/notice/1190)
 * [SandollCloud](https://en.sandollcloud.com/download) - ✅ Yes, Native Apple Silicon Support as of v5.2.1 - [Download](https://en.sandollcloud.com/download) [Inspected Download](https://media.sandollcloud.com/SandollCloud/mac5/Program/SandollCloud5.dmg)
 * [Scribus](https://www.scribus.net/) - ✅ Yes, Native Apple Silicon Support as of v1.6.7 - [Evidence](https://sourceforge.net/projects/scribus/files/scribus/1.6.7/)
