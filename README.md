@@ -1372,6 +1372,7 @@ Builds - [Java on M1 Benchmarks](https://docs.google.com/spreadsheets/d/1g4U7LAI
 * [Camo Studio](https://reincubate.com/camo/) - ✅ Yes, Full Native Apple Silicon Support - [Release Notes](https://reincubate.com/support/camo/release-notes/#1.1.3.122)
 * [Canon IJ Scan Utility2](https://asia.canon/en/support/0200660310/) - ✅ Yes, Native Apple Silicon Support as of v2.4.3 - [Official Article](https://asia.canon/en/support/0200660310/) [Inspected Download](https://gdlp01.c-wss.com/gds/3/0200006603/04/misu-mac-2_4_3-ea21_3.dmg)
 * [Chia Blockchain](https://www.chia.net/) - ✅ Yes, Native Apple Silicon Support as of v1.2.0 - [Release](https://github.com/Chia-Network/chia-blockchain/releases/tag/1.2.0) [Issue](https://github.com/Chia-Network/chia-blockchain/issues/2313)
+* [Circularity](https://circularity.pages.dev/) - ✅ Yes, Native Apple Silicon Support in v0.5.2 - [Release Notes](https://github.com/kunal12krishna/Circularity/releases/tag/v0.5.2) [Source](https://github.com/kunal12krishna/Circularity)
 * [CleanMyMac](https://cleanmymac.com/) - ✅ Yes, Full Native Apple Silicon Support - [Article](https://setapp.sjv.io/apple-silicon-supported-apps) [View on Setapp](https://setapp.sjv.io/c/2708043/344326/5114)
 * [CleanShot X](https://cleanshot.com) - ✅ Yes, fully supported as of v3.4.4 - [Changelog](https://cleanshot.com/changelog/) [View on Setapp](https://setapp.sjv.io/c/2708043/569389/5114)
 * [Clearpane](https://getclearpane.app/) - ✅ Yes, Native Apple Silicon Support as of v0.4.3 - [Release Notes](https://getclearpane.app/changelog)
