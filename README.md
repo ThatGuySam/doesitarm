@@ -118,6 +118,7 @@ These are the manually reported apps. You can search all apps on the website.
 * [Core Shell](https://coreshell.app/) - ✳️ Yes, works via Rosetta 2 translation - [Article](https://setapp.sjv.io/apple-silicon-supported-apps) [View on Setapp](https://setapp.sjv.io/core-shell)
 * [Cornerstone](https://cornerstone.assembla.com/support) - ✳️ Yes, works via Rosetta 2 - [Release Notes](https://cornerstone.assembla.com/blog/2019/12/cornerstone-4-2-release-notes/) [Inspected Download](https://cornerstone.assembla.com/downloads/Cornerstone-4.2.zip)
 * [CotEditor](https://coteditor.com) - ✅ Yes, full native support as of 4.0.0 - [App Store](https://itunes.apple.com/app/coteditor/id1024640650)
+* [Crawler](https://gitlab.com/YKupriyanov/Crawler) - ✅ Yes, Full Native Apple Silicon Support as of v0.1.0 - [Release](https://gitlab.com/YKupriyanov/Crawler/-/releases/v0.1.0)
 * [Cyberduck](https://cyberduck.io/download/) - ✅ Yes, Native Apple Silicon Support as of v8.1.0 - [Release Notes](https://cyberduck.io/changelog/)
 * [Dart SDK](https://dart.dev/get-dart) - ✅ Yes, Native Apple Silicon Support as of v2.14.0 - [SDK Archive](https://dart.dev/get-dart/archive) [Issue](https://github.com/dart-lang/sdk/issues/42773)
 * [Dash for macOS](https://kapeli.com/dash) - ✅ Yes, Full Native Apple Silicon Support as of v6 - [Verification](https://github.com/ThatGuySam/doesitarm/issues/575#issue-812547431) [Release Notes](https://blog.kapeli.com/dash-6)
