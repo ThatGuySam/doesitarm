@@ -1,8 +1,8 @@
 {
   "name": "doesitarm",
   "displayName": "Does It ARM",
-  "version": "1.0.0",
-  "description": "Look up Apple Silicon compatibility for Mac apps, games, and Homebrew packages, check a list of apps, or check a Mac software inventory export, using the public Does It ARM catalog.",
+  "version": "1.0.1",
+  "description": "Look up Apple Silicon compatibility for Mac apps, games, and command-line tools, check a list of apps, or check a Mac software inventory export, using the public Does It ARM catalog.",
   "author": {
     "name": "Sam Carlton Creative LLC",
     "url": "https://doesitarm.com"
@@ -14,7 +14,6 @@
     "apple-silicon",
     "macos",
     "rosetta",
-    "homebrew",
     "mac-admin",
     "inventory"
   ],

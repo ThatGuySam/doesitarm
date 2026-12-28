@@ -1,6 +1,6 @@
 # Does It ARM plugin for Claude
 
-This plugin connects Claude to the public Does It ARM catalog, which tracks whether Mac apps, games and Homebrew packages run natively on Apple Silicon, through Rosetta 2, or not at all. It bundles the Does It ARM MCP server with the `doesitarm-inventory` skill for checking Mac software inventories.
+This plugin connects Claude to the public Does It ARM catalog, which tracks whether Mac apps, games and command-line tools run natively on Apple Silicon, through Rosetta 2, or not at all. It bundles the Does It ARM MCP server with the `doesitarm-inventory` skill for checking Mac software inventories.
 
 ## What you can do
 
@@ -10,12 +10,13 @@ This plugin connects Claude to the public Does It ARM catalog, which tracks whet
 
 ## Setup
 
-No account, sign-in or API key is needed. The plugin connects to the read-only server at `https://mcp.doesitarm.com/mcp`, the same URL as the Claude directory connector. Install the plugin, then connect the Does It ARM connector when Claude asks.
+No account or sign-in is needed. The plugin connects to the read-only server at `https://mcp.doesitarm.com/mcp`, the same URL as the Claude directory connector. After adding the plugin, connect the Does It ARM connector when Claude asks.
 
 ## Links
 
 - Connector listing: https://claude.ai/directory/connectors/doesitarm
 - Documentation: https://github.com/ThatGuySam/doesitarm/blob/master/docs/mcp.md
+- Local inventory importer: https://github.com/ThatGuySam/doesitarm/tree/master/tools/inventory-import
 - Privacy policy: https://doesitarm.com/privacy
 - Terms of use: https://doesitarm.com/terms
 - Support: https://github.com/ThatGuySam/doesitarm/issues
