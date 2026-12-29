@@ -1497,6 +1497,7 @@ Builds - [Java on M1 Benchmarks](https://docs.google.com/spreadsheets/d/1g4U7LAI
 * [PliimPRO](https://pliim.app/) - ✳️ Yes, works via Rosetta 2 translation - [Article](https://setapp.sjv.io/apple-silicon-supported-apps) [View on Setapp](https://setapp.sjv.io/c/2708043/860831/5114)
 * [PrintScreenly](https://bravely.dev/printscreenly) - ✅ Yes, Native Apple Silicon Support as of v1.14.3 - [Download v1.14.3](https://bravely.dev/downloads/PrintScreenly-1.14.3.dmg)
 * [Pure Paste](https://apps.apple.com/us/app/pure-paste/id1611378436?mt=12) - ✅ Native Apple Silicon support verified in v1.13.2 - [Official Site and Inspected Download](https://sindresorhus.com/pure-paste)
+* [Qesture](https://qesture.com/) - ✅ Yes, Native Apple Silicon Support as of v1.0.18 - [Release Notes](https://qesture.com/appcast.xml) [Article](https://www.ifun.de/qesture-erweiterte-fensterverwaltung-mit-maus-und-trackpad-296138/)
 * [Qfinder Pro](https://www.qnap.com/en/utilities/essentials) - ✅ Yes, Native Apple Silicon Support as of v7.14.1.0727 - [Official Article](https://www.qnap.com/en/how-to/faq/article/does-qfinder-pro-support-apple-silicon-arm-mac-natively) [Homebrew Cask](https://formulae.brew.sh/cask/qfinder-pro)
 * [QtScrcpy](https://github.com/barry-ran/QtScrcpy/releases) - ✅ Yes, Native Apple Silicon Support as of v4.2.1 - [Release](https://github.com/barry-ran/QtScrcpy/releases/tag/v4.2.1)
 * [Quitter](https://marco.org/apps#quitter) - ✅ Yes, Native Apple Silicon Support as of v1.0 - [Official Site](https://marco.org/apps#quitter)
