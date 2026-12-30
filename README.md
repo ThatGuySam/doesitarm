@@ -126,6 +126,7 @@ These are the manually reported apps. You can search all apps on the website.
 * [DbVisualizer](https://www.dbvis.com/download/) - ✅ Yes, Native Apple Silicon Support as of v26.3 - [Release Notes](https://www.dbvis.com/whatsnew/)
 * [DeltaWalker](https://www.deltawalker.com/download) - ✅ Yes, Native Apple Silicon Support as of v3.0.9 - [Evidence](https://www.deltawalker.com/new-and-noteworthy)
 * [Deno](https://deno.com/) - ✅ Yes, Full Native Apple Silicon Support - [Homebrew ARM Binaries](https://formulae.brew.sh/formula/deno) [Issue](https://github.com/denoland/deno/issues/8346)
+* [Depot CLI](https://github.com/depot/cli) - ✅ Yes, Native Apple Silicon Support as of v2.103.55 - [Release](https://github.com/depot/cli/releases/tag/v2.103.55) [Homebrew Formula](https://formulae.brew.sh/formula/depot)
 * [DevEco Studio](https://developer.huawei.com/consumer/en/deveco-studio/) - ✅ Yes, Native Apple Silicon Support as of v3.1 - [Version Archive](https://developer.huawei.com/consumer/cn/deveco-studio/archive/)
 * [DiffMerge](https://sourcegear.com/diffmerge/downloads.html) - ✳️ Stable 4.2.1 works via Rosetta 2; native arm64 in v5.0.0.1 prerelease - [Prerelease](https://github.com/sourcegear/diffmerge/releases/tag/v5.0.0.1)
 * [Docker](https://hub.docker.com/editions/community/docker-ce-desktop-mac) - ✅ Yes, Native Apple Silicon Support as of v4.3.0 - [Release Notes](https://docs.docker.com/desktop/mac/release-notes/#docker-desktop-430)
