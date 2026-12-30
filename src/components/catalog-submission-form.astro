@@ -8,6 +8,7 @@ const params = Astro.url.searchParams
 const requestedKind = params.get( 'kind' )
 const kind = requestedKind && Object.hasOwn( submissionKinds, requestedKind ) ? requestedKind : 'app'
 const name = ( params.get( 'name' ) || params.get( 'q' ) || '' ).trim().slice( 0, limits.name )
+const scanId = kind === 'app' ? ( params.get( 'scanId' ) || '' ).slice( 0, 36 ) : ''
 const rawSlug = params.get( 'slug' ) || ''
 const slug = kind === 'correction' && rawSlug.length <= limits.slug && submissionSlugPattern.test( rawSlug ) ? rawSlug : ''
 ---
@@ -40,7 +41,7 @@ const slug = kind === 'correction' && rawSlug.length <= limits.slug && submissio
                 <a class="underline text-indigo-300" href="/apple-silicon-app-test/">Scan your Mac app</a>
                 and choose “Save scan and submit app” to fill in this form. Already saved a scan? Paste its ID here.
             </p>
-            <input id="scan-id" name="scanId" maxlength="36" autocomplete="off" spellcheck="false"
+            <input id="scan-id" name="scanId" value={ scanId } maxlength="36" autocomplete="off" spellcheck="false"
                 aria-describedby="scan-help scan-status" required={ kind === 'app' } disabled={ kind !== 'app' } />
             <p id="scan-status" role="status" class="text-sm text-gray-300 break-words"></p>
         </div>

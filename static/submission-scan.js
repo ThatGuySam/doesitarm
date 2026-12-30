@@ -48,6 +48,7 @@
 
     for ( const radio of fields.kind ) radio.addEventListener( 'change', refresh )
     input.addEventListener( 'input', refresh )
-    input.value = new URLSearchParams( location.hash.slice( 1 ) ).get( 'scan' ) || input.value
+    input.value = new URLSearchParams( location.search ).get( 'scanId' ) ||
+        new URLSearchParams( location.hash.slice( 1 ) ).get( 'scan' ) || input.value
     refresh()
 }

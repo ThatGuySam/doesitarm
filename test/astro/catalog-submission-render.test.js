@@ -26,6 +26,12 @@ describe( 'catalog submission form', () => {
         expect( root.querySelector( '#scan-help a' ).getAttribute( 'href' ) ).toBe( '/apple-silicon-app-test/' )
     } )
 
+    it( 'prefills the saved ID from the scanner query string', async () => {
+        const id = crypto.randomUUID()
+        const root = await renderForm( '/submit?kind=app&scanId=' + id )
+        expect( root.querySelector( '[name=scanId]' ).value ).toBe( id )
+    } )
+
     it( 'renders a native form with query prefill, submit action, and labeled fields', async () => {
         const root = await renderForm( '/submit?kind=correction&name=A%26B&q=ignored&slug=a-b' )
         const form = root.querySelector( 'form' )

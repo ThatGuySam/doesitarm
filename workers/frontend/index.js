@@ -148,9 +148,9 @@ export default {
                 url.pathname = '/catalog-scan-view.js'
                 return uncached( await env.ASSETS.fetch( new Request( url, request ) ) )
             }
-            // Keep the lookup on the same catalog snapshot as the frontend build.
-            if ( asset === '/mac-catalog.json' ) {
-                url.pathname = '/scanner-next/mac-catalog.json'
+            // Share the site's grouped results list and its dependencies with the embedded scanner.
+            if ( ['/results-list.js', '/plugin-result.js', '/bundle-kind.js', '/notifications.js', '/mac-catalog.json'].includes( asset ) ) {
+                url.pathname = '/scanner-next' + asset
                 return env.ASSETS.fetch( new Request( url, request ) )
             }
             if ( scannerAsset.test( asset ) ) return fetchScanner( scanner, request, url, asset )

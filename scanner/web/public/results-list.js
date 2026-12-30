@@ -120,11 +120,16 @@ export class ResultsList {
   #searchDirty = false;
   #searching = false;
 
-  constructor(pool, mode) {
+  #checkUpgrade;
+  #upgradeConsent;
+
+  constructor(pool, mode, { checkUpgrade, upgradeConsent } = {}) {
+    this.#checkUpgrade = checkUpgrade;
+    this.#upgradeConsent = upgradeConsent;
     this.#pool = pool;
     this.#mode = mode;
     for (const format of ['csv', 'json']) {
-      get(`export-plugins-${format}`).addEventListener('click', () => void this.#downloadPlugins(format));
+      get(`export-plugins-${format}`)?.addEventListener('click', () => void this.#downloadPlugins(format));
     }
     crash.attach(() => this.crashSnapshot(), buildInfo);
     if (document.querySelector('.dia-scanner[data-plugin-page]')) {
@@ -227,6 +232,11 @@ export class ResultsList {
       ended: null, canceled: false, appCount: 0, pluginCount: 0, bytes: 0, active: 0, peak: 0, finished: 0,
       pending: 0, listing: 0, rows: [], children: new Map(), bundles: new Map(), bundleCoverage: new Map(), modes: new Set([this.#modeLabel(mode)]),
     };
+    const consent = this.#upgradeConsent?.();
+    if (consent) {
+      run.upgrades = new AbortController();
+      consent.addEventListener('abort', () => run.upgrades.abort(), { once: true, signal: run.upgrades.signal });
+    }
     const { field, input } = this.#runsByChoice;
     const value = String(this.#runs.length);
     run.option = new Option(redactPath(stats.folder_name || stats.method), value);
@@ -366,7 +376,10 @@ export class ResultsList {
   }
 
   cancelAll() {
-    for (const run of this.#runs) if (run.ended === null) run.canceled = true;
+    for (const run of this.#runs) {
+      if (run.ended === null) run.canceled = true;
+      run.upgrades?.abort();
+    }
     for (const listing of this.#artifactListings) listing.abort();
     this.#pool.cancelAll();
   }
@@ -425,6 +438,16 @@ export class ResultsList {
       this.#read(row, run, event.bytes ?? row.result.bytes_read, row.planned);
       row.samples = null;
       row.eta = null;
+      // The embedded scanner can opt into catalog checks before recovery drops the plist.
+      if (run.upgrades) {
+        const { signal } = run.upgrades;
+        this.#checkUpgrade?.(row, signal)?.then((upgrade) => {
+          if (!upgrade || signal.aborted) return;
+          row.upgrade = upgrade;
+          this.#dirty.add(row.id);
+          this.#requestRefresh();
+        });
+      }
       if (run.journal) void this.#saveRow(run, row).then(() => this.#finishResult(row, run));
       else this.#finishResult(row, run);
     }
@@ -459,6 +482,14 @@ export class ResultsList {
   #finishRun(run) {
     if (run.pending || run.listing || run.enumerated === null || run.ended !== null) return;
     run.ended = performance.now();
+    // Children can finish before their parent. Keep the full run for export, filters
+    // and totals, and paginate only the outermost results once discovery settles.
+    if (this.#cards.showComponents && run.bundles.size) {
+      run.roots = run.rows.filter(row => !run.bundles.has(row.parentBundlePath));
+      run.rootAppCount = run.roots.filter(row => row.kind === 'bundle').length;
+      this.#searchDirty = true;
+      this.#page = 0;
+    }
     if (run.journal) void this.#checkpoint(run, run.canceled ? 'canceled' : 'complete');
   }
 
@@ -613,9 +644,10 @@ export class ResultsList {
     let rows = [];
     const runs = this.#runs.slice().reverse();
     for (const run of runs) {
-      const total = run.rows.length;
+      const source = status || arch ? run.rows : run.roots ?? run.rows;
+      const total = source.length;
       for (let index = 0; index < total; index += 1) {
-        const row = run.rows[index];
+        const row = source[index];
         const matchesArch = !arch || (arch === 'none' ? row.result && !row.archNames.length : row.archNames?.includes(arch));
         if ((!status || row.status === status) && matchesArch) rows.push(row);
         if ((index & 127) === 0) {
@@ -654,11 +686,12 @@ export class ResultsList {
 
   clear() {
     if (this.#busy) return;
+    for (const run of this.#runs) run.upgrades?.abort();
     this.#rowCount = 0;
     this.#runs = [];
     this.#pluginRows = [];
-    get('plugin-exports').hidden = true;
-    get('scan-roots').hidden = true;
+    if (get('plugin-exports')) get('plugin-exports').hidden = true;
+    if (get('scan-roots')) get('scan-roots').hidden = true;
     this.#runsByChoice.input.replaceChildren();
     this.#diagnostics.reset();
     this.#tools.open = false;
@@ -689,7 +722,7 @@ export class ResultsList {
   #latestRows(start) {
     const rows = [];
     for (let index = this.#runs.length - 1; index >= 0 && rows.length < PAGE_SIZE; index -= 1) {
-      const batch = this.#runs[index].rows;
+      const batch = this.#runs[index].roots ?? this.#runs[index].rows;
       if (start >= batch.length) {
         start -= batch.length;
       } else {
@@ -701,7 +734,7 @@ export class ResultsList {
   }
 
   #renderPage(now = performance.now()) {
-    const total = this.#matched?.length ?? this.#rowCount;
+    const total = this.#matched?.length ?? this.#runs.reduce((n, run) => n + (run.roots ?? run.rows).length, 0);
     const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
     this.#page = Math.max(0, Math.min(this.#page, pages - 1));
     const start = this.#page * PAGE_SIZE;
@@ -714,7 +747,7 @@ export class ResultsList {
       this.#rendered.delete(id);
     }
     this.#tools.hidden = !this.#rowCount;
-    if (this.#rowCount > PAGE_SIZE && !this.#tools.dataset.paged) {
+    if (total > PAGE_SIZE && !this.#tools.dataset.paged && (!this.#cards.showComponents || !this.#busy)) {
       this.#tools.dataset.paged = 'true';
       this.#tools.open = true;
     }
@@ -742,6 +775,9 @@ export class ResultsList {
         this.#rendered.set(row.id, card);
         this.#cards.patch(row, card, now);
       } else if (this.#dirty.has(row.id)) this.#cards.patch(row, card, now);
+      if (row.children?.length && !this.#busy) {
+        this.#cards.showComponents?.(row, card, Boolean(this.#filters.status.value || this.#filters.arch.value));
+      }
       if (card.el === expected) expected = expected.nextElementSibling;
       else this.#list.insertBefore(card.el, expected);
     }
@@ -775,6 +811,7 @@ export class ResultsList {
 
   #renderRoots(folder) {
     const label = get('scan-roots');
+    if (!label) return;
     const roots = folder?.enumerated != null ? folder.stats.roots : [];
     const lines = [];
     for (const [status, text] of [['scanned', 'Scanned'], ['partial', 'Partially scanned'], ['skipped', 'Skipped']]) {
@@ -815,9 +852,10 @@ export class ResultsList {
     const counts = [];
     const folder = this.#latestFolder;
     this.#renderRoots(folder);
-    get('plugin-exports').hidden = !this.#pluginRows.length;
-    if (folder?.enumerated != null && folder.appCount) {
-      counts.push(`Found ${number.format(folder.appCount)} apps in ${number.format(folder.stats.files_seen)} files`);
+    if (get('plugin-exports')) get('plugin-exports').hidden = !this.#pluginRows.length;
+    const apps = folder?.rootAppCount ?? folder?.appCount;
+    if (folder?.enumerated != null && apps) {
+      counts.push(`Found ${number.format(apps)} ${apps === 1 ? 'app' : 'apps'} in ${number.format(folder.stats.files_seen)} files`);
     }
     if (folder?.enumerated != null && folder.pluginCount) {
       counts.push(`Found ${number.format(folder.pluginCount)} ${folder.pluginCount === 1 ? 'plug-in' : 'plug-ins'}`);
