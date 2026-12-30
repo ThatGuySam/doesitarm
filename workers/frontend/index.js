@@ -142,6 +142,12 @@ export default {
 
         if ( pathname.startsWith( `${ scannerPage }/` ) ) {
             const asset = pathname.slice( scannerPage.length )
+            // Keep the scanner's original module and relative imports on the same origin.
+            if ( asset === '/scan-view-base.js' ) return fetchScanner( scanner, request, url, '/scan-view.js' )
+            if ( asset === '/scan-view.js' ) {
+                url.pathname = '/catalog-scan-view.js'
+                return uncached( await env.ASSETS.fetch( new Request( url, request ) ) )
+            }
             // Keep the lookup on the same catalog snapshot as the frontend build.
             if ( asset === '/mac-catalog.json' ) {
                 url.pathname = '/scanner-next/mac-catalog.json'

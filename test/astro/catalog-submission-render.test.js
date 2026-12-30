@@ -17,6 +17,15 @@ async function renderForm ( path ) {
 }
 
 describe( 'catalog submission form', () => {
+    it.each( ['app', 'correction', 'game', 'plugin'] )( 'gates the scan field for %s', async kind => {
+        const root = await renderForm( '/submit?kind=' + kind )
+        const input = root.querySelector( '[name=scanId]' )
+        expect( input.required ).toBe( kind === 'app' )
+        expect( input.disabled ).toBe( kind !== 'app' )
+        expect( root.querySelector( '#app-scan' ).hidden ).toBe( kind !== 'app' )
+        expect( root.querySelector( '#scan-help a' ).getAttribute( 'href' ) ).toBe( '/apple-silicon-app-test/' )
+    } )
+
     it( 'renders a native form with query prefill, submit action, and labeled fields', async () => {
         const root = await renderForm( '/submit?kind=correction&name=A%26B&q=ignored&slug=a-b' )
         const form = root.querySelector( 'form' )

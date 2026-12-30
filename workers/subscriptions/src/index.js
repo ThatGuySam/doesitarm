@@ -1,3 +1,4 @@
+import { findScan, matchesScan, recordScan } from './app-scans.js'
 import { confirmationPath, deliverConfirmations, handleConfirmation } from './confirmations.js'
 import { handleUnsubscribe, saveInterest, subscriptionPage, tokenPattern } from './interests.js'
 import { subscribeToKit } from './kit.js'
@@ -380,7 +381,7 @@ function submissionResponse ( request, { error, status, issueUrl } = {} ) {
     if ( isFormRequest( request ) && request.headers.get( 'Accept' ) !== 'application/json' ) {
         if ( error ) {
             return subscriptionPage( 'Couldn’t send your submission', `<p>${ error }</p>
-                <p>Go back in your browser to try again, or <a href="/submit">start a new submission</a>.</p>`, status, headers )
+                <p><a href="/apple-silicon-app-test/">Scan an app</a>, go back to try again, or <a href="/submit">start a new submission</a>.</p>`, status, headers )
         }
         return subscriptionPage( 'Thanks, we got it', link
             ? `<p><a href="${ link }">View your submission on GitHub</a>.</p>`
@@ -389,6 +390,22 @@ function submissionResponse ( request, { error, status, issueUrl } = {} ) {
     return error
         ? makeJsonResponse( request, { ok: false, error }, status, headers )
         : makeJsonResponse( request, { ok: true, message: 'Thanks, we got it', ...( link ? { issueUrl: link } : {} ) } )
+}
+
+const scansPath = '/api/subscriptions/app-scans'
+
+async function handleScan ( request, env ) {
+    const connection = request.headers.get( 'CF-Connecting-IP' ) || 'unavailable'
+    const limit = await env.INTEREST_IP_RATE_LIMIT.limit( { key: await rateLimitKey( 'scan:' + connection ) } )
+    if ( !limit.success ) return makeJsonResponse( request, { error: 'Try again in a minute.' }, 429 )
+    const { body } = await parseRequestBody( request, false, 4096 )
+    if ( body ) {
+        const result = 'id' in body
+            ? await findScan( env.SUBSCRIPTIONS_DB, body.id )
+            : await recordScan( env.SUBSCRIPTIONS_DB, body )
+        if ( result ) return makeJsonResponse( request, result )
+    }
+    return makeJsonResponse( request, { error: 'Scan unavailable.' }, 422 )
 }
 
 async function handleCatalogSubmission ( request, env, context ) {
@@ -408,6 +425,12 @@ async function handleCatalogSubmission ( request, env, context ) {
     if ( !submission ) return submissionResponse( request, {
         error: 'Enter a name, an HTTP or HTTPS product URL, and what you tried or where you saw it. Check the field lengths.', status: 422
     } )
+    if ( submission.kind === 'app' ) {
+        submission.scan = await findScan( env.SUBSCRIPTIONS_DB, parsed.body.scanId )
+        if ( !matchesScan( submission, submission.scan ) ) return submissionResponse( request, {
+            error: 'Scan this app first and use the scan ID, name and version from the same result.', status: 422
+        } )
+    }
     if ( submission.email ) {
         if ( !isValidEmail( submission.email ) ) return submissionResponse( request, {
             error: 'Enter a valid email address or leave the email field blank.', status: 422
@@ -573,7 +596,7 @@ export async function handleRequest ( request, env, context ) {
     }
 
     if ( pathname !== subscriptionPath && pathname !== healthPath && pathname !== interestPath &&
-        pathname !== serviceEventsPath && pathname !== serviceRequestsPath && pathname !== submissionsPath ) {
+        pathname !== serviceEventsPath && pathname !== serviceRequestsPath && pathname !== submissionsPath && pathname !== scansPath ) {
         return makeJsonResponse( request, {
             error: 'Not found.',
             ok: false
@@ -581,7 +604,7 @@ export async function handleRequest ( request, env, context ) {
     }
 
     const originRequired = pathname === interestPath || pathname === serviceEventsPath ||
-        pathname === serviceRequestsPath || pathname === submissionsPath
+        pathname === serviceRequestsPath || pathname === submissionsPath || pathname === scansPath
     if ( !isAllowedOrigin( request, originRequired ) ) {
         if ( pathname === interestPath && request.method === 'POST' ) {
             return interestResponse( request, 'Origin is not allowed.', 403 )
@@ -628,6 +651,7 @@ export async function handleRequest ( request, env, context ) {
 
     if ( pathname === serviceEventsPath ) return await handleServiceEvent( request, env )
     if ( pathname === serviceRequestsPath ) return await handleServiceRequest( request, env, context )
+    if ( pathname === scansPath ) return await handleScan( request, env )
     if ( pathname === submissionsPath ) return await handleCatalogSubmission( request, env, context )
 
     return await handleSubscriptionRequest( request, env )

@@ -36,15 +36,15 @@ export async function saveSubmission ( database, submission, ipHash ) {
     const nameKey = submission.name.normalize( 'NFKC' ).toLowerCase()
     // One conditional write on D1's primary so concurrent requests cannot both insert.
     const row = await database.prepare( `
-        INSERT INTO submissions (kind, name, name_key, product_url, version, compatibility, evidence, email, listing_slug, ip_hash)
-        SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10
+        INSERT INTO submissions (kind, name, name_key, product_url, version, compatibility, evidence, email, listing_slug, ip_hash, scan_id)
+        SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11
         WHERE NOT EXISTS (
             SELECT 1 FROM submissions WHERE kind = ?1 AND name_key = ?3 AND ip_hash = ?10
             AND created_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-1 day')
         )
         RETURNING id
     ` ).bind( submission.kind, submission.name, nameKey, submission.url, submission.version,
-        submission.compatibility, submission.evidence, submission.email, submission.slug, ipHash ).first()
+        submission.compatibility, submission.evidence, submission.email, submission.slug, ipHash, submission.scan?.id ?? null ).first()
 
     if ( row ) return row
 
@@ -173,6 +173,12 @@ export async function notifySubmission ( env, id, submission ) {
             subject: `Does It ARM submission #${ id } (${ submissionKinds[submission.kind] })`,
             text: [
                 submission.name,
+                ...( submission.scan ? [
+                    `Scan ID: ${ submission.scan.id }`,
+                    `Bundle ID: ${ submission.scan.bundle_id }`,
+                    `Architectures: ${ submission.scan.architectures }`,
+                    `Minimum macOS: ${ submission.scan.minimum_macos || '–' }`
+                ] : [] ),
                 `Product page: ${ submission.url }`,
                 `Listing slug: ${ submission.slug || '–' }`,
                 `Version: ${ submission.version || '–' }`,

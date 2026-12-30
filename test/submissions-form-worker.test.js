@@ -13,6 +13,7 @@ const allow = { limit: async () => ( { success: true } ) }
 const deny = { limit: async () => ( { success: false } ) }
 const payload = {
     kind: 'app',
+    version: '1.2',
     name: 'Example App',
     url: 'https://example.test/app',
     evidence: 'The publisher lists arm64 support.',
@@ -66,6 +67,42 @@ describe( 'catalog submissions', () => {
             if ( url === 'https://api.github.com/repos/ThatGuySam/doesitarm/issues' ) return github( options )
             throw new Error( 'Unexpected network request' )
         } )
+    } )
+
+    async function scan ( data ) {
+        return handleRequest( new Request( origin + '/api/subscriptions/app-scans', {
+            method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' },
+            body: JSON.stringify( data )
+        } ), env )
+    }
+
+    beforeEach( async () => {
+        const result = await scan( { name: payload.name, version: payload.version, bundleId: 'org.example.App',
+            architectures: ['arm64'], minimumMacOS: '13.0', path: '/private/path' } )
+        payload.scanId = ( await result.json() ).id
+    } )
+
+    it( 'links the saved bundle to the form and private email only', async () => {
+        expect( payload.scanId ).toMatch( /^[a-f0-9-]{36}$/ )
+        const saved = await ( await scan( { id: payload.scanId } ) ).json()
+        expect( saved ).toMatchObject( { bundle_id: 'org.example.App', architectures: 'arm64' } )
+        expect( saved ).not.toHaveProperty( 'path' )
+        expect( ( await submit( env, {}, { form: true } ) ).status ).toBe( 200 )
+        expect( rows()[0].scan_id ).toBe( payload.scanId )
+        expect( sendEmail.mock.calls[0][0].text ).toContain( payload.scanId )
+        expect( github.mock.calls[0][0].body ).not.toContain( payload.scanId )
+    } )
+
+    it( 'requires a saved matching scan only for apps', async () => {
+        for ( const body of [{ scanId: undefined }, { scanId: 'bad' }, { scanId: crypto.randomUUID() },
+            { name: 'Wrong' }, { version: '2' }] ) {
+            expect( ( await submit( env, body ) ).status ).toBe( 422 )
+        }
+        expect( ( await scan( { name: 'Bad', architectures: [] } ) ).status ).toBe( 422 )
+        expect( rows() ).toHaveLength( 0 )
+        expect( challenge ).not.toHaveBeenCalled()
+        expect( ( await submit( env, { kind: 'game', scanId: undefined } ) ).status ).toBe( 200 )
+        expect( rows()[0].scan_id ).toBeNull()
     } )
 
     afterEach( () => {
@@ -232,7 +269,7 @@ describe( 'catalog submissions', () => {
         ` )
         for ( let attempt = 0; attempt < count; attempt++ ) seed.run( `-${ minutes } minutes` )
 
-        const responses = await Promise.all( [submit( env ), submit( env, { name: 'Another App' } )] )
+        const responses = await Promise.all( [submit( env ), submit( env, { kind: 'game', name: 'Another App' } )] )
         expect( responses.map( response => response.status ) ).toEqual( [200, 200] )
         expect( github ).toHaveBeenCalledTimes( 1 )
         expect( sendEmail ).toHaveBeenCalledTimes( 2 )

@@ -34,6 +34,17 @@ const slug = kind === 'correction' && rawSlug.length <= limits.slug && submissio
             </div>
         </fieldset>
 
+        <div id="app-scan" class="field" hidden={ kind !== 'app' }>
+            <label for="scan-id">Scan ID</label>
+            <p id="scan-help" class="text-sm text-gray-300">
+                <a class="underline text-indigo-300" href="/apple-silicon-app-test/">Scan your Mac app</a>
+                and choose “Save scan and submit app” to fill in this form. Already saved a scan? Paste its ID here.
+            </p>
+            <input id="scan-id" name="scanId" maxlength="36" autocomplete="off" spellcheck="false"
+                aria-describedby="scan-help scan-status" required={ kind === 'app' } disabled={ kind !== 'app' } />
+            <p id="scan-status" role="status" class="text-sm text-gray-300 break-words"></p>
+        </div>
+
         { slug && <input type="hidden" name="slug" value={ slug } /> }
 
         <div class="field">
@@ -86,13 +97,14 @@ const slug = kind === 'correction' && rawSlug.length <= limits.slug && submissio
         <div class="cf-turnstile" data-sitekey={ turnstileSiteKey } data-action={ submissionTurnstileAction } data-size="flexible" data-appearance="interaction-only"></div>
         <noscript><p>Turn on JavaScript to complete the spam check and send this form.</p></noscript>
 
-        <button type="submit" class="justify-self-start min-h-[48px] px-5 rounded-md bg-indigo-600 hover:bg-indigo-700 font-semibold text-white">
+        <button type="submit" class="justify-self-start min-h-[48px] px-5 rounded-md bg-indigo-600 hover:bg-indigo-700 font-semibold text-white [corner-shape:squircle]">
             Send submission
         </button>
     </form>
 </main>
 
 <style>
+    .field[hidden] { display: none; }
     .field {
         display: grid;
         gap: .25rem;
@@ -112,7 +124,7 @@ const slug = kind === 'correction' && rawSlug.length <= limits.slug && submissio
         padding: .625rem .75rem;
         background: #181a28;
         border: 1px solid #82869f;
-        border-radius: .375rem;
+        border-radius: .375rem; corner-shape: squircle;
         color: white;
     }
     .field textarea {
