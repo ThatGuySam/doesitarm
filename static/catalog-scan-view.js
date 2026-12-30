@@ -91,7 +91,7 @@ export class ScanCards extends BaseCards {
         button.className = 'quiet-button'
         button.textContent = 'Save scan and submit app'
         button.setAttribute( 'aria-label', 'Save scan and submit app: ' + details.name )
-        button.style.cssText = 'display:block;margin-block:.65rem .25rem;background:var(--gold);color:var(--darkest);max-width:100%'
+        button.style.cssText = 'display:block;margin-block:.65rem .25rem;max-width:100%'
         const status = document.createElement( 'small' )
         status.setAttribute( 'role', 'status' )
         status.style.overflowWrap = 'anywhere'
