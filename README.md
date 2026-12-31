@@ -186,6 +186,7 @@ These are the manually reported apps. You can search all apps on the website.
 * [Letos (SQLiteStudio)](https://letos.org/) - ✅ Yes, Native Apple Silicon Support as of v4.0.4 - [Release](https://github.com/pawelsalawa/letos/releases/tag/4.0.4)
 * [LiveBridge](https://getlivebridge.com) - ✅ Yes, Native Apple Silicon Support as of v1.0.0 - [Release](https://github.com/getLiveBridge/LiveBridge/releases/tag/v1.0.0)
 * [LLVM Clang](https://releases.llvm.org/download.html) - ✳️ Yes, it works via Rosetta 2 - [Apple Forums](https://developer.apple.com/forums/thread/649992)
+* [LogBrew CLI](https://github.com/LogBrewCo/cli) - ✅ Yes, Native Apple Silicon Support as of v0.1.104 - [Release](https://github.com/LogBrewCo/cli/releases/tag/v0.1.104) [Homebrew Formula](https://github.com/LogBrewCo/homebrew-tap/blob/main/Formula/logbrew.rb)
 * [LTspice](https://www.analog.com/en/design-center/design-tools-and-calculators/ltspice-simulator.html) - ✅ Yes, Full Native Apple Silicon Support - [Verification](https://github.com/ThatGuySam/doesitarm/issues/421#issuecomment-1116859670)
 * [MacDown](https://macdown.uranusjr.com/) - ✳️ Yes, works via Rosetta 2 - [Verification](https://github.com/ThatGuySam/doesitarm/issues/382)
 * [MacPorts](https://www.macports.org/install.php) - ✳️ Yes, some ports are native while others work via Rosetta 2. - [Discussion](https://github.com/ThatGuySam/doesitarm/issues/302). 
