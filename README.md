@@ -830,6 +830,7 @@ Builds - [Java on M1 Benchmarks](https://docs.google.com/spreadsheets/d/1g4U7LAI
 * [Datovka](https://www.datovka.cz/cs/pages/instalace.html) - ✅ Yes, Native Apple Silicon Support as of v4.30.2 - [Evidence](https://www.datovka.cz/cs/2026-11-15-datovka-4.30.2.html)
 * [Day One Journal](https://apps.apple.com/app/id1055511498) - ✅ Yes, Full Native Apple Silicon Support as of v5.8 - [Release Notes](https://help.dayoneapp.com/en/articles/469749-mac-release-notes)
 * [DeskCover](https://noteifyapp.com/deskcover/) - ✅ Yes, Native Apple Silicon Support as of v2.1.0 - [Official Site](https://noteifyapp.com/deskcover/) [Inspected Download](https://macplus-software.com/downloads/DeskCover.zip)
+* [DeskInvite](https://deskinvite.com/en/) - ✅ Yes, Native Apple Silicon Support as of v0.0.59 - [Release Notes](https://deskinvite.com/en/docs/whats-new/#0-0-59-december-31-2026)
 * [DEVONthink](https://www.devontechnologies.com/download/) - ✅ Yes, Full Native Apple Silicon Support as of v3.5.2 - [Release Notes](https://www.devontechnologies.com/blog/20200814-devonthink-352)
 * [Diagrams for Mac](https://diagrams.app/) - ✅ Yes, Full Native Apple Silicon Support - [Release Notes](https://diagrams.app/releases#2.0) [Article](https://setapp.sjv.io/apple-silicon-supported-apps) [View on Setapp](https://setapp.sjv.io/diagrams)
 * [Diarly](https://apps.apple.com/app/id13s87167765) - ✳️ Yes, works via Rosetta 2 translation - [Article](https://setapp.sjv.io/apple-silicon-supported-apps) [View on Setapp](https://setapp.sjv.io/diarly)
