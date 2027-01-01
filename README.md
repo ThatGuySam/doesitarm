@@ -425,6 +425,7 @@ Builds - [Java on M1 Benchmarks](https://docs.google.com/spreadsheets/d/1g4U7LAI
 * [Jamlo](https://jamlo.app) - ✅ Yes, Native Apple Silicon Support as of v1.0.1 - [Checksums](https://jamlo.app/benchmarks/) [Request](https://github.com/ThatGuySam/doesitarm/issues/1201)
 * [LitLink](https://litpads.app/litlink) - ✅ Yes, Native Apple Silicon Support - [Official Page](https://litpads.app/litlink) [Request](https://github.com/ThatGuySam/doesitarm/issues/1166)
 * [Logic Pro](https://www.apple.com/logic-pro/) - ✅ Yes, it was shown at the November 10th event - [Apple Nov 10 Event](https://youtu.be/5AwdkGKmZ0I?t=1037)
+* [Lyrimuse](https://yudaotor.github.io/lyrimuse/) - ✅ Yes, Native Apple Silicon Support as of v1.16.0 - [Release](https://github.com/Yudaotor/lyrimuse/releases/tag/v1.16.0) [Source Code](https://github.com/Yudaotor/lyrimuse)
 * [MediaHuman Audio Converter](https://www.mediahuman.com/audio-converter/) - ✅ Yes, Native Apple Silicon Support as of v2.4.1 - [Download](https://www.mediahuman.com/download3.html)
 * [Metadatics](https://www.markvapps.com/metadatics) - ✅ Native Apple Silicon from v1.6.7 - [Version history](https://www.markvapps.com/metadatics/help/version-history)
 * [Miroslav Philharmonik 2](https://ikmultimedia.com/products/philharmonik2) - ✳️ Yes, works via Rosetta 2 - [Evidence](https://note.com/ikmultimedia_jp/n/n361782c60b01?hl=en)
